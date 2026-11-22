@@ -60,7 +60,9 @@ BOOKMAKER_STATE: Dict[str, Dict] = {
 # 2026-11-06 pour tester en conditions réelles (sans risquer de mise) le fix
 # props joueur basketball (_TOTAL_HEADINGS["4"] + règle GPT panier/passe/assist
 # + concordance de vocabulaire) avant de repasser en placement réel.
-SIMULATE_MODE = True
+# Désactivé à nouveau à la demande explicite de l'utilisateur le 2026-11-09
+# (placement réel) -- repasser à True pour revenir en simulation si besoin.
+SIMULATE_MODE = False
 
 
 def _is_bookmaker_active(name: str) -> bool:
@@ -400,4 +402,13 @@ def place_best_bet(bet: Dict) -> Dict:
         return {"bookmaker": None, "success": False, "error": f"unknown_bookmaker:{best['bookmaker']}"}
 
     log(f"[Router] 🎯 Placement sur {best['bookmaker']} @ {best['odds']}", "info")
+    # Transmet la cote déjà trouvée pendant la comparaison -- StakeScraper._run_sync
+    # refait sa propre recherche de cote en interne (navigation + recherche de
+    # marché indépendantes de celle-ci) juste avant le placement réel, et peut
+    # échouer sur CETTE 2e recherche (timing, etc.) même quand le placement qui
+    # suit immédiatement réussit -- constaté le 2026-11-10 : pari #979 placé avec
+    # succès ("✅ Pari placé") mais reporté avec odds=None (donc rejeté par
+    # AuxoTracker, "global_odds" requis) faute de repli sur cette valeur déjà
+    # connue et fiable.
+    bet['_known_odds'] = best['odds']
     return _place_bet_sync(target_cls, bet)

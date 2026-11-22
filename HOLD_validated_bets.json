@@ -73,5 +73,20 @@
         ],
         "timestamp": "2026-10-18 04:01:07",
         "url": "https://ca.1xbet.com/fr/live/tennis/2769427-atp-almaty-qualification/762714039-roman-safiullin-ilia-simakin?platform_type=mobile"
+    },
+    {
+        "montant": 2.27,
+        "cote": 1.088,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": [
+            "0:40",
+            "15:40",
+            "30:40",
+            "40:A"
+        ],
+        "timestamp": "2026-11-08 15:24:42",
+        "url": "https://ca.1xbet.com/fr/live/tennis/7304-atp-paris/769186129-ben-shelton-carlos-alcaraz-garfia"
     }
 ]

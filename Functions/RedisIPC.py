@@ -435,7 +435,77 @@ def _get_sqlite_conn() -> sqlite3.Connection:
     conn.execute(
         "CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)"
     )
+    # Historique des récupérations de perte entre scriptTypes (cf. deduct_largest) --
+    # jusqu'ici ces mouvements n'existaient que dans les logs texte de chaque script,
+    # impossible de voir d'un coup d'œil qui a emprunté combien à qui (demandé le
+    # 2026-11-20, suivi ajouté au dashboard).
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS perte_mouvements ("
+        "id INTEGER PRIMARY KEY AUTOINCREMENT, timestamp REAL NOT NULL, "
+        "borrower_script_type TEXT, borrower_matchname TEXT, "
+        "source_script_type TEXT, source_matchname TEXT, "
+        "perte_avant REAL, deduit REAL, reste REAL"
+        ")"
+    )
+    # Plafonne l'emprunt croisé 15V1<->15V2 (entre eux UNIQUEMENT, pas vers les autres
+    # scriptTypes) à 2 fois par jeu -- demandé le 2026-11-20 après un cas réel où 15V1
+    # enchaînait les WIN tout en empruntant des montants croissants à 15V2 (bug séparé
+    # dans Functions_15V1.py qui relance une récupération après CHAQUE gain tant que
+    # l'objectif global n'est pas atteint, pas seulement après une perte). Le compteur
+    # est par match, réinitialisé dès que le jeu change.
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS cross15v_recovery (matchname TEXT PRIMARY KEY, jeu INTEGER, count INTEGER)"
+    )
     return conn
+
+
+def _cross15v_recovery_count(matchname, jeu) -> int:
+    """Nombre de fois où 15V1/15V2 ont déjà emprunté l'un à l'autre sur CE jeu précis."""
+    try:
+        conn = _get_sqlite_conn()
+        row = conn.execute(
+            "SELECT jeu, count FROM cross15v_recovery WHERE matchname = ?", (str(matchname),)
+        ).fetchone()
+        conn.close()
+        if row is None or int(row[0]) != int(jeu):
+            return 0
+        return int(row[1])
+    except Exception:
+        return 0
+
+
+def _cross15v_recovery_increment(matchname, jeu) -> None:
+    """Incrémente (ou réinitialise si le jeu a changé) le compteur d'emprunt croisé 15V1/15V2."""
+    try:
+        current = _cross15v_recovery_count(matchname, jeu)
+        conn = _get_sqlite_conn()
+        conn.execute(
+            "INSERT INTO cross15v_recovery (matchname, jeu, count) VALUES (?, ?, ?) "
+            "ON CONFLICT(matchname) DO UPDATE SET jeu=excluded.jeu, count=excluded.count",
+            (str(matchname), int(jeu), current + 1)
+        )
+        conn.commit()
+        conn.close()
+    except Exception:
+        pass
+
+
+def _record_perte_mouvement(borrower_script_type, borrower_matchname, source_script_type,
+                             source_matchname, perte_avant, deduit, reste):
+    """Trace un emprunt de perte (cf. deduct_largest) pour l'onglet 'Mouvements' du dashboard."""
+    try:
+        conn = _get_sqlite_conn()
+        conn.execute(
+            "INSERT INTO perte_mouvements (timestamp, borrower_script_type, borrower_matchname, "
+            "source_script_type, source_matchname, perte_avant, deduit, reste) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (time.time(), borrower_script_type, borrower_matchname, source_script_type,
+             source_matchname, perte_avant, deduit, reste),
+        )
+        conn.commit()
+        conn.close()
+    except Exception:
+        pass
 
 
 def get_dev_mode(default: bool = True) -> bool:
@@ -449,6 +519,41 @@ def get_dev_mode(default: bool = True) -> bool:
         return row[0] == '1'
     except Exception:
         return default
+
+
+def set_account_balance(value: float) -> bool:
+    """
+    Écrit le solde 1xBet le plus récent connu dans la table settings, avec l'horodatage
+    de la lecture -- n'importe quel bot peut le lire sur sa page (cf. getState().balance,
+    1xbet.js) et le publier ici ; le dashboard lit juste la dernière valeur connue, peu
+    importe quel script l'a rapportée (demandé le 2026-11-20).
+    """
+    try:
+        conn = _get_sqlite_conn()
+        conn.execute(
+            "INSERT INTO settings (key, value) VALUES ('account_balance', ?) "
+            "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+            (json.dumps({'value': value, 'ts': time.time()}),)
+        )
+        conn.commit()
+        conn.close()
+        return True
+    except Exception:
+        return False
+
+
+def get_account_balance():
+    """Dernier solde 1xBet connu (valeur, âge en secondes) ou (None, None) si jamais publié."""
+    try:
+        conn = _get_sqlite_conn()
+        row = conn.execute("SELECT value FROM settings WHERE key='account_balance'").fetchone()
+        conn.close()
+        if row is None:
+            return None, None
+        data = json.loads(row[0])
+        return data.get('value'), time.time() - data.get('ts', 0)
+    except Exception:
+        return None, None
 
 
 def set_dev_mode(value: bool) -> bool:
@@ -465,6 +570,41 @@ def set_dev_mode(value: bool) -> bool:
         return True
     except Exception:
         return False
+
+
+def set_account_balance(value: float) -> bool:
+    """
+    Écrit le solde du compte 1xBet (lu depuis la page par 1xbet.js::getState, via
+    BridgeAdapter.bridge_get_balance) dans la table settings -- n'importe quel bot actif
+    qui tombe sur la page le rafraîchit, pas besoin d'un process dédié. Le dashboard
+    (process séparé, pas d'accès au navigateur) lit cette valeur pour l'afficher.
+    """
+    try:
+        conn = _get_sqlite_conn()
+        conn.execute(
+            "INSERT INTO settings (key, value) VALUES ('account_balance', ?) "
+            "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+            (json.dumps({'value': value, 'ts': time.time()}),)
+        )
+        conn.commit()
+        conn.close()
+        return True
+    except Exception:
+        return False
+
+
+def get_account_balance():
+    """Retourne (solde, âge_en_secondes) ou (None, None) si jamais écrit."""
+    try:
+        conn = _get_sqlite_conn()
+        row = conn.execute("SELECT value FROM settings WHERE key='account_balance'").fetchone()
+        conn.close()
+        if row is None:
+            return None, None
+        data = json.loads(row[0])
+        return data.get('value'), time.time() - data.get('ts', 0)
+    except Exception:
+        return None, None
 
 
 def _martingale_legs_key(script_type: str) -> str:
@@ -851,17 +991,28 @@ def deduct_largest(matchname: str = None) -> Optional[tuple]:
         tuple: `(script_type, perte)` de l'entrée avec la plus grande perte,
                ou None si aucune perte positive n'existe.
     """
-    # Coupure temporaire (demandée le 2026-11-09) : désactive l'emprunt croisé
-    # 15V1/15V2 sans retirer le mécanisme -- repasser à True pour le
-    # réactiver (seuil et logique inchangés une fois réactivé).
+    # Réactivé le 2026-11-20, mais désormais plafonné à 2 emprunts croisés 15V1<->15V2
+    # PAR JEU (demande explicite de l'utilisateur, suite à un cas réel où 15V1
+    # enchaînait les WIN tout en empruntant des montants croissants à 15V2 -- bug
+    # séparé dans Functions_15V1.py qui relance une récupération après CHAQUE gain
+    # tant que l'objectif global n'est pas atteint, pas seulement après une perte.
+    # Ce plafond limite les dégâts de CE bug précis sans attendre son vrai correctif,
+    # et reste une protection utile même une fois corrigé). Compteur par match,
+    # remis à 0 dès que le jeu change -- cf. _cross15v_recovery_count/_increment.
     _CROSS_15V_ENABLED = False
-    _CROSS_15V_THRESHOLD = 15.0
+    _CROSS_15V_THRESHOLD = 30.0
+    _CROSS_15V_MAX_PER_JEU = 2
     exclude = {'15V1', '15V2'}
+    _cross15v_eligible = False
     try:
         import config
         caller = getattr(config, 'scriptType', None)
-        if _CROSS_15V_ENABLED and caller in ('15V1', '15V2') and get_total_loss() > _CROSS_15V_THRESHOLD:
+        _jeu_actuel = getattr(config, 'jeu_actuel', None)
+        if (_CROSS_15V_ENABLED and caller in ('15V1', '15V2') and _jeu_actuel is not None
+                and get_total_loss() > _CROSS_15V_THRESHOLD
+                and _cross15v_recovery_count(matchname, _jeu_actuel) < _CROSS_15V_MAX_PER_JEU):
             exclude.discard('15V2' if caller == '15V1' else '15V1')
+            _cross15v_eligible = True
     except Exception:
         pass
     exclude_tuple = tuple(exclude)
@@ -872,14 +1023,14 @@ def deduct_largest(matchname: str = None) -> Optional[tuple]:
         fallback_used = False
         if matchname is not None:
             cur.execute(
-                f"SELECT script_type, loss FROM perte WHERE matchname = ? AND script_type NOT IN ({placeholders}) AND loss > 0 ORDER BY loss DESC LIMIT 1",
+                f"SELECT script_type, loss, matchname FROM perte WHERE matchname = ? AND script_type NOT IN ({placeholders}) AND loss > 0 ORDER BY loss DESC LIMIT 1",
                 (str(matchname),) + exclude_tuple,
             )
             row = cur.fetchone()
             if not row:
                 fallback_used = True
                 cur.execute(
-                    "SELECT script_type, loss FROM perte "
+                    "SELECT script_type, loss, matchname FROM perte "
                     f"WHERE matchname != ? AND matchname != '' AND script_type NOT IN ({placeholders}) AND loss > 0 "
                     "AND matchname IN (SELECT DISTINCT matchname FROM running WHERE is_running = 1 AND matchname != '') "
                     "ORDER BY loss DESC LIMIT 1",
@@ -888,7 +1039,7 @@ def deduct_largest(matchname: str = None) -> Optional[tuple]:
                 row = cur.fetchone()
         else:
             cur.execute(
-                f"SELECT script_type, loss FROM perte WHERE script_type NOT IN ({placeholders}) ORDER BY loss DESC LIMIT 1",
+                f"SELECT script_type, loss, matchname FROM perte WHERE script_type NOT IN ({placeholders}) ORDER BY loss DESC LIMIT 1",
                 exclude_tuple,
             )
             row = cur.fetchone()
@@ -912,7 +1063,7 @@ def deduct_largest(matchname: str = None) -> Optional[tuple]:
             except Exception:
                 pass
 
-        script_type, val = row
+        script_type, val, source_matchname = row
         try:
             valf = float(val)
         except Exception:
@@ -928,11 +1079,13 @@ def deduct_largest(matchname: str = None) -> Optional[tuple]:
 
         # 15V1/15V2 : taux de récupération à deux paliers selon la perte GLOBALE
         # (tous scripts confondus) -- 100% tant qu'elle reste sous 15€ (rattraper
-        # vite pour continuer sur le match), puis redescend à 30% au-dessus (freiner
-        # la croissance des mises une fois que ça devient significatif, martingale au
+        # vite pour continuer sur le match), puis redescend au-dessus (freiner la
+        # croissance des mises une fois que ça devient significatif, martingale au
         # niveau du point donc un emprunt trop agressif grossirait les mises de façon
-        # disproportionnée par rapport à leur propre cycle). Avant le 2026-11-10,
-        # taux fixe à 30% quel que soit le niveau de perte (demandé le 2026-11-06).
+        # disproportionnée par rapport à leur propre cycle). Taux différencié par
+        # scriptType au-dessus du seuil depuis le 2026-11-19 (demande explicite de
+        # l'utilisateur) : 15V2 récupère plus agressivement (50%) que 15V1 (30%,
+        # inchangé depuis le 2026-11-10).
         try:
             import config
             is_15v = getattr(config, 'scriptType', None) in ('15V1', '15V2')
@@ -940,7 +1093,12 @@ def deduct_largest(matchname: str = None) -> Optional[tuple]:
             is_15v = False
 
         if is_15v:
-            _rate = 0.30 if get_total_loss() >= _CROSS_15V_THRESHOLD else 1.0
+            # `caller` déjà résolu plus haut (config.scriptType, utilisé pour
+            # l'éligibilité à l'emprunt croisé) -- même valeur ici.
+            if get_total_loss() >= _CROSS_15V_THRESHOLD:
+                _rate = 0.50 if caller == '15V2' else 0.30
+            else:
+                _rate = 1.0
             deducted = round(valf * _rate, 8)
             new_val = round(valf - deducted, 8)
         elif valf > 1.0:
@@ -966,6 +1124,28 @@ def deduct_largest(matchname: str = None) -> Optional[tuple]:
                 config.log(f"[RedisIPC] sqlite deduct_largest {script_type}: perte={valf} déduit={deducted} reste={new_val}", 'info')
         except Exception:
             pass
+        try:
+            import config
+            _record_perte_mouvement(
+                borrower_script_type=getattr(config, 'scriptType', None),
+                borrower_matchname=matchname,
+                source_script_type=script_type,
+                source_matchname=source_matchname,
+                perte_avant=valf,
+                deduit=deducted,
+                reste=new_val,
+            )
+        except Exception:
+            pass
+        if _cross15v_eligible and script_type in ('15V1', '15V2'):
+            # La source choisie est bien l'autre 15V (et pas, par ex., 300/015 qui avait
+            # la plus grosse perte à ce moment-là malgré l'éligibilité) -- ne compter
+            # dans le plafond par jeu QUE les emprunts réellement 15V1<->15V2 entre eux.
+            try:
+                import config
+                _cross15v_recovery_increment(matchname, getattr(config, 'jeu_actuel', None))
+            except Exception:
+                pass
         set_loss(script_type, new_val)
         return deducted
     except Exception as e:

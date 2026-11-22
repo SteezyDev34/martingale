@@ -6,19 +6,19 @@ lancent/arrêtent explicitement un process à la demande de l'utilisateur.
 Sources de données :
   - redis_fallback.sqlite (tables running/perte/gain/match_score)
   - DataFiles/matches.db (table matches_todo)
-  - stdout/stderr en direct des scripts lancés depuis ce dashboard (tout script doit
-    être lancé d'ici pour apparaître dans les logs), copié aussi dans
-    Logs/dashboard_<script>.log
   - SCRIPTS_*/*-N.py (scripts de lancement des bots)
+
+Les boutons ▶ ouvrent chaque script dans une fenêtre Terminal.app native (la commande
+exacte est affichée sous chaque script) — les logs et les prompts interactifs
+(input()) vivent dans ce terminal externe, pas dans le dashboard.
 
 Lancement : python dashboard.py
 Raccourcis : o = vue d'ensemble, s = scripts, r = rafraîchir, ctrl+q = quitter
 """
 import json
 import os
-import pty
-import queue
 import re
+import shlex
 import signal
 import sqlite3
 import subprocess
@@ -30,7 +30,7 @@ from textual.app import App, ComposeResult
 from textual.containers import Horizontal, Vertical
 from textual.screen import ModalScreen
 from textual.widgets import (
-    Header, Footer, Static, DataTable, RichLog, Button, Input,
+    Header, Footer, Static, DataTable, Button, Input,
     TabbedContent, TabPane,
 )
 
@@ -55,9 +55,13 @@ if not os.path.exists(VENV_PYTHON):
 # statut n'affiche que le pid, pas d'infos de match en cours).
 FIXED_LAUNCHERS = [
     (os.path.join(PROJECT_DIR, "SCRIPTS_1530A", "1530A-1.py"), "1530A"),
+    (os.path.join(PROJECT_DIR, "SCRIPTS_1530A", "1530A-2.py"), "1530A-2"),
     (os.path.join(PROJECT_DIR, "SCRIPTS_4P6P", "4P6P-1.py"), "456P"),
+    (os.path.join(PROJECT_DIR, "SCRIPTS_4P6P", "4P6P-2.py"), "456P-2"),
     (os.path.join(PROJECT_DIR, "SCRIPTS_15V1", "15V1-1.py"), "15V1"),
+    (os.path.join(PROJECT_DIR, "SCRIPTS_15V1", "15V1-2.py"), "15V1-2"),
     (os.path.join(PROJECT_DIR, "SCRIPTS_15V2", "15V2-1.py"), "15V2"),
+    (os.path.join(PROJECT_DIR, "SCRIPTS_15V2", "15V2-2.py"), "15V2-2"),
     (os.path.join(PROJECT_DIR, "SCRIPTS_153040", "153040-1.py"), "153040"),
     (os.path.join(PROJECT_DIR, "SCRIPTS_WATCH", "main-1.py"), "Watcher"),
     (os.path.join(PROJECT_DIR, "SCRIPTS_WATCH", "process_bets_loop.py"), "Placement paris"),
@@ -76,8 +80,6 @@ FAMILY_SCRIPTTYPES = {
 
 # API distante de la liste des matchs (= config.api_url, dupliqué pour la même raison).
 API_URL = "http://auxobetbot.sc2vagr6376.universe.wf"
-
-MAX_LOG_LINES = 2000
 
 
 def _connect(path):
@@ -312,6 +314,62 @@ def get_match_history(limit=200):
         return []
 
 
+def get_account_balance():
+    """
+    Dernier solde 1xBet connu (valeur, âge en secondes), publié par n'importe quel bot
+    dès qu'il tombe dessus sur sa page (cf. RedisIPC.set_account_balance / getState().
+    balance côté 1xbet.js). (None, None) si jamais publié.
+    """
+    try:
+        conn = _connect(REDIS_DB)
+        row = conn.execute("SELECT value FROM settings WHERE key='account_balance'").fetchone()
+        conn.close()
+        if row is None:
+            return None, None
+        data = json.loads(row[0])
+        return data.get('value'), time.time() - data.get('ts', 0)
+    except Exception:
+        return None, None
+
+
+def get_current_losses():
+    """
+    État actuel de la table `perte` (redis_fallback.sqlite) : une ligne par scriptType
+    avec une perte en cours (loss > 0), triée par perte décroissante -- vue d'ensemble de
+    ce qui est potentiellement empruntable via RedisIPC.deduct_largest().
+    """
+    try:
+        conn = _connect(REDIS_DB)
+        rows = conn.execute(
+            "SELECT script_type, loss, matchname FROM perte WHERE loss > 0 ORDER BY loss DESC"
+        ).fetchall()
+        conn.close()
+        return rows
+    except Exception:
+        return []
+
+
+def get_perte_mouvements(limit=100):
+    """
+    Historique des emprunts de perte entre scriptTypes (cf. RedisIPC.deduct_largest /
+    _record_perte_mouvement) -- qui a emprunté combien, à qui, et où en est la perte
+    source après coup. Jusqu'ici cette info n'existait que dans les logs texte de
+    chaque script, impossible de la voir d'un coup d'œil (demandé le 2026-11-20).
+    """
+    try:
+        conn = _connect(REDIS_DB)
+        rows = conn.execute(
+            "SELECT timestamp, borrower_script_type, borrower_matchname, source_script_type, "
+            "source_matchname, perte_avant, deduit, reste FROM perte_mouvements "
+            "ORDER BY timestamp DESC LIMIT ?",
+            (limit,)
+        ).fetchall()
+        conn.close()
+        return rows
+    except Exception:
+        return []
+
+
 def clear_matches_todo():
     """
     Vide entièrement la table matches_todo locale et retourne les match_id supprimés
@@ -458,113 +516,8 @@ def clear_running_match(matchname):
 
 
 
-# Process lancés PAR ce dashboard : path -> {"proc": Popen, "queue": Queue, "name": str}.
-# Pour ceux-là on capture le vrai stdout/stderr en direct (pipe), pas besoin de relire
-# un fichier. Un script lancé en dehors du dashboard (terminal de l'utilisateur) ne peut
-# pas être intercepté ainsi : son stdout appartient à un autre terminal, inaccessible
-# depuis l'extérieur — pour ceux-là on retombe sur la lecture des fichiers de log.
-_process_registry = {}
-
-
-
-# Séquence brute écrite par config.log_clear_line() (config.py) pour remonter d'une
-# ligne et l'effacer — utilisée par le système d'affichage dynamique de la recherche
-# de match dans ScriptRechercheDeMatch.py (efface une ligue/un match/tout le bloc de
-# recherche une fois "traité", pour ne pas laisser un historique de terminal infini).
-# Elle est écrite SANS retour à la ligne : elle peut donc atterrir n'importe où dans
-# le flux, entre deux lignes complètes — d'où un parsing en octets bruts plutôt qu'un
-# simple split sur b"\n".
-_CLEAR_SEQ = b"\x1b[1A\x1b[2K\r"
-_CLEAR_RE = re.compile(b"(?:" + re.escape(_CLEAR_SEQ) + b")+")
-
-
-def _reader_thread(master_fd, q, log_path=None):
-    """
-    Lit le stdout/stderr du process via le côté maître du pseudo-terminal. On utilise
-    un pty (pas un simple pipe) car colorama (utilisé par config.log dans le bot)
-    désactive automatiquement les couleurs quand la sortie n'est pas un vrai terminal
-    — un pipe classique aurait donc fait perdre les couleurs à la source.
-
-    En plus des lignes de texte, on reconnaît la séquence d'effacement _CLEAR_SEQ
-    (émise par config.log_clear_line) et on la traduit en événement ("erase", n) —
-    n = nombre de lignes à retirer du buffer affiché — pour que le dashboard reproduise
-    le même effacement dynamique qu'un vrai terminal (cf. _drain_process_queues).
-    """
-    buf = b""
-    # Copie brute du flux dans Logs/dashboard_<script>.log (ANSI compris) : permet de
-    # relire après coup ce que le bot a affiché, y compris les lignes effacées.
-    try:
-        log_file = open(log_path, "ab") if log_path else None
-    except Exception:
-        log_file = None
-    try:
-        while True:
-            try:
-                chunk = os.read(master_fd, 4096)
-            except OSError:
-                break
-            if not chunk:
-                break
-            if log_file:
-                try:
-                    log_file.write(chunk)
-                    log_file.flush()
-                except Exception:
-                    pass
-            buf += chunk
-            while True:
-                nl_idx = buf.find(b"\n")
-                m = _CLEAR_RE.match(buf)
-                if m:
-                    count = len(m.group(0)) // len(_CLEAR_SEQ)
-                    q.put(("erase", count))
-                    buf = buf[m.end():]
-                    continue
-                # Une séquence d'effacement peut aussi apparaître plus loin dans le
-                # buffer (précédée d'une ligne complète) : on ne traite alors que la
-                # ligne complète d'abord, la prochaine itération retombera sur le cas
-                # ci-dessus une fois le préfixe consommé.
-                m2 = _CLEAR_RE.search(buf)
-                if nl_idx == -1:
-                    break
-                if m2 and m2.start() < nl_idx:
-                    break  # laisse le cas "match" ci-dessus gérer une fois raccourci
-                line, buf = buf.split(b"\n", 1)
-                q.put(("line", line.decode("utf-8", errors="ignore").rstrip("\r")))
-            # Reliquat sans retour à la ligne (ex: un input() qui affiche son prompt
-            # et attend la réponse sur la même ligne) : on l'affiche quand même tout
-            # de suite en "aperçu", sinon il resterait invisible indéfiniment alors
-            # que le script attend une réponse dans la zone stdin du dashboard. buf
-            # n'est PAS consommé ici — la ligne complète sera émise normalement au
-            # \n final (après la frappe de l'utilisateur).
-            if buf and not _CLEAR_SEQ.startswith(buf) and not _CLEAR_RE.search(buf):
-                q.put(("partial", buf.decode("utf-8", errors="ignore").rstrip("\r")))
-        if buf:
-            m = _CLEAR_RE.fullmatch(buf)
-            if m:
-                q.put(("erase", len(m.group(0)) // len(_CLEAR_SEQ)))
-            else:
-                q.put(("line", buf.decode("utf-8", errors="ignore")))
-    except Exception:
-        pass
-    finally:
-        if log_file:
-            try:
-                log_file.close()
-            except Exception:
-                pass
-        try:
-            os.close(master_fd)
-        except Exception:
-            pass
-        q.put(("eof", None))  # marqueur de fin de process
-
-
 def launcher_pid(path):
     """Retourne le PID (str) si ce script tourne actuellement, sinon None."""
-    entry = _process_registry.get(path)
-    if entry and entry["proc"].poll() is None:
-        return str(entry["proc"].pid)
     try:
         out = subprocess.run(["pgrep", "-f", path], capture_output=True, text=True)
         pids = [p for p in out.stdout.split() if p.strip()]
@@ -573,42 +526,31 @@ def launcher_pid(path):
         return None
 
 
+def build_launch_command(path):
+    """Commande affichée et exécutée pour lancer ce script dans le terminal natif."""
+    return f"cd {shlex.quote(PROJECT_DIR)} && {shlex.quote(VENV_PYTHON)} {shlex.quote(path)}"
+
+
+def _applescript_quote(text):
+    return text.replace("\\", "\\\\").replace('"', '\\"')
+
+
 def start_launcher(path):
     """
-    Lance le script en arrière-plan et capture son stdout/stderr/stdin en direct via un
-    pseudo-terminal (vrais messages terminal, couleurs comprises — cf. _reader_thread).
-    stdin est branché sur le même pty (pas juste un 'echo N' figé) pour pouvoir répondre
-    à n'importe quel prompt interactif du script depuis le dashboard (cf. send_input).
+    Ouvre une fenêtre du Terminal natif de l'utilisateur (Terminal.app) et y lance le
+    script -- demandé le 2026-11-19 pour avoir un vrai terminal interactif (couleurs,
+    prompts input() natifs) au lieu de la capture pty interne du dashboard, qui
+    nécessitait une zone de saisie/log dédiée par script directement dans l'UI.
     """
-    if path in _process_registry and _process_registry[path]["proc"].poll() is None:
-        return False  # déjà suivi
-    name = os.path.splitext(os.path.basename(path))[0]
+    cmd = build_launch_command(path)
+    script = (
+        'tell application "Terminal"\n'
+        f'    do script "{_applescript_quote(cmd)}"\n'
+        "    activate\n"
+        "end tell"
+    )
     try:
-        master_fd, slave_fd = pty.openpty()
-        proc = subprocess.Popen(
-            [VENV_PYTHON, path],
-            cwd=PROJECT_DIR,
-            stdout=slave_fd, stderr=slave_fd, stdin=slave_fd,
-            start_new_session=True,
-            close_fds=True,
-        )
-        os.close(slave_fd)  # seul le process enfant garde ce côté du pty
-    except Exception:
-        return False
-    q = queue.Queue()
-    log_path = os.path.join(LOGS_DIR, f"dashboard_{name}.log")
-    threading.Thread(target=_reader_thread, args=(master_fd, q, log_path), daemon=True).start()
-    _process_registry[path] = {"proc": proc, "queue": q, "name": name, "master_fd": master_fd}
-    return True
-
-
-def send_input(path, text):
-    """Envoie une ligne de texte au stdin (via le pty) du script en cours, s'il tourne."""
-    entry = _process_registry.get(path)
-    if not entry:
-        return False
-    try:
-        os.write(entry["master_fd"], (text + "\n").encode("utf-8"))
+        subprocess.run(["osascript", "-e", script], check=True, capture_output=True)
         return True
     except Exception:
         return False
@@ -616,19 +558,11 @@ def send_input(path, text):
 
 def stop_launcher(path):
     """
-    Arrête le script s'il tourne (SIGTERM). Le process suivi est lancé via
-    "bash -c 'echo N | python ...'" (start_new_session=True) : terminer seulement ce
-    bash ne tue pas le vrai bot Python de la pipeline (processus frère, pas enfant
-    direct) — il faut cibler tout le groupe de process (pgid = pid du bash, car chef
-    de session).
+    Arrête le script s'il tourne (SIGTERM). Lancé dans son propre onglet Terminal
+    (start_new_session via le shell du Terminal) : il faut cibler tout le groupe de
+    process (pgid) pour être sûr d'atteindre le vrai bot Python, pas juste le shell
+    parent qui l'a lancé.
     """
-    entry = _process_registry.get(path)
-    if entry:
-        try:
-            os.killpg(os.getpgid(entry["proc"].pid), signal.SIGTERM)
-            return True
-        except Exception:
-            return False
     pid = launcher_pid(path)
     if not pid:
         return False
@@ -770,6 +704,8 @@ class Dashboard(App):
     BINDINGS = [
         ("o", "goto_tab('tab_overview')", "Vue d'ensemble"),
         ("h", "goto_tab('tab_history')", "Historique"),
+        ("p", "goto_tab('tab_losses')", "Pertes"),
+        ("m", "goto_tab('tab_mouvements')", "Mouvements"),
         ("r", "manual_refresh", "Rafraîchir"),
         ("ctrl+q", "quit", "Quitter"),
     ]
@@ -787,10 +723,6 @@ class Dashboard(App):
     #queue_panel {
         width: 1fr;
         border: round cyan;
-    }
-    #log_filter {
-        height: 3;
-        border: round yellow;
     }
     #logs_tabs {
         height: 3fr;
@@ -821,21 +753,18 @@ class Dashboard(App):
            (bug rapporté le 2026-10-17, reproduit via Pilot.click : 2e clic sans effet). */
         width: 16;
     }
-    RichLog {
-        height: 1fr;
-        /* wrap=False -> une barre de scroll horizontale apparaît en bas dès qu'une
-           ligne dépasse la largeur, et cachait la toute dernière ligne de logs sans
-           cette marge de respiration. */
-        padding-bottom: 1;
+    .log_cmd {
+        height: auto;
+        margin: 1 0;
+        padding: 1;
+        background: $surface;
     }
-    #logs_tabs Input {
-        height: 3;
-        dock: bottom;
-    }
-    .log_end_marker {
+    .account_balance {
         height: 1;
-        color: $text-muted;
-        content-align: center middle;
+        padding: 0 1;
+        background: $surface;
+        content-align: right middle;
+        text-style: bold;
     }
     .toggle_icon {
         width: 3;
@@ -854,6 +783,7 @@ class Dashboard(App):
 
     def compose(self) -> ComposeResult:
         yield Header()
+        yield Static("", id="account_balance", classes="account_balance")
         with TabbedContent():
             with TabPane("Vue d'ensemble", id="tab_overview"):
                 yield Static("", id="queue_count")
@@ -865,7 +795,6 @@ class Dashboard(App):
                     yield Button("⛔ Annuler reprise d'un match", id="cancel_resume", variant="warning")
                     yield Button("devMode: ...", id="toggle_devmode", variant="default")
                     yield Button("📋 Copier matches_todo", id="copy_queue", variant="default")
-                yield Input(placeholder="Filtrer les logs (ex: 300, WIN, error...)", id="log_filter")
                 with TabbedContent(id="logs_tabs"):
                     for i, (_path, label) in enumerate(FIXED_LAUNCHERS):
                         with TabPane(label, id=f"logtab_{i}"):
@@ -873,15 +802,16 @@ class Dashboard(App):
                                 yield Button("▶", id=f"logtoggle_{i}", classes="toggle_icon", variant="success")
                                 yield Static(label, id=f"logstatus_{i}")
                                 yield Button("📋", id=f"logcopy_{i}", classes="toggle_icon", variant="default")
-                            yield RichLog(id=f"logrich_{i}", wrap=False, highlight=False, markup=True)
-                            # Repère fixe (ne scrolle pas avec le log) confirmant qu'on est
-                            # bien arrivé à la toute dernière ligne affichée — la barre de
-                            # scroll horizontale du RichLog pouvait sinon donner l'impression
-                            # qu'il manque du texte en bas.
-                            yield Static("─" * 60, id=f"logend_{i}", classes="log_end_marker")
-                            yield Input(placeholder="Répondre au script (ex: Y, N, 1, 2...)", id=f"stdin_{i}")
+                            # Les logs sont désormais affichés dans le terminal natif ouvert
+                            # par ▶ (cf. start_launcher) -- on se contente ici de montrer la
+                            # commande exacte lancée, pour pouvoir la relancer à la main.
+                            yield Static("", id=f"logcmd_{i}", classes="log_cmd")
             with TabPane("Historique", id="tab_history"):
                 yield DataTable(id="history_panel")
+            with TabPane("Pertes", id="tab_losses"):
+                yield DataTable(id="losses_panel")
+            with TabPane("Mouvements", id="tab_mouvements"):
+                yield DataTable(id="mouvements_panel")
         yield Footer()
 
     def on_mount(self) -> None:
@@ -889,16 +819,16 @@ class Dashboard(App):
         table.add_columns("Match", "Ligue", "ScriptTypes", "Date/heure prévue")
         history_table = self.query_one("#history_panel", DataTable)
         history_table.add_columns("Match", "ScriptType", "Gain", "Terminé le")
-        self._log_lines_by_idx = {i: [] for i in range(len(FIXED_LAUNCHERS))}
-        self._partial_by_idx = {i: "" for i in range(len(FIXED_LAUNCHERS))}
-        self._last_partial_rerender = {}
-        self._log_filter = ""
+        losses_table = self.query_one("#losses_panel", DataTable)
+        losses_table.add_columns("ScriptType", "Perte", "Match")
+        mouvements_table = self.query_one("#mouvements_panel", DataTable)
+        mouvements_table.add_columns("Heure", "Emprunteur", "Match emprunteur", "Source", "Match source", "Perte avant", "Déduit", "Reste")
         self._match_tab_ids = set()
         self.set_interval(2.0, self.refresh_data)
         self.set_interval(3.0, self.refresh_fixed_log_headers)
-        self.set_interval(0.5, self._drain_process_queues)
         self.call_later(self.refresh_data)
         self.refresh_fixed_log_headers()
+        self._refresh_log_commands()
         self._refresh_devmode_button()
 
     def _copy_text(self, text: str, export_name: str) -> None:
@@ -967,84 +897,14 @@ class Dashboard(App):
                 button.label = "▶"
                 button.variant = "success"
 
-    def _drain_process_queues(self) -> None:
-        """
-        Affiche en direct le stdout/stderr de chaque bot, dans sa fenêtre de logs dédiée.
-        Reproduit aussi l'effacement dynamique du bot (cf. config.log_clear_line /
-        ScriptRechercheDeMatch.py) : un événement ("erase", n) retire les n dernières
-        lignes du buffer stocké, puis on réécrit intégralement le RichLog concerné
-        (celui-ci ne sait pas "remonter" et effacer une ligne comme un vrai terminal).
-        """
-        if not _process_registry:
-            return
-        filt = self._log_filter
+    def _refresh_log_commands(self) -> None:
+        """Affiche, sous chaque script, la commande exacte lancée par ▶ dans le terminal natif."""
         for i, (path, _label) in enumerate(FIXED_LAUNCHERS):
-            entry = _process_registry.get(path)
-            if not entry:
+            try:
+                static = self.query_one(f"#logcmd_{i}", Static)
+            except Exception:
                 continue
-            q = entry["queue"]
-            lines = self._log_lines_by_idx.setdefault(i, [])
-            appended = []
-            erased = False
-            finished = False
-            partial_changed = False
-            while True:
-                try:
-                    kind, payload = q.get_nowait()
-                except queue.Empty:
-                    break
-                if kind == "eof":
-                    finished = True
-                    break
-                if kind == "erase":
-                    # Désactivé à la demande de l'utilisateur (2026-10-17) : on ne
-                    # reproduit plus l'effacement dynamique du bot (config.log_clear_line)
-                    # dans le dashboard -- tous les logs restent affichés et défilent
-                    # normalement, même ceux que le bot efface dans un vrai terminal.
-                    continue
-                if kind == "partial":
-                    # Reliquat sans \n (ex: prompt input() en attente d'une réponse) —
-                    # affiché tout de suite comme dernière ligne provisoire, remplacée
-                    # par la vraie ligne complète une fois le \n reçu (cf. plus bas).
-                    self._partial_by_idx[i] = payload
-                    partial_changed = True
-                    continue
-                # kind == "line" : Text.from_ansi restitue les vraies couleurs du stdout
-                # (colorama, cf. config.PURPLE/config.log dans le bot) au lieu d'afficher
-                # les codes d'échappement bruts. Une ligne complète remplace le "partial"
-                # en attente (le \n qui vient d'arriver la termine).
-                self._partial_by_idx[i] = ""
-                entry_line = (payload, Text.from_ansi(payload))
-                lines.append(entry_line)
-                appended.append(entry_line)
-            self._log_lines_by_idx[i] = lines[-MAX_LOG_LINES:]
-            if erased:
-                self._rerender_log(i)
-            elif partial_changed:
-                # Une réécriture complète (clear + jusqu'à MAX_LOG_LINES write()) à
-                # chaque changement de ligne partielle (ex: barre de progression sans
-                # \n) pouvait arriver plusieurs fois par seconde pour un script
-                # verbeux -- lenteur + scroll qui saute en bas à chaque fois (clear()
-                # réinitialise le scroll de RichLog). Throttle : au plus une réécriture
-                # toutes les 300ms par fenêtre pour ce motif précis (le contenu final
-                # arrive de toute façon peu après via une vraie ligne complète, gérée
-                # sans throttle juste en dessous).
-                now = time.monotonic()
-                last = self._last_partial_rerender.get(i, 0.0)
-                if now - last >= 0.3:
-                    self._last_partial_rerender[i] = now
-                    self._rerender_log(i)
-            elif appended:
-                try:
-                    log_widget = self.query_one(f"#logrich_{i}", RichLog)
-                except Exception:
-                    log_widget = None
-                if log_widget is not None:
-                    for plain, rendered in appended:
-                        if not filt or filt in plain.lower():
-                            log_widget.write(rendered)
-            if finished:
-                del _process_registry[path]
+            static.update(build_launch_command(path))
 
     def on_button_pressed(self, event: Button.Pressed) -> None:
         button_id = event.button.id or ""
@@ -1100,11 +960,11 @@ class Dashboard(App):
                 idx = int(button_id.split("_", 1)[1])
             except ValueError:
                 return
-            lines = self._log_lines_by_idx.get(idx, [])
-            text = "\n".join(plain for plain, _rendered in lines)
-            label = FIXED_LAUNCHERS[idx][1] if 0 <= idx < len(FIXED_LAUNCHERS) else f"log_{idx}"
+            if idx < 0 or idx >= len(FIXED_LAUNCHERS):
+                return
+            path, label = FIXED_LAUNCHERS[idx]
             safe_label = re.sub(r"[^A-Za-z0-9_-]+", "_", label)
-            self._copy_text(text, f"log_{safe_label}.txt")
+            self._copy_text(build_launch_command(path), f"launch_{safe_label}.txt")
             return
         if not button_id.startswith("logtoggle_"):
             return
@@ -1185,61 +1045,19 @@ class Dashboard(App):
         await self.refresh_data()
         self.refresh_fixed_log_headers()
 
-    # ─── Filtre de logs ────────────────────────────────────────────────────
-
-    def on_input_changed(self, event: Input.Changed) -> None:
-        if event.input.id == "log_filter":
-            self._log_filter = event.value.strip().lower()
-            self._rerender_logs()
-
-    def on_input_submitted(self, event: Input.Submitted) -> None:
-        input_id = event.input.id or ""
-        if not input_id.startswith("stdin_"):
-            return
-        try:
-            idx = int(input_id.split("_", 1)[1])
-        except ValueError:
-            return
-        if idx < 0 or idx >= len(FIXED_LAUNCHERS):
-            return
-        path = FIXED_LAUNCHERS[idx][0]
-        if send_input(path, event.value):
-            event.input.value = ""
-
-    def _rerender_logs(self) -> None:
-        for i in range(len(FIXED_LAUNCHERS)):
-            self._rerender_log(i)
-
-    def _rerender_log(self, i: int) -> None:
-        """Réécrit entièrement le RichLog #i à partir du buffer stocké (filtre appliqué)."""
-        filt = self._log_filter
-        try:
-            log_widget = self.query_one(f"#logrich_{i}", RichLog)
-        except Exception:
-            return
-        # clear() réinitialise le scroll de RichLog -- sans ça, toute réécriture complète
-        # (y compris le throttle ci-dessus) faisait sauter la lecture en cours tout en bas.
-        # On ne restaure la position que si l'utilisateur n'y était pas déjà, pour continuer
-        # à suivre le flux en direct dans le cas normal (déjà en bas avant la réécriture).
-        was_at_end = log_widget.is_vertical_scroll_end
-        saved_scroll_y = log_widget.scroll_y
-        log_widget.clear()
-        # scroll_end=False pendant la boucle : évite un calcul de scroll à CHAQUE ligne
-        # (coûteux sur jusqu'à MAX_LOG_LINES lignes), un seul ajustement final suffit.
-        for plain, rendered in self._log_lines_by_idx.get(i, []):
-            if not filt or filt in plain.lower():
-                log_widget.write(rendered, scroll_end=False)
-        partial = self._partial_by_idx.get(i, "")
-        if partial and (not filt or filt in partial.lower()):
-            log_widget.write(Text.from_ansi(partial), scroll_end=False)
-        if was_at_end:
-            log_widget.scroll_end(animate=False)
-        else:
-            log_widget.scroll_to(y=saved_scroll_y, animate=False)
-
     # ─── Rafraîchissement principal ───────────────────────────────────────
 
     async def refresh_data(self) -> None:
+        balance, age = get_account_balance()
+        balance_widget = self.query_one("#account_balance", Static)
+        if balance is None:
+            balance_widget.update("Solde : [dim]inconnu (en attente d'une page 1xBet)[/dim]")
+        else:
+            age_txt = f"il y a {int(age)}s" if age is not None and age < 120 else f"il y a {int(age // 60)}min" if age is not None else ""
+            stale = age is not None and age > 300
+            style = "dim" if stale else "bold green"
+            balance_widget.update(f"Solde : [{style}]{balance:.2f}€[/{style}] [dim]({age_txt})[/dim]")
+
         running = get_running_matches()
         tabbed = self.query_one(TabbedContent)
 
@@ -1295,9 +1113,25 @@ class Dashboard(App):
         history_table.scroll_to(x=_history_scroll_x, y=_history_scroll_y, animate=False)
         history_table.scroll_to(y=_history_scroll_y, animate=False)
 
-        # Le flux de logs est alimenté exclusivement par _drain_process_queues (stdout
-        # en direct des scripts lancés depuis ce dashboard) — pas de fallback fichier :
-        # tout doit être lancé depuis l'onglet Scripts pour apparaître ici.
+        losses_table = self.query_one("#losses_panel", DataTable)
+        _losses_scroll_x, _losses_scroll_y = losses_table.scroll_x, losses_table.scroll_y
+        losses_table.clear()
+        for script_type, loss, matchname in get_current_losses():
+            losses_table.add_row(script_type, Text(f"{loss:.2f}€", style="red"), matchname or "-")
+        losses_table.scroll_to(x=_losses_scroll_x, y=_losses_scroll_y, animate=False)
+
+        mouvements_table = self.query_one("#mouvements_panel", DataTable)
+        _mvt_scroll_x, _mvt_scroll_y = mouvements_table.scroll_x, mouvements_table.scroll_y
+        mouvements_table.clear()
+        for ts, b_st, b_match, s_st, s_match, perte_avant, deduit, reste in get_perte_mouvements():
+            heure = time.strftime("%Y-%m-%d %H:%M:%S", time.localtime(ts)) if ts else "-"
+            mouvements_table.add_row(
+                heure, b_st or "-", b_match or "-", s_st or "-", s_match or "-",
+                f"{perte_avant:.2f}€" if perte_avant is not None else "-",
+                Text(f"{deduit:.2f}€", style="yellow") if deduit is not None else "-",
+                f"{reste:.2f}€" if reste is not None else "-",
+            )
+        mouvements_table.scroll_to(x=_mvt_scroll_x, y=_mvt_scroll_y, animate=False)
 
 
 if __name__ == "__main__":

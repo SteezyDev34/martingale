@@ -37,7 +37,6 @@ def FirstGameBet(driver):
         # que le marche du jeu courant etait bien present).
         GetJeuActuel(driver)
         GetScoreActuel(driver)
-        print(f'config.scriptTypepass ici: {config.scriptType}')
         config.looking_game = int(config.jeu_actuel)
 
         if config.scriptType == '30A' or config.scriptType == '4030' or config.scriptType == '4015':

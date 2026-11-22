@@ -187,7 +187,7 @@ requests.adapters.DEFAULT_RETRIES = 3
 
 from Functions import Functions_telegram
 from Functions.getTextFromImageGPT import extraire_pari_depuis_image, extraire_pari_depuis_texte
-from Functions.TelegramBetsAPI import send_bet_data_to_api, is_ignored_sender, get_pending_and_failed_bets
+from Functions.TelegramBetsAPI import send_bet_data_to_api, is_ignored_sender, get_pending_and_failed_bets, telegram_bets_api
 from Functions.AdrBettingScraper import scrape_adrbetting_coupons
 from Functions.FrancePronosScraper import scrape_francepronos
 from Functions.Bookmakers.session_init import init_bookmaker_sessions
@@ -260,6 +260,10 @@ def fetch_global_perte():
 
 
 def send_global_perte():
+    # Accusé de réception immédiat (cf. send_failed_bets_list) -- fetch_global_perte
+    # fait un appel réseau bloquant avant tout premier message. Toast natif plutôt
+    # qu'un message texte (cf. send_chat_action).
+    Functions_telegram.send_chat_action(Functions_telegram.auxo_bot_id)
     pertes = fetch_global_perte()
     if pertes is None:
         Functions_telegram.send_telegram(Functions_telegram.auxo_bot_id, "❌ Impossible de récupérer la perte globale (voir logs).")
@@ -306,6 +310,39 @@ def send_global_perte():
 _ECHECS_LIST_HEADER = "📋 PARIS EN ERREUR / NON TRAITÉS"
 
 
+def _is_match_past(matches: list) -> bool:
+    """
+    True si TOUTES les jambes d'un pari ont une date de match aujourd'hui ou
+    antérieure (format JJ/MM/AAAA, cf. règle de date du prompt OCR dans
+    getTextFromImageGPT.py) -- utilisé pour n'afficher le bouton "🗑 Supprimer" de
+    /echecs que sur les paris dont le match ne peut plus être joué/retraité.
+
+    "Aujourd'hui" compte comme passé (pas seulement strictement avant) -- correctif
+    du 2026-11-08 : la date OCR n'a pas d'heure, et l'immense majorité des paris en
+    échec dans /echecs concernent justement un match daté du jour même (déjà
+    commencé/terminé au moment où on les revoit) -- un seuil strict ">= today"
+    cachait donc le bouton sur presque tous les cas réels.
+
+    Un combiné multi-matchs n'est considéré passé que si AUCUNE jambe n'est encore
+    à venir (repli prudent : une date manquante ou illisible compte comme "pas
+    passée", pour ne jamais proposer de supprimer un pari par erreur faute de savoir).
+    """
+    if not matches:
+        return False
+    today = datetime.date.today()
+    for m in matches:
+        date_str = (m.get('date') or '').strip()
+        if not date_str:
+            return False
+        try:
+            match_date = datetime.datetime.strptime(date_str, '%d/%m/%Y').date()
+        except ValueError:
+            return False
+        if match_date > today:
+            return False
+    return True
+
+
 def _bet_display_text(match: dict) -> str:
     """
     Texte lisible généré par l'IA pour CE match -- priorité à `combined_label` (texte
@@ -343,6 +380,12 @@ def _format_bet_line(bet):
 
 
 def send_failed_bets_list():
+    # Accusé de réception immédiat -- demande utilisateur du 2026-11-08 : sans ça,
+    # rien n'indique que la commande a bien été reçue pendant l'appel réseau
+    # (get_pending_and_failed_bets) qui suit, laissant penser que le bot est planté.
+    # Toast natif Telegram ("en train d'écrire...") plutôt qu'un message texte --
+    # demande utilisateur, préfère l'indicateur natif qui ne pollue pas l'historique.
+    Functions_telegram.send_chat_action(Functions_telegram.auxo_bot_id)
     bets = get_pending_and_failed_bets(limit_each=20)
     if not bets:
         Functions_telegram.send_telegram(Functions_telegram.auxo_bot_id, f"{_ECHECS_LIST_HEADER}\n\nAucun pari en attente ou en échec actuellement.")
@@ -416,7 +459,9 @@ def handle_echecs_callback(action: str, parts: list, cq: dict):
     'manual' -> demande la mise et la cote RÉELLES avant de valider (cf.
     _MANUAL_ENTRY_HEADER, suite gérée en texte dans my_event_handler car un bouton ne
     peut pas capturer une saisie libre) ; 'manual_confirm' -> enregistrement AuxoTracker
-    avec les valeurs saisies ; 'cancel' -> rien. Toujours répondu via
+    avec les valeurs saisies ; 'cancel' -> rien ; 'delete' (bouton "🗑 Supprimer",
+    affiché uniquement si le match du pari est déjà passé, cf. _is_match_past) ->
+    suppression définitive via telegram_bets_api.delete_bet. Toujours répondu via
     answer_callback_query pour retirer le spinner côté client Telegram.
     """
     message = cq.get('message', {})
@@ -427,7 +472,11 @@ def handle_echecs_callback(action: str, parts: list, cq: dict):
 
     if action == 'preview':
         bet_id = int(parts[1])
-        Functions_telegram.answer_callback_query(callback_id)
+        # Toast de confirmation du clic -- demande utilisateur du 2026-11-08 : sans
+        # texte, answer_callback_query arrête juste le spinner du bouton (aucun
+        # retour visible), ce qui peut laisser penser que le clic n'a pas été pris en
+        # compte le temps que l'aperçu (requête réseau dans _worker) s'affiche.
+        Functions_telegram.answer_callback_query(callback_id, "⏳ Chargement de l'aperçu...")
 
         def _worker():
             try:
@@ -437,22 +486,38 @@ def handle_echecs_callback(action: str, parts: list, cq: dict):
                     return
                 matches = preview['matches']
                 if matches:
-                    m = matches[0]
-                    texte = _bet_display_text(m)
-                    desc = f"{m.get('equipe_1', '?')} vs {m.get('equipe_2', '?')}\n{texte}"
-                    if len(matches) > 1:
-                        desc += f"\n(+{len(matches) - 1} autres jambes du combiné)"
+                    # Liste TOUTES les jambes en entier pour un combiné multi-matchs --
+                    # avant, seule la 1ère jambe était affichée (+ "N autres jambes" sans
+                    # détail), demande utilisateur du 2026-11-08 : il faut voir le pari
+                    # complet, pas juste la 1ère jambe avec un compteur.
+                    desc = "\n\n".join(
+                        f"{m.get('equipe_1', '?')} vs {m.get('equipe_2', '?')}\n{_bet_display_text(m)}"
+                        for m in matches
+                    )
                 else:
                     desc = "?"
                 mode = "🧪 SIMULATION (aucun argent risqué)" if bookmaker_router.SIMULATE_MODE else "⚠️ ARGENT RÉEL"
-                msg = (f"🎯 Pari #{bet_id}\n{desc}\n\n💰 Mise suggérée: {preview['mise']:.2f}€\n{mode}\n\n"
+                # Mise invalide (<=0, cf. compute_recommended_stake -- bankroll négatif
+                # côté AuxoTracker) : ne pas proposer "Auto" avec cette mise, le bouton
+                # placerait un pari avec un montant absurde. Repli sur "Manuel" (mise
+                # réelle demandée explicitement) ou "Supprimer"/"Annuler".
+                mise_invalide = preview['mise'] <= 0
+                mise_line = ("⚠️ Mise recommandée invalide (bankroll probablement négatif côté AuxoTracker) "
+                              "-- utilise Manuel avec une mise de ton choix") if mise_invalide \
+                    else f"💰 Mise suggérée: {preview['mise']:.2f}€"
+                msg = (f"🎯 Pari #{bet_id}\n{desc}\n\n{mise_line}\n{mode}\n\n"
                        f"🤖 Auto : le bot cherche et place le pari lui-même\n"
                        f"📝 Manuel : tu le places toi-même chez le bookmaker (mise et cote RÉELLES demandées), "
                        f"le bot se contente de l'enregistrer dans AuxoTracker")
                 mise_str = f"{preview['mise']:.2f}"
+                last_row = [("❌ Annuler", f"cancel:{bet_id}")]
+                if _is_match_past(matches):
+                    last_row.append(("🗑 Supprimer", f"delete:{bet_id}"))
+                first_row = [("📝 Manuel", f"manual:{bet_id}:{mise_str}")] if mise_invalide \
+                    else [("🤖 Auto", f"confirm:{bet_id}:{mise_str}"), ("📝 Manuel", f"manual:{bet_id}:{mise_str}")]
                 buttons = [
-                    [("🤖 Auto", f"confirm:{bet_id}:{mise_str}"), ("📝 Manuel", f"manual:{bet_id}:{mise_str}")],
-                    [("❌ Annuler", f"cancel:{bet_id}")],
+                    first_row,
+                    last_row,
                 ]
                 # Image du ticket source si disponible (cf. docstring) -- repli texte
                 # seul sinon (ticket ancien envoyé avant que l'IA n'attache l'image, ou
@@ -549,6 +614,27 @@ def handle_echecs_callback(action: str, parts: list, cq: dict):
         Functions_telegram.answer_callback_query(callback_id)
         _edit_bet_message(chat_id, message_id, is_photo, f"Annulé — pari #{bet_id} laissé en l'état (toujours visible dans /echecs).", buttons=[])
 
+    elif action == 'delete':
+        bet_id = int(parts[1])
+        Functions_telegram.answer_callback_query(callback_id, "🗑 Suppression...")
+
+        def _worker():
+            ok = telegram_bets_api.delete_bet(bet_id)
+            if ok:
+                # Supprime le message entier -- demande utilisateur du 2026-11-08 :
+                # un pari supprimé ne doit plus rien laisser visible dans le chat
+                # (contrairement à cancel/confirm/manuel, qui éditent le message en
+                # place pour garder une trace de ce qui s'est passé).
+                if not Functions_telegram.delete_telegram_message(chat_id, message_id):
+                    # Repli si la suppression échoue côté API Telegram (message trop
+                    # ancien >48h, déjà supprimé, etc.) -- sans ce repli un échec
+                    # silencieux laisserait croire que le pari n'a pas été supprimé.
+                    _edit_bet_message(chat_id, message_id, is_photo, f"🗑 Pari #{bet_id} supprimé.", buttons=[])
+            else:
+                _edit_bet_message(chat_id, message_id, is_photo, f"❌ Échec de la suppression du pari #{bet_id}.", buttons=[])
+
+        threading.Thread(target=_worker, daemon=True).start()
+
 
 def handle_manual_entry_reply(reply_raw_text: str, user_txt: str):
     """
@@ -604,7 +690,7 @@ def _poll_callback_queries():
                     data = cq.get('data', '') or ''
                     parts = data.split(':')
                     action = parts[0] if parts else ''
-                    if action in ('preview', 'confirm', 'manual', 'manual_confirm', 'cancel'):
+                    if action in ('preview', 'confirm', 'manual', 'manual_confirm', 'cancel', 'delete'):
                         handle_echecs_callback(action, parts, cq)
                     else:
                         Functions_telegram.answer_callback_query(cq.get('id'))
@@ -649,7 +735,9 @@ def _send_pari_notification(label, match, image=None):
 # _tempete_check_once) sont définies plus bas dans ce fichier (étaient des closures
 # imbriquées dans my_event_handler, factorisées le 2026-11-07 pour être appelables ici).
 def relance_scraping():
-    send_telegram(Functions_telegram.auxo_bot_id, "⏳ Relance du scraping (AdrBetting VIP, France Pronos, Tempête)...")
+    # Toast natif plutôt qu'un message texte (cf. send_chat_action) -- demande
+    # utilisateur du 2026-11-08, cohérence avec /echecs et /perte_globale.
+    Functions_telegram.send_chat_action(Functions_telegram.auxo_bot_id)
 
     def _worker():
         results = {}
@@ -675,44 +763,6 @@ def relance_scraping():
 
     threading.Thread(target=_worker, daemon=True).start()
 # ---------------------------------------------------------------------------------
-
-
-def add_word_to_replace(word):
-    try:
-        words = word.split('\n')
-        for word in words:
-            word = word.strip().upper()
-            codes = open(f"{config.projectPath}/conf/excluded_words.txt", "a")
-            codes.write('\n' + word)
-            codes.close()
-            log("word ADDED  : " + word, "info", clear=False)
-        return True
-    except Exception as e:
-        send_telegram(Functions.Functions_telegram.alertGroup, f"#E00017\nUne erreur est survenue : {e}")
-        log(f"#E00017\nUne erreur est survenue : {e}", "error", clear=False)
-        return False
-
-
-def delete_word_to_replace(word):
-    try:
-        words = word.split('\n')
-        used_codes = ""
-        codes = open(f"{config.projectPath}/conf/excluded_words.txt", "r")
-        used_codes = codes.read()
-        codes.close()
-        updates_used_codes = used_codes  # Initialiser la variable
-        for word in words:
-            word = word.strip().upper()
-            updates_used_codes = updates_used_codes.replace('\n' + word, '')
-        codes = open(f"{config.projectPath}/conf/excluded_words.txt", "w")
-        codes.write(updates_used_codes)
-        codes.close()
-        log("CODES UPDATED : " + updates_used_codes, "info", clear=False)
-        return True
-    except Exception as e:
-        send_telegram(Functions_telegram.alertGroup, f"#E00018\nUne erreur est survenue : {e}")
-        log(f"#E00018\nUne erreur est survenue : {e}", "error", clear=False)
-        return False
 
 
 def extract_code_1XBET(txt):
@@ -934,6 +984,14 @@ def run_francepronos_scrape(txt: str = "Relance manuelle") -> int:
         log(f"[FrancePronos] {len(pronos)} pronostic(s) récupéré(s), passage à l'IA...", "info", clear=False)
         for raw in pronos:
             try:
+                # Rédacteur distinct du pronostic (ex: "FrancePronos Anthony") --
+                # demande utilisateur du 2026-11-08 : plusieurs personnes postent sous
+                # France Pronos (Anthony/Chris/Robin...) avec des performances très
+                # différentes, donc un tipster distinct par rédacteur pour que la mise
+                # recommandée côté AuxoTracker (par tipster) reste pertinente. Ne JAMAIS
+                # écraser ce tipster après extraction IA (bug précédent : la valeur
+                # était remise en dur à "FrancePronos" juste après, cf. pari_dict ci-dessous).
+                tipster = raw.get('tipster') or "FrancePronos"
                 # Formatter le texte brut pour l'IA
                 texte = (
                     f"Sport: {raw.get('sport', '')}\n"
@@ -943,14 +1001,14 @@ def run_francepronos_scrape(txt: str = "Relance manuelle") -> int:
                     f"Équipe 2: {raw.get('equipe_2', '')}\n"
                     f"Sélection: {raw.get('selection', '')}\n"
                     f"Cote: {raw.get('odds', '')}\n"
-                    f"Tipster: FrancePronos"
+                    f"Tipster: {tipster}"
                 )
                 result = extraire_pari_depuis_texte(texte, txt)
                 pari_dict = json.loads(result)
-                pari_dict["tipster"] = "FrancePronos"
+                pari_dict["tipster"] = tipster
                 matches = pari_dict.get("matches", [])
                 if matches:
-                    api_success = send_bet_data_to_api(pari_dict, message_original=txt, sender_username="FrancePronos")
+                    api_success = send_bet_data_to_api(pari_dict, message_original=txt, sender_username=tipster)
                     if api_success:
                         sent_count += 1
                         for match in matches:

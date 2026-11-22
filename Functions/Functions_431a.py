@@ -55,25 +55,41 @@ def _record_match_history():
 
 def all_script(driver):
     GetIfNewSite(driver)
-    # Nettoyer le script inactif
-    script_manager.stop_script(config.scriptType, config.script_num)
+    # Nettoyer le script inactif -- config.bot_family (stable, fixé une fois par le
+    # lanceur), PAS config.scriptType : celui-ci est muté en cours de match (chaque
+    # config.switchScript(i) pendant le pari sur un scriptType précis) et reste collé
+    # au dernier marché traité du match qui vient de finir -- stop_script/start_script/
+    # check_previous_scripts doivent cibler la clé de famille STABLE ("1530A"), pas ce
+    # scriptType transitoire, sinon la ligne running_scripts de la famille n'est jamais
+    # nettoyée (reste enregistrée indéfiniment sous le même script_type figé au premier
+    # match) et -2 attend un script_type au hasard qu'1 n'a peut-être jamais enregistré
+    # -- constaté le 2026-11-19 : 1530A-2 restait bloqué sur "en attente des scripts
+    # précédents" malgré 1530A-1 bien actif.
+    script_manager.stop_script(config.bot_family, config.script_num)
 
     # Initialize dictionary to store all scores
     config.all_scores = {}
 
     # --------
     # SCRIPT RECHERCHE DE MATCH
-    while not rechercheDeMatch(driver) and not config.error:
-        config.log('Erreur lors de la recherche de match!', 'error', False, 2)
-    # --------
-    print('error 0', config.error)
-    # Indique qu'un match a été trouvé
-    config.match_found = True
+    # Boucle englobante : si l'engagement du match trouvé est refusé (cf. add_match
+    # ci-dessous, un autre process de la même famille l'a engagé entre-temps), on
+    # abandonne et on relance la recherche directement ici, sans repasser par le
+    # lanceur (qui ferait tourner le nettoyage de fin de match sur scriptTypeList --
+    # celui d'un éventuel match PRÉCÉDENT, pas pertinent pour un match jamais engagé).
+    while True:
+        while not rechercheDeMatch(driver) and not config.error:
+            config.log('Erreur lors de la recherche de match!', 'error', False, 2)
+        print('error 0', config.error)
+        # Indique qu'un match a été trouvé
+        config.match_found = True
 
-    # Si un match est trouvé et qu'il n'y a pas d'erreur
-    if config.match_found and not config.error:
-        # Démarre le script avec le type et numéro spécifiés
-        script_manager.start_script(config.scriptType, config.script_num)
+        if not (config.match_found and not config.error):
+            break
+
+        # Démarre le script avec le type et numéro spécifiés (clé de famille stable,
+        # cf. commentaire sur stop_script ci-dessus)
+        script_manager.start_script(config.bot_family, config.script_num)
 
         # Get league name and match URL
         ligue_info = GetLigueName.fromUrl(driver)
@@ -86,8 +102,24 @@ def all_script(driver):
         # Vérifie si c'est un nouveau match depuis l'URL
         newmatchFromUrl(driver)
         print('error 4', config.error)
-        # Met à jour le statut du match dans le gestionnaire de matchs
-        match_manager.add_match(config.newmatch, config.match_Url)
+        # Met à jour le statut du match dans le gestionnaire de matchs -- add_match
+        # renvoie False si une AUTRE instance de la même famille (ex: 1530A-1 vs -2)
+        # a déjà engagé ce match_id entre le moment où la recherche l'a jugé libre et
+        # cet INSERT : fenêtre de course de plusieurs secondes (navigation + lectures
+        # DOM) pendant laquelle rien n'empêchait les deux process de tomber sur le même
+        # match tout neuf (constaté le 2026-11-19). Abandonner plutôt que de parier en
+        # double sur un match déjà pris par l'autre instance.
+        # MAIS : lors d'une REPRISE de notre propre match interrompu (cf. rechercheDeMatch/
+        # config.resume_match), la ligne existe déjà en base -- c'est NOUS qui l'avons
+        # créée avant le crash/redémarrage, pas une autre instance. add_match() échoue
+        # alors systématiquement (même ligne déjà présente) sans que ce soit un conflit :
+        # ignorer son retour dans ce cas précis (comportement historique), sinon chaque
+        # reprise déclenche un abandon immédiat -> nouvelle recherche -> re-détection de
+        # la reprise -> boucle infinie (constaté le 2026-11-19 sur sumizawa-manuel-plunger).
+        if not match_manager.add_match(config.newmatch, config.match_Url) and not getattr(config, 'resume_match', False):
+            config.log(f'{config.newmatch} déjà engagé par un autre process entre-temps, nouvelle recherche', 'warning', False)
+            config.match_found = False
+            continue
         # Le match est engagé : il ne doit plus apparaître comme "à faire" dans
         # matches_todo, sinon il y reste indéfiniment même une fois traité.
         match_manager.remove_match_todo(config.newmatch)
@@ -95,6 +127,7 @@ def all_script(driver):
         config.log("-" * 60, "success", False, False, False)
         config.log(f'MATCH OK : {str(config.teams)} | {config.ligue_name}', 'success', False, 0, False)
         config.log("-" * 60, "success", False, False, False)
+        break
 
     if config.error:
         print("❌ Une erreur est survenue, arrêt du script.")
@@ -398,6 +431,15 @@ def all_script(driver):
                 GetAndPlaceBet(driver)
                 print('GetAndPlaceBet')
                 print(config.global_match_win)
+                if config.error:
+                    # GetAndPlaceBet a échoué à trouver/placer le marché (ex: texte de
+                    # marché introuvable après plusieurs tentatives, cf. #ERR345) et a
+                    # mis config.error -- sans ce retour immédiat, le code continuait
+                    # quand même vers GetScoreActuel/GetResult juste en dessous, qui
+                    # attendait indéfiniment le résultat d'un pari qui n'a jamais été
+                    # réellement envoyé (constaté le 2026-11-20 sur 3P1530 : boucle
+                    # infinie "Net profit: 0" après l'erreur, aucune mise réelle posée).
+                    continue
             if config.result == 'RUN':
                 print('RUN')
                 continue
@@ -575,8 +617,9 @@ def all_script(driver):
     # Supprimer le match de la base de données
     match_manager.remove_match(config.newmatch)
 
-    # Nettoyer le script en cours
-    script_manager.stop_script(config.scriptType, config.script_num)
+    # Nettoyer le script en cours (clé de famille stable, cf. commentaire en haut de
+    # cette fonction)
+    script_manager.stop_script(config.bot_family, config.script_num)
 
     DeleteBet(driver)
     return True

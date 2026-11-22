@@ -182,7 +182,7 @@ def ValidationDuParis(driver, nexbet=False):
             'url': config.match_Url,
         }
         config.placed_game = config.looking_game
-        config.log(f'{config.validated_bet}', 'info', False, indent=3)
+        config.log(f"mise {config.validated_bet.get('montant')}€ @ {config.validated_bet.get('cote')}", 'info', False, indent=3)
 
         # Envoi au service distant legacy (inchangé). L'envoi à AuxoTracker ne se fait
         # plus jeu par jeu (voir Functions/MartingaleSequence.py, 2026-11-04) -- chaque
@@ -427,7 +427,7 @@ def ValidationDuParis(driver, nexbet=False):
                 config.log(f"Erreur lors de l'envoi des données du pari : {e}", 'error', False)
 
         config.placed_game = config.looking_game
-        config.log(f'{config.validated_bet}', 'info', False, indent=3)
+        config.log(f"mise {config.validated_bet.get('montant')}€ @ {config.validated_bet.get('cote')}", 'info', False, indent=3)
 
         # Enregistrement du jeu dans l'historique de la séquence martingale en cours
         # (pas d'envoi direct à AuxoTracker -- voir Functions/MartingaleSequence.py,
@@ -648,7 +648,7 @@ def QuickValidationDuParis(driver, nexbet=False):
             config.log(f"Erreur sauvegarde JSON : {e}", 'error', False)
 
         config.placed_game = config.looking_game
-        config.log(f'{config.validated_bet}', 'info', False, indent=3)
+        config.log(f"mise {config.validated_bet.get('montant')}€ @ {config.validated_bet.get('cote')}", 'info', False, indent=3)
         config.perte = RedisIPC.get_loss(config.scriptType, config.perte)
         config.perte = float(config.perte) + float(config.mise)
         if RedisIPC:

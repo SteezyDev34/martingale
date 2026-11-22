@@ -43,21 +43,22 @@ freeGroup = "-1001315247334"
 """auxoInvestGroup = "-540044043"""
 auxoInvestGroup = "-1001441208953"
 
-cmd = [{
-    "command": "addword",
-    "description": "Ajouter un mot à filter"
-},
+cmd = [
     {
-        "command": "delword",
-        "description": "Supprimer un mot à filtrer"
+        "command": "echecs",
+        "description": "Voir les paris en erreur / non traités"
     },
     {
-        "command": "instapronos",
-        "description": "Ajouter un pronos sur insta"
+        "command": "relance_scraping",
+        "description": "Relancer AdrBetting VIP, France Pronos et Tempête"
     },
     {
-        "command": "majcapital",
-        "description": "Mettre à jour le capital"
+        "command": "relance_canaux",
+        "description": "Vérifier les derniers messages des canaux AdrBetting/Tennistiqueur/Tempête"
+    },
+    {
+        "command": "perte_globale",
+        "description": "Voir la perte globale actuelle"
     }]
 
 
@@ -104,6 +105,27 @@ def send_telegram(groupid, message):
         print(f"Une erreur est survenue : {e}")
 
 
+def send_chat_action(groupid, action="typing"):
+    """
+    Indicateur natif Telegram ("⌨️ en train d'écrire...") -- repli le plus proche d'un
+    "toast" pour une COMMANDE tapée (pas un clic de bouton, le seul cas où Telegram a un
+    vrai toast via answerCallbackQuery). Disparaît tout seul après ~5s et ne laisse
+    aucun message dans l'historique, contrairement à un message texte "⏳ ...". Demande
+    utilisateur du 2026-11-08 : utilisé pour /echecs et /perte_globale (réponse quasi
+    immédiate, la fenêtre de 5s suffit) -- PAS pour /relance_scraping, dont le
+    traitement peut dépasser 5s (le message "⏳ Relance du scraping..." existant reste
+    plus adapté là, un indicateur qui disparaît pendant l'attente serait trompeur).
+    """
+    try:
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendChatAction"
+        data = {'chat_id': groupid, 'action': action}
+        response = session.post(url, data=data, verify=False)
+        if response.status_code != 200:
+            print(f"Erreur HTTP {response.status_code}: {response.text}")
+    except Exception as e:
+        print(f"Une erreur est survenue : {e}")
+
+
 def send_telegram_photo(groupid, photo, caption=""):
     """
     Envoie une photo avec légende. `photo` peut être une URL publique (Telegram
@@ -131,6 +153,185 @@ def send_telegram_photo(groupid, photo, caption=""):
         print(f"Une erreur est survenue (send_telegram_photo) : {e}")
         send_telegram(groupid, caption)
         return False
+
+
+def _build_inline_keyboard(buttons):
+    """`buttons`: liste de lignes, chaque ligne une liste de tuples (label, callback_data)."""
+    return {"inline_keyboard": [[{"text": label, "callback_data": cb} for label, cb in row] for row in buttons]}
+
+
+def send_telegram_buttons(groupid, message, buttons):
+    """
+    Envoie un message avec un clavier inline (boutons cliquables) -- utilisé par la
+    commande /echecs (cf. SCRIPTS_WATCH/main-1.py) pour relancer un pari en un clic au
+    lieu de répondre avec son ID en texte. `buttons`: liste de lignes, chaque ligne une
+    liste de tuples (label, callback_data) -- callback_data limité à 64 octets par
+    Telegram, garder les valeurs courtes (ex: 'preview:901').
+    Retourne le message_id envoyé (pour pouvoir l'éditer ensuite via
+    edit_telegram_message), ou None en cas d'échec.
+    """
+    try:
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+        data = {
+            'chat_id': groupid,
+            'text': message,
+            'reply_markup': json.dumps(_build_inline_keyboard(buttons)),
+        }
+        response = session.post(url, data=data, verify=False)
+        if response.status_code != 200:
+            print(f"Erreur HTTP {response.status_code}: {response.text}")
+            return None
+        return response.json().get('result', {}).get('message_id')
+    except Exception as e:
+        print(f"Une erreur est survenue (send_telegram_buttons) : {e}")
+        return None
+
+
+def send_telegram_photo_bytes(groupid, photo_bytes: bytes, caption="", buttons=None):
+    """
+    Envoie une photo à partir de bytes bruts (pas un chemin de fichier ni une URL) --
+    utilisé pour l'image source d'un ticket, décodée depuis bet_data['image_base64']
+    (l'API la stocke nichée dans la colonne `selection`, cf.
+    Functions.ProcessTelegramBets.preview_bet). `buttons` au même format que
+    send_telegram_buttons. Retourne le message_id envoyé, ou None en cas d'échec
+    (l'appelant doit alors retomber sur send_telegram_buttons en texte seul).
+    """
+    try:
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto"
+        data = {'chat_id': groupid, 'caption': caption}
+        if buttons:
+            data['reply_markup'] = json.dumps(_build_inline_keyboard(buttons))
+        files = {'photo': ('ticket.jpg', photo_bytes)}
+        response = session.post(url, data=data, files=files, verify=False)
+        if response.status_code != 200:
+            print(f"Erreur HTTP {response.status_code}: {response.text}")
+            return None
+        return response.json().get('result', {}).get('message_id')
+    except Exception as e:
+        print(f"Une erreur est survenue (send_telegram_photo_bytes) : {e}")
+        return None
+
+
+def edit_telegram_caption(groupid, message_id, caption, buttons=None):
+    """
+    Édite la LÉGENDE d'un message photo déjà envoyé -- équivalent de
+    edit_telegram_message mais pour un message photo (Telegram refuse editMessageText
+    sur un message photo, seule sa caption est éditable via editMessageCaption).
+    """
+    try:
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/editMessageCaption"
+        data = {'chat_id': groupid, 'message_id': message_id, 'caption': caption}
+        if buttons is not None:
+            data['reply_markup'] = json.dumps(_build_inline_keyboard(buttons))
+        response = session.post(url, data=data, verify=False)
+        if response.status_code != 200:
+            print(f"Erreur HTTP {response.status_code}: {response.text}")
+            return False
+        return True
+    except Exception as e:
+        print(f"Une erreur est survenue (edit_telegram_caption) : {e}")
+        return False
+
+
+def edit_telegram_message(groupid, message_id, text, buttons=None):
+    """
+    Édite un message déjà envoyé -- utilisé après un clic sur bouton pour remplacer le
+    texte (et retirer les boutons si `buttons` omis) une fois l'action faite, pour éviter
+    qu'un second clic ne redéclenche le même pari.
+    """
+    try:
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/editMessageText"
+        data = {'chat_id': groupid, 'message_id': message_id, 'text': text}
+        if buttons is not None:
+            data['reply_markup'] = json.dumps(_build_inline_keyboard(buttons))
+        response = session.post(url, data=data, verify=False)
+        if response.status_code != 200:
+            print(f"Erreur HTTP {response.status_code}: {response.text}")
+            return False
+        return True
+    except Exception as e:
+        print(f"Une erreur est survenue (edit_telegram_message) : {e}")
+        return False
+
+
+def delete_telegram_message(groupid, message_id):
+    """
+    Supprime complètement un message déjà envoyé (texte ou photo) -- utilisé après
+    "🗑 Supprimer" sur un pari dont le match est passé (cf. SCRIPTS_WATCH/main-1.py) :
+    demande utilisateur du 2026-11-08, le pari supprimé ne doit plus rien laisser
+    visible dans le chat, contrairement à edit_telegram_message qui remplacerait le
+    texte par une confirmation mais laisserait un message en place.
+    """
+    try:
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/deleteMessage"
+        data = {'chat_id': groupid, 'message_id': message_id}
+        response = session.post(url, data=data, verify=False)
+        if response.status_code != 200:
+            print(f"Erreur HTTP {response.status_code}: {response.text}")
+            return False
+        return True
+    except Exception as e:
+        print(f"Une erreur est survenue (delete_telegram_message) : {e}")
+        return False
+
+
+def edit_telegram_reply_markup(groupid, message_id, buttons):
+    """
+    Édite UNIQUEMENT le clavier inline d'un message déjà envoyé, texte inchangé --
+    utilisé pour retirer un seul bouton précis de la liste /echecs (ex: "Relancer
+    #921") dès qu'il est cliqué, sans toucher au texte ni aux autres boutons de la
+    liste. `buttons` vide ou None retire le clavier entier.
+    """
+    try:
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/editMessageReplyMarkup"
+        keyboard = _build_inline_keyboard(buttons) if buttons else {"inline_keyboard": []}
+        data = {'chat_id': groupid, 'message_id': message_id, 'reply_markup': json.dumps(keyboard)}
+        response = session.post(url, data=data, verify=False)
+        if response.status_code != 200:
+            print(f"Erreur HTTP {response.status_code}: {response.text}")
+            return False
+        return True
+    except Exception as e:
+        print(f"Une erreur est survenue (edit_telegram_reply_markup) : {e}")
+        return False
+
+
+def answer_callback_query(callback_query_id, text=None, show_alert=False):
+    """
+    Accuse réception d'un clic sur bouton inline -- retire le spinner de chargement côté
+    client Telegram. À appeler systématiquement pour CHAQUE callback_query reçu, même
+    sans texte (Telegram affiche sinon un sablier indéfiniment sur le bouton cliqué).
+    """
+    try:
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/answerCallbackQuery"
+        data = {'callback_query_id': callback_query_id}
+        if text:
+            data['text'] = text
+            data['show_alert'] = show_alert
+        session.post(url, data=data, verify=False)
+    except Exception as e:
+        print(f"Une erreur est survenue (answer_callback_query) : {e}")
+
+
+def get_updates(offset=None, timeout=30):
+    """
+    Long-polling getUpdates, filtré aux callback_query uniquement (allowed_updates) --
+    les messages normaux du chat admin sont déjà gérés par le client Telethon (compte
+    utilisateur, cf. main-1.py my_event_handler) ; les traiter aussi ici ferait doublon.
+    """
+    try:
+        url = f"https://api.telegram.org/bot{BOT_TOKEN}/getUpdates"
+        params = {'timeout': timeout, 'allowed_updates': json.dumps(['callback_query'])}
+        if offset is not None:
+            params['offset'] = offset
+        response = session.get(url, params=params, timeout=timeout + 10, verify=False)
+        if response.status_code != 200:
+            print(f"Erreur HTTP getUpdates {response.status_code}: {response.text}")
+            return []
+        return response.json().get('result', [])
+    except Exception as e:
+        print(f"Une erreur est survenue (get_updates) : {e}")
+        return []
 
 
 def send_telegram_group(groupid, message, code):

@@ -180,6 +180,30 @@ class FrancePronosScraper:
 
         page.on("response", _on_response)
 
+    async def _dismiss_stuck_overlay(self, page, wait_for_appear_s: int = 5) -> None:
+        """
+        Le site affiche parfois une modale CDK Angular non fermable au chargement
+        (ex: composant "app-member-is-out", abonnement signalé en échec malgré un
+        compte Premium actif -- cf. docstring de _start_bets_capture) qui verrouille
+        le scroll du body et peut empêcher la page de se comporter normalement
+        (retour utilisateur du 2026-11-08 : le scraping ne retournait plus rien).
+        Comme cette modale ne se ferme jamais toute seule, on attend son apparition
+        puis on la supprime directement du DOM, et on retire la classe
+        `cdk-global-scrollblock` du <body> (ajoutée par Angular CDK à l'ouverture de
+        l'overlay, jamais retirée automatiquement puisqu'on contourne sa fermeture
+        normale). Si l'overlay n'apparaît pas dans le délai, on continue sans rien
+        faire -- il n'est pas systématique.
+        """
+        try:
+            await page.wait_for_selector(".cdk-overlay-container", timeout=wait_for_appear_s * 1000)
+        except Exception:
+            return
+        await page.evaluate('''() => {
+            document.querySelectorAll('.cdk-overlay-container').forEach(el => el.remove());
+            document.body.classList.remove('cdk-global-scrollblock');
+        }''')
+        log("[FrancePronos] Overlay CDK bloquant détecté et supprimé du DOM", "info")
+
     async def _wait_for_today_bets(self, page, max_wait_s: int = 60, poll_every_s: int = 3, stable_needed_s: int = 6) -> None:
         """
         Poll self._bets_by_id (alimenté par _start_bets_capture) jusqu'à ce que des
@@ -255,6 +279,16 @@ class FrancePronosScraper:
                 equipe_1 = b.get("teamA") or ""
                 equipe_2 = b.get("teamB") or ""
                 sport = b.get("displaySport") or ""
+            # Chaque prono est signé par l'un de plusieurs rédacteurs (ex: "Anthony",
+            # "Chris", "Robin" -- champ `tipsterName` de l'API) dont les performances
+            # diffèrent largement : les regrouper tous sous le seul tipster
+            # "FrancePronos" fausserait le calcul de mise recommandée côté AuxoTracker
+            # (/api/auxobot/recommended-stake, basé sur l'historique PAR tipster -- cf.
+            # retour utilisateur du 2026-11-08). On garde le nom du rédacteur distinct
+            # du nom du site (ex: "FrancePronos Anthony"), avec repli sur le nom
+            # générique du site si `tipsterName` est absent.
+            tipster_name = (b.get("tipsterName") or "").strip()
+            tipster = f"{TIPSTER_NAME} {tipster_name}" if tipster_name else TIPSTER_NAME
             results.append({
                 "equipe_1": equipe_1,
                 "equipe_2": equipe_2,
@@ -264,7 +298,7 @@ class FrancePronosScraper:
                 "odds": b.get("odds"),
                 "date": (b.get("startAt") or "")[:10],
                 "sport": sport,
-                "tipster": "FrancePronos",
+                "tipster": tipster,
             })
 
         log(f"[FrancePronos] {len(results)} pronostic(s) du jour en attente (sur {len(self._bets_by_id)} paris reçus au total)", "info")
@@ -298,6 +332,7 @@ class FrancePronosScraper:
                     await page.goto(PRONOS_URL, wait_until="domcontentloaded", timeout=20000)
                     await page.wait_for_timeout(2000)
 
+                await self._dismiss_stuck_overlay(page)
                 await self._wait_for_today_bets(page)
                 results = self._extract_todays_pending_pronos()
             finally:

@@ -369,7 +369,8 @@ def all_script(driver):
             # entre deux cycles).
             if (float(config.global_match_win[scriptType]) < float(config.total_want_win[scriptType])
                     or (RedisIPC.any_other_match_active(exclude_script_types=['15V1', '15V2']) and not _ok_quitter_malgre_autre_match_actif())
-                    or RedisIPC.get_total_loss(exclude_script_types=['15V1', '15V2'], only_active=True) > 0):
+                    or RedisIPC.get_total_loss(exclude_script_types=['15V1', '15V2'], only_active=True) > 0
+                    or _pari_en_attente()):
                 config.log(
                     f' {scriptType} Net profit: {config.global_match_win[scriptType]} / {config.total_want_win[scriptType]}')
             else:
@@ -428,14 +429,14 @@ def all_script(driver):
                     float(config.global_match_win[st]) >= float(config.total_want_win[st]) for st in
                     config.scriptTypeList)
 
-                if all_below_one:
+                if all_below_one and _ok_quitter_malgre_autre_match_actif() and RedisIPC.get_total_loss(exclude_script_types=['15V1', '15V2'], only_active=True) <= 0 and not _pari_en_attente():
                     for st in config.scriptTypeList:
                         config.log(
                             f' {st} : Net profit: {config.global_match_win[st]} / {config.total_want_win[st]}',
                             'success', False)
                         RedisIPC.set_running(st, False)
                     return True
-                if float(config.global_match_win[scriptType]) < float(config.total_want_win[scriptType]):
+                if float(config.global_match_win[scriptType]) < float(config.total_want_win[scriptType]) or _pari_en_attente():
                     config.log(
                         f' {scriptType} Net profit: {config.global_match_win[scriptType]} / {config.total_want_win[scriptType]}')
                 else:
@@ -599,7 +600,8 @@ def all_script(driver):
                     # instantané) que les autres points de sortie de ce fichier.
                     if (float(config.global_match_win[scriptType]) < float(config.total_want_win[scriptType])
                             or (RedisIPC.any_other_match_active(exclude_script_types=['15V1', '15V2']) and not _ok_quitter_malgre_autre_match_actif())
-                            or RedisIPC.get_total_loss(exclude_script_types=['15V1', '15V2'], only_active=True) > 0):
+                            or RedisIPC.get_total_loss(exclude_script_types=['15V1', '15V2'], only_active=True) > 0
+                            or _pari_en_attente()):
                         config.log(f'Net profit: {config.global_match_win[scriptType]}')
                     else:
                         # Sortie réelle (return True), pas juste un log + continue :
@@ -646,11 +648,10 @@ def all_script(driver):
                     config.log(f' {st} Net profit: {config.global_match_win[st]} / {config.total_want_win[st]}',
                                'success', False)
                 return True
-            print('is running for ',config.newmatch)
-            print(RedisIPC.any_other_match_active(exclude_script_types=['15V1', '15V2']))
             if (float(config.global_match_win[scriptType]) < float(config.total_want_win[scriptType])
                     or (RedisIPC.any_other_match_active(exclude_script_types=['15V1', '15V2']) and not _ok_quitter_malgre_autre_match_actif())
-                    or RedisIPC.get_total_loss(exclude_script_types=['15V1', '15V2'], only_active=True) > 0):
+                    or RedisIPC.get_total_loss(exclude_script_types=['15V1', '15V2'], only_active=True) > 0
+                    or _pari_en_attente()):
                 config.log(
                     f' {scriptType} Net profit: {config.global_match_win[scriptType]} / {config.total_want_win[scriptType]}')
             else:
@@ -676,6 +677,16 @@ def all_script(driver):
                 GetAndPlaceBet(driver)
                 print('GetAndPlaceBet')
                 print(config.global_match_win)
+                if config.error:
+                    # Même correctif que Functions_431a.py (2026-11-20) : GetAndPlaceBet
+                    # a échoué à trouver/placer le marché (#ERR345 après plusieurs
+                    # tentatives) et a mis config.error -- sans ce retour immédiat, le
+                    # code continuait vers GetResult juste en dessous, qui validait un
+                    # pari jamais réellement confirmé. Constaté en direct sur
+                    # kozlov-clement-chidekh : 15V2 avait déjà atteint son objectif
+                    # (+141.24€), puis ce chemin a quand même enchaîné sur un pari
+                    # supplémentaire qui a fait basculer le résultat du match à -133.71€.
+                    continue
             if config.result == 'RUN':
                 print('RUN')
                 continue
@@ -695,7 +706,6 @@ def all_script(driver):
                 GetScoreActuel(driver)
                 if not config.set_actuel:
                     config.error = True
-                print(str(int(config.looking_game)) , str(config.jeu_actuel))
                 if str(int(config.looking_game)) == str(config.jeu_actuel) and config.score_actuel != "0:0":  ## si on est toujours sur le meme set
                     config.log('on est toujours sur le meme jeu', config.newmatch)
                     ##VALIDATION DU PARIS SI SCORE OK
@@ -706,7 +716,6 @@ def all_script(driver):
                         attempts = 2
                         while not validate_bet and not config.error and tentative < attempts:
                             tentative = tentative + 1                                     # incrémenter le compteur de tentatives
-                            print('tentative validation ' + str(tentative))
                             if ValidationDuParis(driver, True):                           # essayer de valider le pari sur le site
                                 validate_bet = True                                       # pari validé, on sortira de la boucle while
                                 if config.scriptType in ['15V1', '15V2']:
@@ -781,11 +790,9 @@ def all_script(driver):
                 config.log(f"Gain total match {config.newmatch}: {total_gain} (net gain ajouté: {config.netprofit})", 'success', False)
                 if RedisIPC.get_total_loss(config.newmatch) < 20:
                     GetIfGameEnd(driver)
-                print('is running for ',config.newmatch)
                 config.netprofit = 0
                 config.validated_bet = {}
 
-                print(RedisIPC.any_other_match_active(exclude_script_types=['15V1', '15V2']))
                 if (float(config.global_match_win[scriptType]) < float(config.total_want_win[scriptType])
                         or (RedisIPC.any_other_match_active(exclude_script_types=['15V1', '15V2']) and not _ok_quitter_malgre_autre_match_actif())
                         or RedisIPC.get_total_loss(exclude_script_types=['15V1', '15V2'], only_active=True) > 0):
@@ -824,7 +831,6 @@ def all_script(driver):
                     # VÉRIFCATION DU SET ACTUEL
                     if not config.set_actuel:
                         config.error = True
-                    print(str(int(config.looking_game)) , str(config.jeu_actuel))
                     if str(int(config.looking_game)) == str(config.jeu_actuel) and config.score_actuel != "0:0":  ## si on est toujours sur le meme set
                         #config.ScriptConfig(scriptType).reset()
                         #config.log('on est toujours sur le meme set', config.newmatch)
@@ -837,7 +843,6 @@ def all_script(driver):
                         while not validate_bet and not config.error and tentative < attempts:
                             # VÉRIFICATION DU SCORE ACTUEL
                             tentative = tentative + 1
-                            print('tentative validation ' + str(tentative))
                             PlacerMise(driver)
                             if ValidationDuParis(driver, True):
                                 validate_bet = True
@@ -879,7 +884,6 @@ def all_script(driver):
                 GetScoreActuel(driver)
                 if not config.set_actuel:
                     config.error = True
-                print(str(int(config.looking_game)) , str(config.jeu_actuel))
                 if str(int(config.looking_game)) == str(config.jeu_actuel) and config.score_actuel != "0:0":  ## si on est toujours sur le meme set
                     config.log('on est toujours sur le meme jeu', config.newmatch)
                     ##VALIDATION DU PARIS SI SCORE OK
@@ -890,7 +894,6 @@ def all_script(driver):
                         attempts = 2
                         while not validate_bet and not config.error and tentative < attempts:
                             tentative = tentative + 1                                     # incrémenter le compteur de tentatives
-                            print('tentative validation ' + str(tentative))
                             if ValidationDuParis(driver, True):                           # essayer de valider le pari sur le site
                                 validate_bet = True                                       # pari validé, on sortira de la boucle while
                                 if config.scriptType in ['15V1', '15V2']:

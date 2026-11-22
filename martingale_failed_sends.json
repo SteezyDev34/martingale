@@ -1,0 +1,2463 @@
+[
+  {
+    "script_type": "15A",
+    "timestamp": "2026-11-06 17:55:22",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-06 17:55:21",
+      "global_odds": 1.85,
+      "bet_code": "autobot-15a",
+      "stake": -1.98,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Anastasia Zakharova",
+          "equipe_2": "Lucrezia Stefanini",
+          "selection": "Bot 15A\njeu 2 | mise : 0\u20ac24 | cote : 1.85 | gain : 0\u20ac44\njeu 4 | mise : 1\u20ac13 | cote : 1.85 | perte cumul\u00e9e : 1\u20ac89\njeu 3 | mise : 0\u20ac52 | cote : 1.85 | perte cumul\u00e9e : 0\u20ac76\n... + 1 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac24)",
+          "odds": 1.85,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "30A",
+    "timestamp": "2026-11-06 18:03:40",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-06 18:03:39",
+      "global_odds": 2.7,
+      "bet_code": "autobot-30a",
+      "stake": -0.22,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Anastasia Zakharova",
+          "equipe_2": "Lucrezia Stefanini",
+          "selection": "Bot 30A\njeu 3 | mise : 1\u20ac11 | cote : 2.4 | gain : 2\u20ac66\njeu 2 | mise : 0\u20ac65 | cote : 2.4 | perte cumul\u00e9e : 1\u20ac93\njeu 4 | mise : 0\u20ac52 | cote : 2.85 | perte cumul\u00e9e : 1\u20ac28\n... + 3 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac76)",
+          "odds": 2.7,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15A",
+    "timestamp": "2026-11-06 19:05:28",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-06 19:05:27",
+      "global_odds": 1.88,
+      "bet_code": "autobot-15a",
+      "stake": -2.76,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Greet Minnen",
+          "equipe_2": "Oc\u00e9ane Dodin",
+          "selection": "Bot 15A\njeu 4 | mise : 3\u20ac72 | cote : 1.88 | gain : 6\u20ac99\njeu 3 | mise : 3\u20ac38 | cote : 1.88 | perte cumul\u00e9e : 5\u20ac70\njeu 2 | mise : 1\u20ac58 | cote : 1.88 | perte cumul\u00e9e : 2\u20ac32\n... + 1 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac74)",
+          "odds": 1.88,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15A",
+    "timestamp": "2026-11-06 19:42:56",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-06 19:42:55",
+      "global_odds": 1.95,
+      "bet_code": "autobot-15a",
+      "stake": -6.93,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Juan Carlos Prado Angelo",
+          "equipe_2": "Camilo Ugo Carabelli",
+          "selection": "Bot 15A\njeu 2 | mise : 1\u20ac29 | cote : 1.95 | gain : 2\u20ac52\njeu 1 | mise : 0\u20ac63 | cote : 1.95 | perte cumul\u00e9e : 7\u20ac81\njeu 9 | mise : 0\u20ac21 | cote : 1.95 | perte cumul\u00e9e : 7\u20ac18\n... + 8 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 6\u20ac97)",
+          "odds": 1.95,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-06 20:06:56",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-06 20:06:55",
+      "global_odds": 2.089,
+      "bet_code": "autobot-15v2",
+      "stake": -168.67,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Taylor Harry Fritz",
+          "equipe_2": "Carlos Alcaraz Garfia",
+          "selection": "Bot 15V2\njeu 2 | mise : 5\u20ac17 | cote : 2.608 | gain : 13\u20ac48\njeu 2 | mise : 3\u20ac19 | cote : 2.608 | perte cumul\u00e9e : 191\u20ac99\njeu 1 | mise : 1\u20ac97 | cote : 2.608 | perte cumul\u00e9e : 188\u20ac80\n... + 7 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 186\u20ac83)",
+          "odds": 2.089,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-06 20:24:57",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-06 20:24:56",
+      "global_odds": 1.432,
+      "bet_code": "autobot-15v1",
+      "stake": -3.13,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Taylor Harry Fritz",
+          "equipe_2": "Carlos Alcaraz Garfia",
+          "selection": "Bot 15V1\njeu 7 | mise : 9\u20ac21 | cote : 1.432 | gain : 13\u20ac19\njeu 7 | mise : 2\u20ac78 | cote : 1.432 | perte cumul\u00e9e : 5\u20ac33\njeu 1 | mise : 2\u20ac55 | cote : 1.432 | perte cumul\u00e9e : 2\u20ac55",
+          "odds": 1.432,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15A",
+    "timestamp": "2026-11-06 21:03:08",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-06 21:03:07",
+      "global_odds": 1.9,
+      "bet_code": "autobot-15a",
+      "stake": -28.04,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Keaton Hance",
+          "equipe_2": "Aidan McHugh",
+          "selection": "Bot 15A\njeu 1 | mise : 26\u20ac43 | cote : 1.9 | gain : 50\u20ac22\njeu 9 | mise : 26\u20ac43 | cote : 1.9 | perte cumul\u00e9e : 49\u20ac02\njeu 8 | mise : 12\u20ac52 | cote : 1.9 | perte cumul\u00e9e : 22\u20ac59\n... + 3 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 10\u20ac07)",
+          "odds": 1.9,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15A",
+    "timestamp": "2026-11-06 21:18:28",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-06 21:18:27",
+      "global_odds": 1.92,
+      "bet_code": "autobot-15a",
+      "stake": -0.33,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Juan Pablo Ficovich",
+          "equipe_2": "Federico Coria",
+          "selection": "Bot 15A\njeu 3 | mise : 4\u20ac04 | cote : 1.92 | gain : 7\u20ac76\njeu 2 | mise : 2\u20ac72 | cote : 1.92 | perte cumul\u00e9e : 4\u20ac02\njeu 1 | mise : 1\u20ac30 | cote : 1.92 | perte cumul\u00e9e : 1\u20ac30",
+          "odds": 1.92,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15A",
+    "timestamp": "2026-11-06 22:12:28",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-06 22:12:27",
+      "global_odds": 1.88,
+      "bet_code": "autobot-15a",
+      "stake": -4.18,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Juan Pablo Ficovich",
+          "equipe_2": "Federico Coria",
+          "selection": "Bot 15A\njeu 3 | mise : 2\u20ac71 | cote : 1.88 | gain : 5\u20ac09\njeu 2 | mise : 1\u20ac77 | cote : 1.88 | perte cumul\u00e9e : 6\u20ac06\njeu 1 | mise : 0\u20ac83 | cote : 1.88 | perte cumul\u00e9e : 4\u20ac29\n... + 2 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 3\u20ac46)",
+          "odds": 1.88,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-11 10:55:21",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-11 10:55:21",
+      "global_odds": 1.66,
+      "bet_code": "autobot-15v1",
+      "stake": 17.92,
+      "stake_type": "currency",
+      "result": "lost",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Michael Geerts",
+          "equipe_2": "Sumit Nagal",
+          "selection": "Bot 15V1\njeu 2 | mise : 4\u20ac80 | cote : 1.66 | perte cumul\u00e9e : 17\u20ac92\njeu 2 | mise : 1\u20ac91 | cote : 1.66 | perte cumul\u00e9e : 13\u20ac12\njeu 2 | mise : 0\u20ac76 | cote : 1.66 | perte cumul\u00e9e : 11\u20ac21\n... + 3 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 10\u20ac45)",
+          "odds": 1.66,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-11 18:21:19",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-11 18:21:19",
+      "global_odds": 2.35,
+      "bet_code": "autobot-300",
+      "stake": 2.44,
+      "stake_type": "currency",
+      "result": "lost",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Andrey Chepelev",
+          "equipe_2": "Andrea Paolini",
+          "selection": "Bot 300\njeu 3 | mise : 1\u20ac55 | cote : 2.35 | perte cumul\u00e9e : 2\u20ac44\njeu 2 | mise : 0\u20ac89 | cote : 2.35 | perte cumul\u00e9e : 0\u20ac89",
+          "odds": 2.35,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-14 22:12:29",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-14 22:12:28",
+      "global_odds": 2.3773,
+      "bet_code": "autobot-15v2",
+      "stake": 3.63,
+      "stake_type": "currency",
+      "result": "lost",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Abedallah Shelbayh",
+          "equipe_2": "Daniel Milavsky",
+          "selection": "Bot 15V2\njeu 7 | mise : 0\u20ac69 | cote : 2.465 | perte cumul\u00e9e : 3\u20ac63\njeu 7 | mise : 0\u20ac41 | cote : 2.465 | perte cumul\u00e9e : 2\u20ac94\njeu 6 | mise : 0\u20ac36 | cote : 2.25 | perte cumul\u00e9e : 2\u20ac53\n... + 8 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 2\u20ac17)",
+          "odds": 2.3773,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-16 13:51:32",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 13:51:31",
+      "global_odds": 1.5,
+      "bet_code": "autobot-15v1",
+      "stake": 0.8,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Arvid Nordquist",
+          "equipe_2": "Svyatoslav Gulin",
+          "selection": "Bot 15V1\njeu 2 | mise : 1\u20ac02 | cote : 1.55 | gain : 1\u20ac58\njeu 1 | mise : 0\u20ac44 | cote : 1.45 | perte cumul\u00e9e : 0\u20ac44",
+          "odds": 1.5,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-16 13:56:23",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 13:56:22",
+      "global_odds": 1.904,
+      "bet_code": "autobot-150",
+      "stake": 0.22,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Maria Garcia Cid",
+          "equipe_2": "Gaia Maduzzi",
+          "selection": "Bot 150\njeu 1 | mise : 0\u20ac44 | cote : 1.904 | gain : 0\u20ac84",
+          "odds": 1.904,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-16 13:56:54",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 13:56:53",
+      "global_odds": 3.55,
+      "bet_code": "autobot-300",
+      "stake": 0.12,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Maria Garcia Cid",
+          "equipe_2": "Gaia Maduzzi",
+          "selection": "Bot 300\njeu 1 | mise : 0\u20ac20 | cote : 3.55 | gain : 0\u20ac71",
+          "odds": 3.55,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "015",
+    "timestamp": "2026-11-16 14:00:29",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:00:27",
+      "global_odds": 1.795,
+      "bet_code": "autobot-015",
+      "stake": 1.13,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Maria Garcia Cid",
+          "equipe_2": "Gaia Maduzzi",
+          "selection": "Bot 015\njeu 2 | mise : 0\u20ac50 | cote : 1.795 | gain : 0\u20ac90\njeu 1 | mise : 0\u20ac50 | cote : 1.795 | perte cumul\u00e9e : 0\u20ac50",
+          "odds": 1.795,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-16 14:00:37",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:00:37",
+      "global_odds": 2.1925,
+      "bet_code": "autobot-15v2",
+      "stake": 0.34,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Maria Garcia Cid",
+          "equipe_2": "Gaia Maduzzi",
+          "selection": "Bot 15V2\njeu 2 | mise : 0\u20ac90 | cote : 1.995 | gain : 1\u20ac80\njeu 1 | mise : 5\u20ac76 | cote : 1.795 | perte cumul\u00e9e : 12\u20ac68\njeu 1 | mise : 2\u20ac55 | cote : 1.795 | perte cumul\u00e9e : 6\u20ac92\n... + 7 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 4\u20ac37)",
+          "odds": 2.1925,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-16 14:04:26",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:04:25",
+      "global_odds": 1.48,
+      "bet_code": "autobot-150",
+      "stake": 2.56,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Luka Mikrut",
+          "equipe_2": "Michael Agwi",
+          "selection": "Bot 150\njeu 2 | mise : 0\u20ac83 | cote : 1.48 | gain : 1\u20ac23",
+          "odds": 1.48,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-16 14:04:58",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:04:57",
+      "global_odds": 2.2,
+      "bet_code": "autobot-300",
+      "stake": 0.61,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Luka Mikrut",
+          "equipe_2": "Michael Agwi",
+          "selection": "Bot 300\njeu 2 | mise : 0\u20ac33 | cote : 2.2 | gain : 0\u20ac73",
+          "odds": 2.2,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-16 14:05:06",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:05:05",
+      "global_odds": 2.3712,
+      "bet_code": "autobot-15v2",
+      "stake": 0.15,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Luka Mikrut",
+          "equipe_2": "Michael Agwi",
+          "selection": "Bot 15V2\njeu 2 | mise : 1\u20ac41 | cote : 2.465 | gain : 3\u20ac48\njeu 2 | mise : 0\u20ac84 | cote : 2.465 | perte cumul\u00e9e : 1\u20ac71\njeu 2 | mise : 0\u20ac50 | cote : 2.465 | perte cumul\u00e9e : 0\u20ac87\n... + 1 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac37)",
+          "odds": 2.3712,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-16 14:05:39",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:05:38",
+      "global_odds": 1.4872,
+      "bet_code": "autobot-15v1",
+      "stake": 0.82,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Luka Mikrut",
+          "equipe_2": "Michael Agwi",
+          "selection": "Bot 15V1\njeu 2 | mise : 1\u20ac53 | cote : 1.432 | gain : 2\u20ac19\njeu 2 | mise : 0\u20ac46 | cote : 1.432 | perte cumul\u00e9e : 3\u20ac68\njeu 2 | mise : 2\u20ac56 | cote : 1.48 | perte cumul\u00e9e : 3\u20ac22\n... + 1 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac66)",
+          "odds": 1.4872,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-16 14:18:41",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:18:40",
+      "global_odds": 1.57,
+      "bet_code": "autobot-150",
+      "stake": 14.65,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Lewie Lane",
+          "equipe_2": "Guilherme Valdoleiros",
+          "selection": "Bot 150\njeu 3 | mise : 5\u20ac32 | cote : 1.57 | gain : 8\u20ac35\njeu 2 | mise : 1\u20ac93 | cote : 1.57 | perte cumul\u00e9e : 2\u20ac63\njeu 1 | mise : 0\u20ac70 | cote : 1.57 | perte cumul\u00e9e : 0\u20ac70",
+          "odds": 1.57,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-16 14:18:55",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:18:53",
+      "global_odds": 2.5,
+      "bet_code": "autobot-300",
+      "stake": 0.14,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Lewie Lane",
+          "equipe_2": "Guilherme Valdoleiros",
+          "selection": "Bot 300\njeu 3 | mise : 0\u20ac75 | cote : 2.5 | gain : 1\u20ac88\njeu 2 | mise : 0\u20ac45 | cote : 2.5 | perte cumul\u00e9e : 0\u20ac72\njeu 1 | mise : 0\u20ac27 | cote : 2.5 | perte cumul\u00e9e : 0\u20ac27",
+          "odds": 2.5,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-16 14:18:56",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:18:55",
+      "global_odds": 3.016,
+      "bet_code": "autobot-15v2",
+      "stake": 0.09,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Carlos Alcaraz Garfia",
+          "equipe_2": "Frances Tiafoe",
+          "selection": "Bot 15V2\njeu 2 | mise : 1\u20ac61 | cote : 3.344 | gain : 5\u20ac38\njeu 2 | mise : 1\u20ac13 | cote : 3.344 | perte cumul\u00e9e : 1\u20ac42\njeu 1 | mise : 0\u20ac29 | cote : 2.36 | perte cumul\u00e9e : 0\u20ac29",
+          "odds": 3.016,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-16 14:19:57",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:19:56",
+      "global_odds": 1.44,
+      "bet_code": "autobot-15v1",
+      "stake": 0.91,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Carlos Alcaraz Garfia",
+          "equipe_2": "Frances Tiafoe",
+          "selection": "Bot 15V1\njeu 2 | mise : 29\u20ac82 | cote : 1.28 | gain : 38\u20ac17\njeu 1 | mise : 2\u20ac25 | cote : 1.52 | perte cumul\u00e9e : 3\u20ac02\njeu 1 | mise : 0\u20ac77 | cote : 1.52 | perte cumul\u00e9e : 0\u20ac77",
+          "odds": 1.44,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-16 14:29:00",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:28:58",
+      "global_odds": 1.605,
+      "bet_code": "autobot-150",
+      "stake": 0.33,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Carlos Alcaraz Garfia",
+          "equipe_2": "Frances Tiafoe",
+          "selection": "Bot 150\njeu 5 | mise : 0\u20ac33 | cote : 1.605 | gain : 0\u20ac53",
+          "odds": 1.605,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-16 14:29:28",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:29:27",
+      "global_odds": 2.75,
+      "bet_code": "autobot-300",
+      "stake": 0.36,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Carlos Alcaraz Garfia",
+          "equipe_2": "Frances Tiafoe",
+          "selection": "Bot 300\njeu 5 | mise : 0\u20ac23 | cote : 2.75 | gain : 0\u20ac63",
+          "odds": 2.75,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15A",
+    "timestamp": "2026-11-16 14:33:20",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:33:20",
+      "global_odds": 1.88,
+      "bet_code": "autobot-15a",
+      "stake": 0.49,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Carlos Alcaraz Garfia",
+          "equipe_2": "Frances Tiafoe",
+          "selection": "Bot 15A\njeu 6 | mise : 0\u20ac23 | cote : 1.88 | gain : 0\u20ac43\njeu 5 | mise : 0\u20ac45 | cote : 1.88 | perte cumul\u00e9e : 0\u20ac45",
+          "odds": 1.88,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "30A",
+    "timestamp": "2026-11-16 14:50:09",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:50:08",
+      "global_odds": 2.5,
+      "bet_code": "autobot-30a",
+      "stake": 0.24,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Carlos Alcaraz Garfia",
+          "equipe_2": "Frances Tiafoe",
+          "selection": "Bot 30A\njeu 3 | mise : 0\u20ac20 | cote : 2.5 | gain : 0\u20ac50\njeu 2 | mise : 0\u20ac23 | cote : 2.5 | perte cumul\u00e9e : 1\u20ac50\njeu 1 | mise : 0\u20ac20 | cote : 2.5 | perte cumul\u00e9e : 1\u20ac27\n... + 5 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 1\u20ac07)",
+          "odds": 2.5,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-16 14:55:15",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 14:55:14",
+      "global_odds": 1.48,
+      "bet_code": "autobot-150",
+      "stake": 1.29,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Hugo Maia",
+          "equipe_2": "Batiste Guerra",
+          "selection": "Bot 150\njeu 1 | mise : 0\u20ac42 | cote : 1.48 | gain : 0\u20ac62",
+          "odds": 1.48,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-16 15:22:29",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 15:22:28",
+      "global_odds": 1.4196,
+      "bet_code": "autobot-15v1",
+      "stake": 26.36,
+      "stake_type": "currency",
+      "result": "lost",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Carlos Alcaraz Garfia",
+          "equipe_2": "Frances Tiafoe",
+          "selection": "Bot 15V1\njeu 8 | mise : 6\u20ac54 | cote : 1.28 | perte cumul\u00e9e : 26\u20ac36\njeu 8 | mise : 1\u20ac43 | cote : 1.28 | perte cumul\u00e9e : 19\u20ac82\njeu 7 | mise : 0\u20ac70 | cote : 1.57 | perte cumul\u00e9e : 18\u20ac39\n... + 13 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 17\u20ac69)",
+          "odds": 1.4196,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-16 15:22:29",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 15:22:28",
+      "global_odds": 2.5949,
+      "bet_code": "autobot-15v2",
+      "stake": 142.67,
+      "stake_type": "currency",
+      "result": "lost",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Carlos Alcaraz Garfia",
+          "equipe_2": "Frances Tiafoe",
+          "selection": "Bot 15V2\njeu 8 | mise : 0\u20ac20 | cote : 3.344 | perte cumul\u00e9e : 142\u20ac67\njeu 7 | mise : 1\u20ac04 | cote : 2.25 | perte cumul\u00e9e : 142\u20ac47\njeu 7 | mise : 0\u20ac58 | cote : 2.25 | perte cumul\u00e9e : 141\u20ac43\n... + 30 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 140\u20ac85)",
+          "odds": 2.5949,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-16 15:41:51",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 15:41:50",
+      "global_odds": 3.25,
+      "bet_code": "autobot-300",
+      "stake": 0.39,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Hugo Maia",
+          "equipe_2": "Batiste Guerra",
+          "selection": "Bot 300\njeu 8 | mise : 0\u20ac27 | cote : 3.25 | gain : 0\u20ac88\njeu 7 | mise : 0\u20ac20 | cote : 3.25 | perte cumul\u00e9e : 1\u20ac20\njeu 6 | mise : 0\u20ac20 | cote : 3.25 | perte cumul\u00e9e : 1\u20ac00\n... + 4 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac80)",
+          "odds": 3.25,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-16 15:42:33",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 15:42:33",
+      "global_odds": 1.795,
+      "bet_code": "autobot-15v1",
+      "stake": 0.25,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Valentina Losciale",
+          "equipe_2": "Carlotta Moccia",
+          "selection": "Bot 15V1\njeu 1 | mise : 1\u20ac09 | cote : 1.795 | gain : 1\u20ac96",
+          "odds": 1.795,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "015",
+    "timestamp": "2026-11-16 15:45:29",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 15:45:26",
+      "global_odds": 1.57,
+      "bet_code": "autobot-015",
+      "stake": 0.35,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Eleni Tsetsou",
+          "equipe_2": "Jule Niemeier",
+          "selection": "Bot 015\njeu 6 | mise : 0\u20ac35 | cote : 1.57 | gain : 0\u20ac55",
+          "odds": 1.57,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-16 16:21:50",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 16:21:47",
+      "global_odds": 1.432,
+      "bet_code": "autobot-150",
+      "stake": 1.53,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Samir Banerjee",
+          "equipe_2": "Hoyoung Roh",
+          "selection": "Bot 150\njeu 3 | mise : 0\u20ac46 | cote : 1.432 | gain : 0\u20ac66",
+          "odds": 1.432,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-16 16:28:16",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 16:28:15",
+      "global_odds": 2.02,
+      "bet_code": "autobot-300",
+      "stake": 0.39,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Samir Banerjee",
+          "equipe_2": "Hoyoung Roh",
+          "selection": "Bot 300\njeu 4 | mise : 0\u20ac20 | cote : 2.02 | gain : 0\u20ac40\njeu 3 | mise : 0\u20ac20 | cote : 2.02 | perte cumul\u00e9e : 0\u20ac20",
+          "odds": 2.02,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-16 16:28:20",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 16:28:19",
+      "global_odds": 2.2818,
+      "bet_code": "autobot-15v2",
+      "stake": 0.61,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Shintaro Mochizuki",
+          "equipe_2": "Lorenzo Giustino",
+          "selection": "Bot 15V2\njeu 5 | mise : 0\u20ac62 | cote : 2.184 | gain : 1\u20ac35\njeu 5 | mise : 0\u20ac34 | cote : 2.184 | perte cumul\u00e9e : 2\u20ac59\njeu 5 | mise : 0\u20ac20 | cote : 2.184 | perte cumul\u00e9e : 2\u20ac25\n... + 6 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 2\u20ac05)",
+          "odds": 2.2818,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "015",
+    "timestamp": "2026-11-16 16:36:20",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 16:36:19",
+      "global_odds": 1.725,
+      "bet_code": "autobot-015",
+      "stake": 0.66,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Julia Pretti",
+          "equipe_2": "Sofia Omati Albieri",
+          "selection": "Bot 015\njeu 2 | mise : 0\u20ac28 | cote : 1.725 | gain : 0\u20ac48",
+          "odds": 1.725,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "030",
+    "timestamp": "2026-11-16 16:37:01",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 16:37:01",
+      "global_odds": 2.95,
+      "bet_code": "autobot-030",
+      "stake": 0.2,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Julia Pretti",
+          "equipe_2": "Sofia Omati Albieri",
+          "selection": "Bot 030\njeu 2 | mise : 0\u20ac20 | cote : 2.95 | gain : 0\u20ac59",
+          "odds": 2.95,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-16 16:39:12",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 16:39:11",
+      "global_odds": 1.6283,
+      "bet_code": "autobot-15v1",
+      "stake": 1.27,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Daniel De Jonge",
+          "equipe_2": "Benjamin Thomas George",
+          "selection": "Bot 15V1\njeu 6 | mise : 0\u20ac83 | cote : 1.725 | gain : 1\u20ac43\njeu 5 | mise : 2\u20ac32 | cote : 1.57 | perte cumul\u00e9e : 4\u20ac78\njeu 5 | mise : 0\u20ac84 | cote : 1.57 | perte cumul\u00e9e : 2\u20ac46\n... + 3 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 1\u20ac62)",
+          "odds": 1.6283,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-16 16:40:38",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 16:40:37",
+      "global_odds": 1.995,
+      "bet_code": "autobot-150",
+      "stake": 0.8,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Julia Pretti",
+          "equipe_2": "Sofia Omati Albieri",
+          "selection": "Bot 150\njeu 3 | mise : 0\u20ac40 | cote : 1.995 | gain : 0\u20ac80\njeu 2 | mise : 0\u20ac20 | cote : 1.995 | perte cumul\u00e9e : 0\u20ac20",
+          "odds": 1.995,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-16 16:45:02",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 16:45:01",
+      "global_odds": 2.36,
+      "bet_code": "autobot-15v2",
+      "stake": 0.15,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Nicolai Budkov Kjaer",
+          "equipe_2": "Mika Brunold",
+          "selection": "Bot 15V2\njeu 2 | mise : 0\u20ac29 | cote : 2.36 | gain : 0\u20ac68\njeu 1 | mise : 1\u20ac02 | cote : 2.36 | perte cumul\u00e9e : 1\u20ac61\njeu 1 | mise : 0\u20ac59 | cote : 2.36 | perte cumul\u00e9e : 0\u20ac59",
+          "odds": 2.36,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-16 16:59:57",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 16:59:56",
+      "global_odds": 4.05,
+      "bet_code": "autobot-300",
+      "stake": 0.2,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Julia Pretti",
+          "equipe_2": "Sofia Omati Albieri",
+          "selection": "Bot 300\njeu 7 | mise : 0\u20ac20 | cote : 4.05 | gain : 0\u20ac81\njeu 6 | mise : 0\u20ac20 | cote : 4.05 | perte cumul\u00e9e : 1\u20ac00\njeu 5 | mise : 0\u20ac20 | cote : 4.05 | perte cumul\u00e9e : 0\u20ac80\n... + 3 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac60)",
+          "odds": 4.05,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-16 16:59:59",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 16:59:58",
+      "global_odds": 2.184,
+      "bet_code": "autobot-15v1",
+      "stake": 0.17,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Luisa Meyer Auf Der Heide",
+          "equipe_2": "Alicia Reichel",
+          "selection": "Bot 15V1\njeu 1 | mise : 0\u20ac51 | cote : 2.184 | gain : 1\u20ac11",
+          "odds": 2.184,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "30A",
+    "timestamp": "2026-11-16 17:09:48",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 17:09:47",
+      "global_odds": 2.8,
+      "bet_code": "autobot-30a",
+      "stake": 0.2,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Bryce Nakashima",
+          "equipe_2": "Shunsuke Mitsui",
+          "selection": "Bot 30A\njeu 1 | mise : 0\u20ac20 | cote : 2.8 | gain : 0\u20ac56",
+          "odds": 2.8,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-16 17:13:52",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 17:13:51",
+      "global_odds": 1.48,
+      "bet_code": "autobot-150",
+      "stake": 3.98,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Bryce Nakashima",
+          "equipe_2": "Shunsuke Mitsui",
+          "selection": "Bot 150\njeu 2 | mise : 1\u20ac29 | cote : 1.48 | gain : 1\u20ac91\njeu 1 | mise : 0\u20ac42 | cote : 1.48 | perte cumul\u00e9e : 0\u20ac42",
+          "odds": 1.48,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15A",
+    "timestamp": "2026-11-16 17:14:46",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 17:14:45",
+      "global_odds": 2.0,
+      "bet_code": "autobot-15a",
+      "stake": 0.8,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Bryce Nakashima",
+          "equipe_2": "Shunsuke Mitsui",
+          "selection": "Bot 15A\njeu 2 | mise : 0\u20ac40 | cote : 2.0 | gain : 0\u20ac80\njeu 1 | mise : 0\u20ac20 | cote : 2.0 | perte cumul\u00e9e : 0\u20ac20",
+          "odds": 2.0,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-16 17:26:08",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 17:26:07",
+      "global_odds": 2.25,
+      "bet_code": "autobot-300",
+      "stake": 0.36,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Bryce Nakashima",
+          "equipe_2": "Shunsuke Mitsui",
+          "selection": "Bot 300\njeu 4 | mise : 0\u20ac20 | cote : 2.25 | gain : 0\u20ac45\njeu 3 | mise : 0\u20ac20 | cote : 2.25 | perte cumul\u00e9e : 0\u20ac72\njeu 2 | mise : 0\u20ac32 | cote : 2.25 | perte cumul\u00e9e : 0\u20ac52\n... + 1 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac20)",
+          "odds": 2.25,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-16 17:26:25",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 17:26:25",
+      "global_odds": 2.3217,
+      "bet_code": "autobot-15v2",
+      "stake": 0.59,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Bryce Nakashima",
+          "equipe_2": "Shunsuke Mitsui",
+          "selection": "Bot 15V2\njeu 4 | mise : 0\u20ac32 | cote : 2.25 | gain : 0\u20ac72\njeu 4 | mise : 0\u20ac20 | cote : 2.25 | perte cumul\u00e9e : 2\u20ac39\njeu 3 | mise : 0\u20ac20 | cote : 2.465 | perte cumul\u00e9e : 2\u20ac19\n... + 3 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 1\u20ac99)",
+          "odds": 2.3217,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "015",
+    "timestamp": "2026-11-16 17:33:29",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 17:33:27",
+      "global_odds": 2.36,
+      "bet_code": "autobot-015",
+      "stake": 0.2,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Valentin Guadagno",
+          "equipe_2": "Pedro Liborio",
+          "selection": "Bot 015\njeu 6 | mise : 0\u20ac20 | cote : 2.36 | gain : 0\u20ac47",
+          "odds": 2.36,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-16 17:44:29",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 17:44:28",
+      "global_odds": 2.13,
+      "bet_code": "autobot-15v2",
+      "stake": 0.35,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Nicol\u00e1s Kicker",
+          "equipe_2": "Johan Nikles",
+          "selection": "Bot 15V2\njeu 2 | mise : 1\u20ac95 | cote : 2.09 | gain : 4\u20ac08\njeu 2 | mise : 1\u20ac02 | cote : 2.09 | perte cumul\u00e9e : 1\u20ac83\njeu 2 | mise : 0\u20ac53 | cote : 2.09 | perte cumul\u00e9e : 0\u20ac81\n... + 1 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac28)",
+          "odds": 2.13,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-16 17:56:43",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 17:56:42",
+      "global_odds": 2.5433,
+      "bet_code": "autobot-15v2",
+      "stake": 0.14,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Drew Van Orderlain",
+          "equipe_2": "Theodore Dean",
+          "selection": "Bot 15V2\njeu 5 | mise : 0\u20ac37 | cote : 2.09 | gain : 0\u20ac77\njeu 4 | mise : 2\u20ac79 | cote : 2.608 | perte cumul\u00e9e : 7\u20ac07\njeu 3 | mise : 1\u20ac72 | cote : 2.608 | perte cumul\u00e9e : 4\u20ac28\n... + 5 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 2\u20ac56)",
+          "odds": 2.5433,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-16 17:58:03",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-16 17:58:02",
+      "global_odds": 1.52,
+      "bet_code": "autobot-150",
+      "stake": 0.92,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Valentin Guadagno",
+          "equipe_2": "Pedro Liborio",
+          "selection": "Bot 150\njeu 1 | mise : 0\u20ac20 | cote : 1.52 | gain : 0\u20ac30\njeu 8 | mise : 0\u20ac38 | cote : 1.52 | perte cumul\u00e9e : 1\u20ac14\njeu 7 | mise : 0\u20ac38 | cote : 1.52 | perte cumul\u00e9e : 0\u20ac76\n... + 1 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac38)",
+          "odds": 1.52,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-19 05:21:24",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 05:21:24",
+      "global_odds": 1.496,
+      "bet_code": "autobot-15v1",
+      "stake": 347.37,
+      "stake_type": "currency",
+      "result": "lost",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Yu Hsiou Hsu",
+          "equipe_2": "Yi Zhou",
+          "selection": "Bot 15V1\njeu 3 | mise : 231\u20ac50 | cote : 1.48 | perte cumul\u00e9e : 347\u20ac37\njeu 3 | mise : 75\u20ac08 | cote : 1.48 | perte cumul\u00e9e : 115\u20ac87\njeu 2 | mise : 24\u20ac35 | cote : 1.48 | perte cumul\u00e9e : 40\u20ac79\n... + 7 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 16\u20ac44)",
+          "odds": 1.496,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-19 14:56:02",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 14:56:02",
+      "global_odds": 1.7636,
+      "bet_code": "autobot-150",
+      "stake": 0.26,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Carmen Gallardo Guevara",
+          "equipe_2": "Sophia Biolay",
+          "selection": "Bot 150\njeu 1 | mise : 0\u20ac83 | cote : 1.725 | gain : 1\u20ac43\njeu 10 | mise : 120\u20ac37 | cote : 1.995 | perte cumul\u00e9e : 289\u20ac12\njeu 5 | mise : 69\u20ac43 | cote : 1.725 | perte cumul\u00e9e : 168\u20ac75\n... + 4 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 99\u20ac32)",
+          "odds": 1.7636,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-19 15:02:46",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:02:46",
+      "global_odds": 2.9,
+      "bet_code": "autobot-300",
+      "stake": 0.11,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Carmen Gallardo Guevara",
+          "equipe_2": "Sophia Biolay",
+          "selection": "Bot 300\njeu 2 | mise : 2\u20ac57 | cote : 2.9 | gain : 7\u20ac45\njeu 1 | mise : 1\u20ac68 | cote : 2.9 | perte cumul\u00e9e : 1\u20ac68",
+          "odds": 2.9,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "015",
+    "timestamp": "2026-11-19 15:07:56",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:07:55",
+      "global_odds": 1.995,
+      "bet_code": "autobot-015",
+      "stake": 4.85,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Carmen Gallardo Guevara",
+          "equipe_2": "Sophia Biolay",
+          "selection": "Bot 015\njeu 3 | mise : 2\u20ac42 | cote : 1.995 | gain : 4\u20ac83\njeu 2 | mise : 1\u20ac21 | cote : 1.995 | perte cumul\u00e9e : 1\u20ac81\njeu 1 | mise : 0\u20ac60 | cote : 1.995 | perte cumul\u00e9e : 0\u20ac60",
+          "odds": 1.995,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-19 15:11:21",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:11:21",
+      "global_odds": 1.605,
+      "bet_code": "autobot-150",
+      "stake": 0.33,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Adam Majchrzak",
+          "equipe_2": "Tristan McCormick",
+          "selection": "Bot 150\njeu 2 | mise : 0\u20ac99 | cote : 1.605 | gain : 1\u20ac59",
+          "odds": 1.605,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-19 15:12:04",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:12:03",
+      "global_odds": 2.7,
+      "bet_code": "autobot-300",
+      "stake": 0.98,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Adam Majchrzak",
+          "equipe_2": "Tristan McCormick",
+          "selection": "Bot 300\njeu 2 | mise : 1\u20ac88 | cote : 2.7 | gain : 5\u20ac08",
+          "odds": 2.7,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "015",
+    "timestamp": "2026-11-19 15:19:52",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:19:52",
+      "global_odds": 2.184,
+      "bet_code": "autobot-015",
+      "stake": 0.37,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Adam Majchrzak",
+          "equipe_2": "Tristan McCormick",
+          "selection": "Bot 015\njeu 5 | mise : 0\u20ac20 | cote : 2.184 | gain : 0\u20ac44\njeu 4 | mise : 0\u20ac20 | cote : 2.184 | perte cumul\u00e9e : 1\u20ac65\njeu 3 | mise : 0\u20ac94 | cote : 2.184 | perte cumul\u00e9e : 1\u20ac45\n... + 1 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac51)",
+          "odds": 2.184,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "5P",
+    "timestamp": "2026-11-19 15:24:11",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:24:11",
+      "global_odds": 3.4,
+      "bet_code": "autobot-5p",
+      "stake": 0.08,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Romain Gales",
+          "equipe_2": "Mikail Alimli",
+          "selection": "Bot 5P\njeu 4 | mise : 0\u20ac25 | cote : 3.4 | gain : 0\u20ac85\njeu 3 | mise : 0\u20ac25 | cote : 3.4 | perte cumul\u00e9e : 10\u20ac54\njeu 2 | mise : 0\u20ac35 | cote : 3.4 | perte cumul\u00e9e : 10\u20ac29\n... + 5 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 9\u20ac94)",
+          "odds": 3.4,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-19 15:28:44",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:28:43",
+      "global_odds": 1.9892,
+      "bet_code": "autobot-15v2",
+      "stake": 1.21,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Carmen Gallardo Guevara",
+          "equipe_2": "Sophia Biolay",
+          "selection": "Bot 15V2\njeu 8 | mise : 2\u20ac70 | cote : 1.904 | gain : 5\u20ac14\njeu 7 | mise : 58\u20ac34 | cote : 1.995 | perte cumul\u00e9e : 132\u20ac37\njeu 7 | mise : 29\u20ac10 | cote : 1.995 | perte cumul\u00e9e : 74\u20ac03\n... + 12 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 44\u20ac93)",
+          "odds": 1.9892,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-19 15:28:49",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:28:48",
+      "global_odds": 1.725,
+      "bet_code": "autobot-150",
+      "stake": 4.69,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Markus Molder",
+          "equipe_2": "Thomas Edwards",
+          "selection": "Bot 150\njeu 4 | mise : 1\u20ac97 | cote : 1.725 | gain : 3\u20ac40\njeu 3 | mise : 0\u20ac83 | cote : 1.725 | perte cumul\u00e9e : 0\u20ac83",
+          "odds": 1.725,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-19 15:29:06",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:29:05",
+      "global_odds": 1.6003,
+      "bet_code": "autobot-15v1",
+      "stake": 1.67,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Adam Majchrzak",
+          "equipe_2": "Tristan McCormick",
+          "selection": "Bot 15V1\njeu 7 | mise : 2\u20ac04 | cote : 1.57 | gain : 3\u20ac20\njeu 6 | mise : 112\u20ac37 | cote : 1.52 | perte cumul\u00e9e : 233\u20ac59\njeu 5 | mise : 38\u20ac44 | cote : 1.52 | perte cumul\u00e9e : 121\u20ac22\n... + 14 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 82\u20ac78)",
+          "odds": 1.6003,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-19 15:29:24",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:29:24",
+      "global_odds": 3.0,
+      "bet_code": "autobot-300",
+      "stake": 3.6,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Markus Molder",
+          "equipe_2": "Thomas Edwards",
+          "selection": "Bot 300\njeu 4 | mise : 2\u20ac40 | cote : 3.0 | gain : 7\u20ac20\njeu 3 | mise : 1\u20ac60 | cote : 3.0 | perte cumul\u00e9e : 1\u20ac60",
+          "odds": 3.0,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-19 15:37:11",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:37:11",
+      "global_odds": 1.725,
+      "bet_code": "autobot-150",
+      "stake": 0.28,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Lucia Bronzetti",
+          "equipe_2": "Carole Monnet",
+          "selection": "Bot 150\njeu 1 | mise : 0\u20ac83 | cote : 1.725 | gain : 1\u20ac43",
+          "odds": 1.725,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-19 15:37:38",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:37:37",
+      "global_odds": 3.1,
+      "bet_code": "autobot-300",
+      "stake": 0.09,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Lucia Bronzetti",
+          "equipe_2": "Carole Monnet",
+          "selection": "Bot 300\njeu 1 | mise : 1\u20ac52 | cote : 3.1 | gain : 4\u20ac71",
+          "odds": 3.1,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "015",
+    "timestamp": "2026-11-19 15:40:34",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:40:33",
+      "global_odds": 1.995,
+      "bet_code": "autobot-015",
+      "stake": 2.42,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Lucia Bronzetti",
+          "equipe_2": "Carole Monnet",
+          "selection": "Bot 015\njeu 2 | mise : 1\u20ac21 | cote : 1.995 | gain : 2\u20ac41\njeu 1 | mise : 0\u20ac60 | cote : 1.995 | perte cumul\u00e9e : 0\u20ac60",
+          "odds": 1.995,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15A",
+    "timestamp": "2026-11-19 15:41:05",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:41:05",
+      "global_odds": 1.85,
+      "bet_code": "autobot-15a",
+      "stake": 0.24,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Lucia Bronzetti",
+          "equipe_2": "Carole Monnet",
+          "selection": "Bot 15A\njeu 2 | mise : 1\u20ac02 | cote : 1.85 | gain : 1\u20ac89\njeu 1 | mise : 0\u20ac47 | cote : 1.85 | perte cumul\u00e9e : 0\u20ac47",
+          "odds": 1.85,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "40A",
+    "timestamp": "2026-11-19 15:57:42",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 15:57:41",
+      "global_odds": 3.0,
+      "bet_code": "autobot-40a",
+      "stake": 1.0,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Lucia Bronzetti",
+          "equipe_2": "Carole Monnet",
+          "selection": "Bot 40A\njeu 6 | mise : 0\u20ac67 | cote : 3.0 | gain : 2\u20ac01\njeu 5 | mise : 0\u20ac45 | cote : 3.0 | perte cumul\u00e9e : 2\u20ac17\njeu 4 | mise : 0\u20ac30 | cote : 3.0 | perte cumul\u00e9e : 1\u20ac72\n... + 3 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 1\u20ac42)",
+          "odds": 3.0,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-19 16:03:12",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 16:03:11",
+      "global_odds": 1.9677,
+      "bet_code": "autobot-15v2",
+      "stake": 1.24,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Dunja Maric",
+          "equipe_2": "Ada Kumru",
+          "selection": "Bot 15V2\njeu 7 | mise : 0\u20ac80 | cote : 1.995 | gain : 1\u20ac60\njeu 6 | mise : 1\u20ac95 | cote : 1.904 | perte cumul\u00e9e : 27\u20ac70\njeu 5 | mise : 4\u20ac07 | cote : 1.995 | perte cumul\u00e9e : 25\u20ac75\n... + 7 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 21\u20ac68)",
+          "odds": 1.9677,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "BREAK",
+    "timestamp": "2026-11-19 16:25:28",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 16:25:27",
+      "global_odds": 2.21,
+      "bet_code": "autobot-break",
+      "stake": 0.83,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Lucia Bronzetti",
+          "equipe_2": "Carole Monnet",
+          "selection": "Bot BREAK\njeu 9 | mise : 1\u20ac16 | cote : 2.21 | gain : 2\u20ac56\njeu 8 | mise : 1\u20ac16 | cote : 2.21 | perte cumul\u00e9e : 10\u20ac24\njeu 7 | mise : 1\u20ac16 | cote : 2.21 | perte cumul\u00e9e : 9\u20ac08\n... + 6 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 7\u20ac92)",
+          "odds": 2.21,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "30A",
+    "timestamp": "2026-11-19 16:39:03",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 16:39:02",
+      "global_odds": 2.45,
+      "bet_code": "autobot-30a",
+      "stake": 0.14,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Lucia Bronzetti",
+          "equipe_2": "Carole Monnet",
+          "selection": "Bot 30A\njeu 1 | mise : 0\u20ac28 | cote : 2.45 | gain : 0\u20ac69\njeu 11 | mise : 0\u20ac20 | cote : 2.45 | perte cumul\u00e9e : 6\u20ac05\njeu 10 | mise : 0\u20ac93 | cote : 2.45 | perte cumul\u00e9e : 5\u20ac85\n... + 9 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 4\u20ac92)",
+          "odds": 2.45,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "6P",
+    "timestamp": "2026-11-19 16:44:01",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 16:44:00",
+      "global_odds": 3.25,
+      "bet_code": "autobot-6p",
+      "stake": 0.09,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Maximus Dussault",
+          "equipe_2": "Ronald Hohmann",
+          "selection": "Bot 6P\njeu 1 | mise : 0\u20ac27 | cote : 3.25 | gain : 0\u20ac88",
+          "odds": 3.25,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "015",
+    "timestamp": "2026-11-19 16:45:27",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 16:45:26",
+      "global_odds": 2.184,
+      "bet_code": "autobot-015",
+      "stake": 0.17,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Maximus Dussault",
+          "equipe_2": "Ronald Hohmann",
+          "selection": "Bot 015\njeu 2 | mise : 0\u20ac51 | cote : 2.184 | gain : 1\u20ac11",
+          "odds": 2.184,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "5P",
+    "timestamp": "2026-11-19 16:47:15",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 16:47:14",
+      "global_odds": 3.25,
+      "bet_code": "autobot-5p",
+      "stake": 0.09,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Maximus Dussault",
+          "equipe_2": "Ronald Hohmann",
+          "selection": "Bot 5P\njeu 2 | mise : 0\u20ac39 | cote : 3.25 | gain : 1\u20ac27\njeu 1 | mise : 0\u20ac27 | cote : 3.25 | perte cumul\u00e9e : 0\u20ac27",
+          "odds": 3.25,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-19 16:58:27",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 16:58:26",
+      "global_odds": 1.605,
+      "bet_code": "autobot-150",
+      "stake": 27.22,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Maximus Dussault",
+          "equipe_2": "Ronald Hohmann",
+          "selection": "Bot 150\njeu 5 | mise : 18\u20ac51 | cote : 1.605 | gain : 29\u20ac71\njeu 4 | mise : 6\u20ac98 | cote : 1.605 | perte cumul\u00e9e : 10\u20ac60\njeu 3 | mise : 2\u20ac63 | cote : 1.605 | perte cumul\u00e9e : 3\u20ac62\n... + 1 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac99)",
+          "odds": 1.605,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-19 16:58:48",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 16:58:47",
+      "global_odds": 2.55,
+      "bet_code": "autobot-300",
+      "stake": 0.12,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Maximus Dussault",
+          "equipe_2": "Ronald Hohmann",
+          "selection": "Bot 300\njeu 5 | mise : 0\u20ac70 | cote : 2.55 | gain : 1\u20ac78\njeu 4 | mise : 0\u20ac43 | cote : 2.55 | perte cumul\u00e9e : 0\u20ac89\njeu 3 | mise : 0\u20ac26 | cote : 2.55 | perte cumul\u00e9e : 0\u20ac46\n... + 1 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac20)",
+          "odds": 2.55,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-19 17:00:35",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:00:34",
+      "global_odds": 1.48,
+      "bet_code": "autobot-150",
+      "stake": 0.42,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Jamie Mackenzie",
+          "equipe_2": "William Jansen",
+          "selection": "Bot 150\njeu 2 | mise : 1\u20ac25 | cote : 1.48 | gain : 1\u20ac85",
+          "odds": 1.48,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-19 17:01:01",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:01:00",
+      "global_odds": 2.25,
+      "bet_code": "autobot-300",
+      "stake": 4.61,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Jamie Mackenzie",
+          "equipe_2": "William Jansen",
+          "selection": "Bot 300\njeu 2 | mise : 2\u20ac56 | cote : 2.25 | gain : 5\u20ac76",
+          "odds": 2.25,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "015",
+    "timestamp": "2026-11-19 17:03:24",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:03:23",
+      "global_odds": 2.465,
+      "bet_code": "autobot-015",
+      "stake": 0.14,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Jamie Mackenzie",
+          "equipe_2": "William Jansen",
+          "selection": "Bot 015\njeu 3 | mise : 0\u20ac69 | cote : 2.465 | gain : 1\u20ac70\njeu 2 | mise : 0\u20ac41 | cote : 2.465 | perte cumul\u00e9e : 0\u20ac41",
+          "odds": 2.465,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15A",
+    "timestamp": "2026-11-19 17:04:05",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:04:04",
+      "global_odds": 2.0,
+      "bet_code": "autobot-15a",
+      "stake": 0.2,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Jamie Mackenzie",
+          "equipe_2": "William Jansen",
+          "selection": "Bot 15A\njeu 3 | mise : 0\u20ac80 | cote : 2.0 | gain : 1\u20ac60\njeu 2 | mise : 0\u20ac40 | cote : 2.0 | perte cumul\u00e9e : 0\u20ac40",
+          "odds": 2.0,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "40A",
+    "timestamp": "2026-11-19 17:15:15",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:15:14",
+      "global_odds": 3.75,
+      "bet_code": "autobot-40a",
+      "stake": 0.3,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Jamie Mackenzie",
+          "equipe_2": "William Jansen",
+          "selection": "Bot 40A\njeu 5 | mise : 0\u20ac22 | cote : 3.75 | gain : 0\u20ac82\njeu 4 | mise : 0\u20ac22 | cote : 3.75 | perte cumul\u00e9e : 0\u20ac96\njeu 3 | mise : 0\u20ac30 | cote : 3.75 | perte cumul\u00e9e : 0\u20ac74\n... + 2 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac44)",
+          "odds": 3.75,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "30A",
+    "timestamp": "2026-11-19 17:20:52",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:20:50",
+      "global_odds": 2.8,
+      "bet_code": "autobot-30a",
+      "stake": 0.31,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Jamie Mackenzie",
+          "equipe_2": "William Jansen",
+          "selection": "Bot 30A\njeu 6 | mise : 0\u20ac20 | cote : 2.8 | gain : 0\u20ac56\njeu 5 | mise : 0\u20ac20 | cote : 2.8 | perte cumul\u00e9e : 1\u20ac86\njeu 4 | mise : 0\u20ac81 | cote : 2.8 | perte cumul\u00e9e : 1\u20ac66\n... + 2 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac85)",
+          "odds": 2.8,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-19 17:22:12",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:22:12",
+      "global_odds": 1.6559,
+      "bet_code": "autobot-15v1",
+      "stake": 5.49,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Lucia Bronzetti",
+          "equipe_2": "Carole Monnet",
+          "selection": "Bot 15V1\njeu 1 | mise : 1\u20ac57 | cote : 1.725 | gain : 2\u20ac71\njeu 1 | mise : 0\u20ac66 | cote : 1.725 | perte cumul\u00e9e : 550\u20ac74\njeu 1 | mise : 0\u20ac28 | cote : 1.725 | perte cumul\u00e9e : 550\u20ac08\n... + 29 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 549\u20ac80)",
+          "odds": 1.6559,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "015",
+    "timestamp": "2026-11-19 17:41:09",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:41:08",
+      "global_odds": 2.25,
+      "bet_code": "autobot-015",
+      "stake": 0.16,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Oriol Roca Batalla",
+          "equipe_2": "Zdenek Kolar",
+          "selection": "Bot 015\njeu 1 | mise : 0\u20ac48 | cote : 2.25 | gain : 1\u20ac08",
+          "odds": 2.25,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15A",
+    "timestamp": "2026-11-19 17:41:38",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:41:37",
+      "global_odds": 1.93,
+      "bet_code": "autobot-15a",
+      "stake": 0.22,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Oriol Roca Batalla",
+          "equipe_2": "Zdenek Kolar",
+          "selection": "Bot 15A\njeu 1 | mise : 0\u20ac43 | cote : 1.93 | gain : 0\u20ac83",
+          "odds": 1.93,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "30A",
+    "timestamp": "2026-11-19 17:42:07",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:42:06",
+      "global_odds": 2.65,
+      "bet_code": "autobot-30a",
+      "stake": 0.12,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Oriol Roca Batalla",
+          "equipe_2": "Zdenek Kolar",
+          "selection": "Bot 30A\njeu 1 | mise : 0\u20ac36 | cote : 2.65 | gain : 0\u20ac95",
+          "odds": 2.65,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "5P",
+    "timestamp": "2026-11-19 17:43:32",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:43:31",
+      "global_odds": 3.5,
+      "bet_code": "autobot-5p",
+      "stake": 0.08,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Dante Pagani",
+          "equipe_2": "Rocco Valente",
+          "selection": "Bot 5P\njeu 5 | mise : 0\u20ac34 | cote : 3.5 | gain : 1\u20ac19\njeu 4 | mise : 0\u20ac24 | cote : 3.5 | perte cumul\u00e9e : 0\u20ac72\njeu 3 | mise : 0\u20ac24 | cote : 3.5 | perte cumul\u00e9e : 0\u20ac48\n... + 1 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 0\u20ac24)",
+          "odds": 3.5,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-19 17:55:21",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:55:21",
+      "global_odds": 1.5817,
+      "bet_code": "autobot-150",
+      "stake": 0.34,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Oriol Roca Batalla",
+          "equipe_2": "Zdenek Kolar",
+          "selection": "Bot 150\njeu 5 | mise : 0\u20ac33 | cote : 1.605 | gain : 0\u20ac53\njeu 2 | mise : 2\u20ac89 | cote : 1.57 | perte cumul\u00e9e : 3\u20ac94\njeu 1 | mise : 1\u20ac05 | cote : 1.57 | perte cumul\u00e9e : 1\u20ac05",
+          "odds": 1.5817,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-19 17:55:45",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:55:45",
+      "global_odds": 2.4333,
+      "bet_code": "autobot-300",
+      "stake": 0.14,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Oriol Roca Batalla",
+          "equipe_2": "Zdenek Kolar",
+          "selection": "Bot 300\njeu 5 | mise : 2\u20ac27 | cote : 2.5 | gain : 5\u20ac67\njeu 2 | mise : 0\u20ac20 | cote : 2.4 | perte cumul\u00e9e : 2\u20ac49\njeu 1 | mise : 2\u20ac29 | cote : 2.4 | perte cumul\u00e9e : 2\u20ac29",
+          "odds": 2.4333,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-19 17:55:52",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 17:55:51",
+      "global_odds": 2.5603,
+      "bet_code": "autobot-15v2",
+      "stake": 1.13,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Jamie Mackenzie",
+          "equipe_2": "William Jansen",
+          "selection": "Bot 15V2\njeu 4 | mise : 5\u20ac22 | cote : 2.465 | gain : 12\u20ac87\njeu 4 | mise : 3\u20ac10 | cote : 2.465 | perte cumul\u00e9e : 99\u20ac87\njeu 2 | mise : 8\u20ac97 | cote : 2.608 | perte cumul\u00e9e : 96\u20ac77\n... + 24 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 87\u20ac80)",
+          "odds": 2.5603,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-19 18:09:49",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 18:09:48",
+      "global_odds": 1.52,
+      "bet_code": "autobot-150",
+      "stake": 0.38,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Sebastian Dominko",
+          "equipe_2": "Gavin Young",
+          "selection": "Bot 150\njeu 1 | mise : 1\u20ac15 | cote : 1.52 | gain : 1\u20ac75",
+          "odds": 1.52,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-19 18:10:20",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 18:10:19",
+      "global_odds": 2.4,
+      "bet_code": "autobot-300",
+      "stake": 0.15,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Sebastian Dominko",
+          "equipe_2": "Gavin Young",
+          "selection": "Bot 300\njeu 1 | mise : 2\u20ac29 | cote : 2.4 | gain : 5\u20ac50",
+          "odds": 2.4,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-19 18:11:25",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 18:11:24",
+      "global_odds": 1.52,
+      "bet_code": "autobot-15v1",
+      "stake": 0.38,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Sebastian Dominko",
+          "equipe_2": "Gavin Young",
+          "selection": "Bot 15V1\njeu 1 | mise : 0\u20ac77 | cote : 1.52 | gain : 1\u20ac17",
+          "odds": 1.52,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-19 18:17:33",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 18:17:33",
+      "global_odds": 2.36,
+      "bet_code": "autobot-15v2",
+      "stake": 0.15,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Sebastian Dominko",
+          "equipe_2": "Gavin Young",
+          "selection": "Bot 15V2\njeu 4 | mise : 72\u20ac43 | cote : 2.36 | gain : 170\u20ac93\njeu 3 | mise : 41\u20ac74 | cote : 2.36 | perte cumul\u00e9e : 98\u20ac10\njeu 3 | mise : 24\u20ac05 | cote : 2.36 | perte cumul\u00e9e : 56\u20ac36\n... + 8 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 32\u20ac31)",
+          "odds": 2.36,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "150",
+    "timestamp": "2026-11-19 18:40:51",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 18:40:50",
+      "global_odds": 1.48,
+      "bet_code": "autobot-150",
+      "stake": 0.42,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Aidan Mayo",
+          "equipe_2": "Hynek Barton",
+          "selection": "Bot 150\njeu 1 | mise : 1\u20ac25 | cote : 1.48 | gain : 1\u20ac85",
+          "odds": 1.48,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15A",
+    "timestamp": "2026-11-19 18:41:47",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 18:41:46",
+      "global_odds": 1.95,
+      "bet_code": "autobot-15a",
+      "stake": 0.21,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Aidan Mayo",
+          "equipe_2": "Hynek Barton",
+          "selection": "Bot 15A\njeu 1 | mise : 0\u20ac42 | cote : 1.95 | gain : 0\u20ac82",
+          "odds": 1.95,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "30A",
+    "timestamp": "2026-11-19 18:42:26",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 18:42:25",
+      "global_odds": 2.75,
+      "bet_code": "autobot-30a",
+      "stake": 0.11,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Aidan Mayo",
+          "equipe_2": "Hynek Barton",
+          "selection": "Bot 30A\njeu 1 | mise : 0\u20ac34 | cote : 2.75 | gain : 0\u20ac94",
+          "odds": 2.75,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "40A",
+    "timestamp": "2026-11-19 18:43:08",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 18:43:08",
+      "global_odds": 3.5,
+      "bet_code": "autobot-40a",
+      "stake": 0.08,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Aidan Mayo",
+          "equipe_2": "Hynek Barton",
+          "selection": "Bot 40A\njeu 1 | mise : 0\u20ac24 | cote : 3.5 | gain : 0\u20ac84",
+          "odds": 3.5,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "300",
+    "timestamp": "2026-11-19 18:45:23",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 18:45:22",
+      "global_odds": 2.3,
+      "bet_code": "autobot-300",
+      "stake": 0.35,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Aidan Mayo",
+          "equipe_2": "Hynek Barton",
+          "selection": "Bot 300\njeu 2 | mise : 0\u20ac20 | cote : 2.3 | gain : 0\u20ac46\njeu 1 | mise : 2\u20ac46 | cote : 2.3 | perte cumul\u00e9e : 2\u20ac46",
+          "odds": 2.3,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "BREAK",
+    "timestamp": "2026-11-19 18:45:48",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 18:45:47",
+      "global_odds": 5.43,
+      "bet_code": "autobot-break",
+      "stake": 0.23,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Valeriya Strakhova",
+          "equipe_2": "Veronika Erjavec",
+          "selection": "Bot BREAK\njeu 1 | mise : 0\u20ac32 | cote : 5.43 | gain : 1\u20ac74",
+          "odds": 5.43,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "015",
+    "timestamp": "2026-11-19 18:50:53",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 18:50:52",
+      "global_odds": 2.184,
+      "bet_code": "autobot-015",
+      "stake": 0.94,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Valeriya Strakhova",
+          "equipe_2": "Veronika Erjavec",
+          "selection": "Bot 015\njeu 3 | mise : 0\u20ac51 | cote : 2.184 | gain : 1\u20ac11",
+          "odds": 2.184,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-19 18:57:53",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 18:57:52",
+      "global_odds": 1.429,
+      "bet_code": "autobot-15v1",
+      "stake": 2.33,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Aidan Mayo",
+          "equipe_2": "Hynek Barton",
+          "selection": "Bot 15V1\njeu 5 | mise : 7\u20ac79 | cote : 1.48 | gain : 11\u20ac53\njeu 4 | mise : 12\u20ac62 | cote : 1.344 | perte cumul\u00e9e : 72\u20ac07\njeu 4 | mise : 3\u20ac23 | cote : 1.344 | perte cumul\u00e9e : 59\u20ac45\n... + 5 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 56\u20ac22)",
+          "odds": 1.429,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V2",
+    "timestamp": "2026-11-19 18:57:55",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 18:57:54",
+      "global_odds": 2.6506,
+      "bet_code": "autobot-15v2",
+      "stake": 0.5,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Aidan Mayo",
+          "equipe_2": "Hynek Barton",
+          "selection": "Bot 15V2\njeu 5 | mise : 2\u20ac55 | cote : 2.465 | gain : 6\u20ac29\njeu 4 | mise : 0\u20ac57 | cote : 2.96 | perte cumul\u00e9e : 6\u20ac75\njeu 3 | mise : 0\u20ac69 | cote : 2.465 | perte cumul\u00e9e : 6\u20ac18\n... + 5 jeux pr\u00e9c\u00e9dents (perte cumul\u00e9e 5\u20ac49)",
+          "odds": 2.6506,
+          "sport_id": 2
+        }
+      ]
+    }
+  },
+  {
+    "script_type": "15V1",
+    "timestamp": "2026-11-19 19:22:49",
+    "bet_dict": {
+      "tipster": "AutoBot",
+      "bet_date": "2026-11-19 19:22:49",
+      "global_odds": 1.5785,
+      "bet_code": "autobot-15v1",
+      "stake": 0.35,
+      "stake_type": "currency",
+      "result": "win",
+      "bankroll_id": 2,
+      "event_list": [
+        {
+          "equipe_1": "Carlos Sanchez Jover",
+          "equipe_2": "Thiago Seyboth Wild",
+          "selection": "Bot 15V1\njeu 2 | mise : 5\u20ac82 | cote : 1.725 | gain : 10\u20ac04\njeu 1 | mise : 0\u20ac93 | cote : 1.432 | perte cumul\u00e9e : 0\u20ac93",
+          "odds": 1.5785,
+          "sport_id": 2
+        }
+      ]
+    }
+  }
+]

@@ -1108,6 +1108,18 @@ class StakeScraper:
     def _build_search_variants(self, selection: str, sport_id: str, intitule: str = "",
                                 equipe_1: str = "", equipe_2: str = "",
                                 equipe_1_resolved: str = "", equipe_2_resolved: str = "") -> List[str]:
+        # Normalise None -> "" pour equipe_1/equipe_2(_resolved) -- ces paramètres
+        # ont une valeur par défaut "" dans la signature, mais un appelant qui passe
+        # explicitement None (ex: équipe manquante dans l'extraction IA, cf.
+        # getTextFromImageGPT.py "ne laisse jamais equipe_2 vide") contourne ce
+        # défaut. Erreur constatée le 2026-10-28 : "'NoneType' object has no
+        # attribute 'lower'" sur un pari "Kevin Durant vs None" -- un crash Python
+        # brut au lieu d'un échec propre (match_not_found), qui masquait la vraie
+        # cause (équipe manquante) derrière une trace incompréhensible.
+        equipe_1 = equipe_1 or ""
+        equipe_2 = equipe_2 or ""
+        equipe_1_resolved = equipe_1_resolved or ""
+        equipe_2_resolved = equipe_2_resolved or ""
         sel_upper = (selection or "").strip().upper()
         scorer_m = _PLAYER_SCORER_RE.match((selection or "").strip())
         if sel_upper in ("V1", "V2") and (equipe_1 or equipe_2):
@@ -1188,6 +1200,11 @@ class StakeScraper:
 
     def _bridge_search_match(self, equipe_1: str, equipe_2: str, sport: str) -> "tuple[Optional[str], str, str]":
         from Functions.Bookmakers.StakeBridge import stake_bridge
+        # Garde None -> "" (cf. _build_search_variants) -- premier point d'entrée
+        # du flux de placement, donc le plus tôt où un equipe_1/equipe_2 manquant
+        # peut faire planter la recherche avant même d'atteindre les autres gardes.
+        equipe_1 = equipe_1 or ""
+        equipe_2 = equipe_2 or ""
         sport_slug = SPORTS_MAP.get(str(sport), "soccer")
         stake_bridge.navigate(f"{STAKE_URL}/fr/sports/{sport_slug}/matches/all")
         # navigate() attend l'événement 'complete' du chargement de page, mais le
@@ -1373,7 +1390,27 @@ class StakeScraper:
         variants = self._build_search_variants(selection, sport_id, equipe_1=equipe_1, equipe_2=equipe_2,
                                                  equipe_1_resolved=equipe_1_resolved, equipe_2_resolved=equipe_2_resolved)
         resp = stake_bridge.get_odds(variants)
-        return resp.get("odds") if resp.get("found") else None
+        if resp.get("found"):
+            return resp.get("odds")
+
+        # Fallback IA -- "limite connue v1" comblée le 2026-11-12 : aucune des
+        # variantes de label n'a matché, mais des boutons d'issue SONT bien
+        # affichés (candidates, cf. getOddsByLabel côté stake.js) -- demande à
+        # Claude de choisir le bon parmi ceux réellement présents plutôt que
+        # d'abandonner, pour les cas de formulation imprévus qu'aucune règle
+        # regex/glossaire ne peut anticiper à l'avance.
+        candidates = resp.get("candidates") or []
+        if candidates:
+            ai_label = _ai_resolve_outcome(candidates, {
+                "intitule": intitule, "selection": selection,
+                "equipe_1": equipe_1, "equipe_2": equipe_2,
+            })
+            if ai_label:
+                resp2 = stake_bridge.get_odds([ai_label])
+                if resp2.get("found"):
+                    log(f"[Stake/bridge] ✅ Cote résolue par IA: '{ai_label}'", "info")
+                    return resp2.get("odds")
+        return None
 
     def _bridge_place_bet(self, match_url: str, selection: str, sport: str, mise: float,
                            equipe_1: str = "", equipe_2: str = "", dry_run: bool = False,
@@ -1398,6 +1435,26 @@ class StakeScraper:
         if resp.get("success"):
             log("[Stake/bridge] 🧪 Pari simulé (non confirmé)" if resp.get("simulated") else "[Stake/bridge] ✅ Pari placé", "info")
             return True
+
+        # Fallback IA -- même repli que _bridge_get_odds (2026-11-12) : si le
+        # placement direct échoue mais que des boutons d'issue réels sont
+        # remontés (candidates), réessaie en ciblant exactement le label que
+        # l'IA a choisi parmi ceux-ci -- évite une incohérence avec la cote
+        # déjà annoncée en demandant le MÊME choix (mêmes candidates, même
+        # event) plutôt qu'un second avis indépendant.
+        candidates = resp.get("candidates") or []
+        if not m and not table_market and candidates:
+            ai_label = _ai_resolve_outcome(candidates, {
+                "intitule": intitule, "selection": selection,
+                "equipe_1": equipe_1, "equipe_2": equipe_2,
+            })
+            if ai_label:
+                resp2 = stake_bridge.place_bet(search_labels=[ai_label], mise=mise, dry_run=dry_run)
+                if resp2.get("success"):
+                    log(f"[Stake/bridge] ✅ Pari placé via résolution IA: '{ai_label}'", "info")
+                    return True
+                resp = resp2
+
         self._last_bridge_error = resp.get("error") or "placement_failed"
         log(f"[Stake/bridge] ❌ Échec place_bet: {resp.get('error')}", "error")
         return False
@@ -1421,13 +1478,14 @@ class StakeScraper:
                     equipe_1_resolved=equipe_1_resolved, equipe_2_resolved=equipe_2_resolved)
                 legs.append({"search_labels": variants})
 
+        log(f"[Stake/bridge] SGM jambes envoyées: {legs}", "info")
         resp = stake_bridge.place_same_game_multi(legs, mise, dry_run=dry_run)
         if resp.get("success"):
             log(f"[Stake/bridge] 🧪 Pari SGM simulé ({resp.get('selectionsClicked')} sélections @ {mise}€, non confirmé)" if resp.get("simulated")
                 else f"[Stake/bridge] ✅ Pari SGM confirmé ({resp.get('selectionsClicked')} sélections @ {mise}€)", "info")
             return True
         self._last_bridge_error = resp.get("error") or "placement_failed"
-        log(f"[Stake/bridge] ❌ Échec SGM: {resp.get('error')} ({resp.get('selectionsClicked', 0)} sélection(s))", "error")
+        log(f"[Stake/bridge] ❌ Échec SGM: {resp.get('error')} ({resp.get('selectionsClicked', 0)} sélection(s)) -- détail jambes: {resp.get('legResults')}", "error")
         return False
 
     def _bridge_place_multi_match_combo(self, matches_list: List[Dict], mise: float, dry_run: bool = False) -> Dict:
@@ -1547,6 +1605,15 @@ class StakeScraper:
                     result["odds"] = self._bridge_get_odds(match_url, bet.get("selection", ""), sport, equipe_1, equipe_2,
                                                              equipe_1_resolved=equipe_1_resolved, equipe_2_resolved=equipe_2_resolved,
                                                              intitule=bet.get("intitule", ""))
+                    if result["odds"] is None and bet.get('_known_odds'):
+                        # Repli sur la cote déjà trouvée pendant la comparaison des
+                        # bookmakers (cf. router.place_best_bet) -- cette 2e recherche
+                        # de cote est indépendante (nouvelle navigation/recherche) et
+                        # peut échouer sur un simple aléa de timing même quand le
+                        # placement qui suit immédiatement réussit (constaté le
+                        # 2026-11-10). Sans ce repli, AuxoTracker rejette le report
+                        # (global_odds requis) malgré un pari réellement placé.
+                        result["odds"] = bet['_known_odds']
                     result["success"] = self._bridge_place_bet(
                         match_url, bet.get("selection", ""), sport, mise, equipe_1, equipe_2, dry_run=dry_run,
                         equipe_1_resolved=equipe_1_resolved, equipe_2_resolved=equipe_2_resolved,
@@ -1676,8 +1743,24 @@ class StakeScraper:
 import re as _re_module
 import unicodedata as _ud
 
+# Le suffixe (sets?|jeux|games?) est OPTIONNEL (?: ... )? -- erreur constatée le
+# 2026-11-12 : un vrai ticket avait selection='Handicap 2 (+4.5)' (sans suffixe,
+# le mot "jeux" n'apparaissant que dans `intitule`: "...handicap +4.5 jeux"), ce
+# qui faisait échouer ce match -- `_match_table_market` retombait sur la
+# recherche par label classique, qui ne trouve jamais ce type de marché (la
+# valeur du handicap n'est pas dans le texte du bouton, cf. docstring de
+# _match_table_market). Quand le suffixe est absent de `selection`, on le
+# déduit depuis `intitule` (passé séparément, cf. appel plus bas).
 _SET_GAME_HANDICAP_RE = _re_module.compile(
-    r'^([12])\s*handicap\s*\(\s*([+-]?)\s*(\d+(?:[.,]\d+)?)\s*\)\s*(sets?|jeux|games?)$'
+    r'^([12])\s*handicap\s*\(\s*([+-]?)\s*(\d+(?:[.,]\d+)?)\s*\)(?:\s*(sets?|jeux|games?))?$'
+)
+# Même motif, ordre "Handicap {1|2} (...)" (mot 'handicap' en premier) -- repli
+# tolérant si l'IA inverse l'ordre malgré la règle de format (constaté le
+# 2026-11-12 : 'Handicap 2 (+4.5)' au lieu de '2 Handicap (+4.5) Jeux'). Mieux
+# vaut reconnaître les deux ordres que dépendre uniquement de la conformité du
+# prompt, déjà régulièrement prise en défaut cette session.
+_SET_GAME_HANDICAP_REVERSED_RE = _re_module.compile(
+    r'^handicap\s*([12])\s*\(\s*([+-]?)\s*(\d+(?:[.,]\d+)?)\s*\)(?:\s*(sets?|jeux|games?))?$'
 )
 _TOTAL_OVERALL_RE = _re_module.compile(r'^(?:total\s+)?(plus|moins)\s+de\s+(\d+(?:[.,]\d+)?)$')
 _TOTAL_INDIVIDUEL_RE = _re_module.compile(r'^total\s+individuel\s+([12])\s+(plus|moins)\s+de\s+(\d+(?:[.,]\d+)?)$')
@@ -1751,13 +1834,27 @@ def _match_table_market(selection: str, sport_id: str, equipe_1: str = "", equip
     recherche par label classique (comportement inchangé).
     """
     s = (selection or "").strip().lower()
+    # Même garde que _build_search_variants -- equipe_1/equipe_2 peuvent arriver
+    # à None malgré leur défaut "" dans la signature (cf. commentaire là-bas).
+    equipe_1 = equipe_1 or ""
+    equipe_2 = equipe_2 or ""
 
-    m = _SET_GAME_HANDICAP_RE.match(s)
+    m = _SET_GAME_HANDICAP_RE.match(s) or _SET_GAME_HANDICAP_REVERSED_RE.match(s)
     if m:
         team_idx = int(m.group(1))
         sign = -1 if m.group(2) == '-' else 1
         value = sign * float(m.group(3).replace(',', '.'))
-        market_label = "Set handicap" if m.group(4).startswith("set") else "Jeux handicap"
+        unit = m.group(4)
+        if not unit:
+            # Suffixe absent de `selection` (cf. commentaire sur la regex) --
+            # déduit depuis `intitule`, qui le mentionne même quand `selection`
+            # ne le fait pas. Repli sur "jeux" si ambigu : les handicaps de SETS
+            # ont des valeurs typiques ±1.5/±2.5 (1 ou 2 sets d'écart max), alors
+            # que "jeux" couvre toute valeur plus large -- un défaut "jeux" est
+            # donc le choix le plus sûr pour une valeur inconnue/atypique.
+            intitule_low = (intitule or "").lower()
+            unit = "set" if "set" in intitule_low else "jeux"
+        market_label = "Set handicap" if unit.startswith("set") else "Jeux handicap"
         target_name = equipe_1 if team_idx == 1 else equipe_2
         return {'marketLabel': market_label, 'targetName': target_name, 'handicapValue': value}
 

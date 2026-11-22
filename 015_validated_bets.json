@@ -218,5 +218,3505 @@
         "timestamp": "2026-11-04 22:18:19",
         "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/768075571-merna-refaat-edda-mamedova?platform_type=mobile",
         "api_bet_id": 44282
+    },
+    {
+        "montant": 0.22,
+        "cote": 1.904,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-06 14:54:20",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2449906-wta-chennai/768531076-mai-hontama-magda-linette?platform_type=mobile"
+    },
+    {
+        "montant": 0.46,
+        "cote": "1.904",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-06 14:56:54",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2449906-wta-chennai/768531076-mai-hontama-magda-linette?platform_type=mobile"
+    },
+    {
+        "montant": 0.97,
+        "cote": "1.904",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-06 15:01:50",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2449906-wta-chennai/768531076-mai-hontama-magda-linette?platform_type=mobile"
+    },
+    {
+        "montant": 1.41,
+        "cote": 1.85,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-06 23:04:31",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/768651113-jana-hossam-salah-evialina-laskevich?platform_type=mobile"
+    },
+    {
+        "montant": 0.96,
+        "cote": 2.25,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-06 23:07:14",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/768651113-jana-hossam-salah-evialina-laskevich?platform_type=mobile"
+    },
+    {
+        "montant": 1.41,
+        "cote": 1.85,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-06 23:10:25",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/768651113-jana-hossam-salah-evialina-laskevich?platform_type=mobile"
+    },
+    {
+        "montant": 1.55,
+        "cote": 1.775,
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-07 16:21:56",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119615-world-tennis-hilton-head-island-women/768875581-emery-combs-aya-el-aouni?platform_type=mobile"
+    },
+    {
+        "montant": 1.51,
+        "cote": 1.795,
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-07 16:24:26",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119615-world-tennis-hilton-head-island-women/768875581-emery-combs-aya-el-aouni?platform_type=mobile"
+    },
+    {
+        "montant": 1.21,
+        "cote": 1.995,
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-07 16:28:07",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119615-world-tennis-hilton-head-island-women/768875581-emery-combs-aya-el-aouni?platform_type=mobile"
+    },
+    {
+        "montant": 0.45,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-08 11:02:54",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119474-world-tennis-san-gregorio-di-catania/769121597-gianmarco-ferrari-michele-mecarelli?platform_type=mobile"
+    },
+    {
+        "montant": 0.9,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-08 11:05:05",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119474-world-tennis-san-gregorio-di-catania/769121597-gianmarco-ferrari-michele-mecarelli?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.465,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-08 15:18:47",
+        "url": "https://ca.1xbet.com/fr/live/tennis/7304-atp-paris/769186111-ben-shelton-carlos-alcaraz-garfia?platform_type=mobile"
+    },
+    {
+        "montant": 0.27,
+        "cote": "2.465",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-08 15:20:57",
+        "url": "https://ca.1xbet.com/fr/live/tennis/7304-atp-paris/769186111-ben-shelton-carlos-alcaraz-garfia?platform_type=mobile"
+    },
+    {
+        "montant": 0.46,
+        "cote": "2.465",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-08 15:24:06",
+        "url": "https://ca.1xbet.com/fr/live/tennis/7304-atp-paris/769186111-ben-shelton-carlos-alcaraz-garfia?platform_type=mobile"
+    },
+    {
+        "montant": 0.58,
+        "cote": "2.465",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-08 15:27:45",
+        "url": "https://ca.1xbet.com/fr/live/tennis/7304-atp-paris/769186111-ben-shelton-carlos-alcaraz-garfia?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-08 16:03:55",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119615-world-tennis-hilton-head-island-women/769205660-aya-el-aouni-ashley-lahey?platform_type=mobile"
+    },
+    {
+        "montant": 0.34,
+        "cote": "1.995",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-08 16:14:02",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119615-world-tennis-hilton-head-island-women/769205660-aya-el-aouni-ashley-lahey?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 1.995,
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-08 16:23:11",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119649-world-tennis-hilton-head-island/769209020-william-mirarchi-dragos-nicolae-cazacu?platform_type=mobile"
+    },
+    {
+        "montant": 0.4,
+        "cote": "1.995",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-08 16:27:05",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119649-world-tennis-hilton-head-island/769209020-william-mirarchi-dragos-nicolae-cazacu?platform_type=mobile"
+    },
+    {
+        "montant": 0.8,
+        "cote": "1.995",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-08 16:30:57",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119649-world-tennis-hilton-head-island/769209020-william-mirarchi-dragos-nicolae-cazacu?platform_type=mobile"
+    },
+    {
+        "montant": 0.72,
+        "cote": 2.36,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-08 16:39:02",
+        "url": "https://ca.1xbet.com/fr/live/tennis/6038-atp-stockholm/769214548-elias-ymer-juan-manuel-cerundolo?platform_type=mobile"
+    },
+    {
+        "montant": 0.22,
+        "cote": 1.904,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 11:27:49",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123123-world-tennis-yokohama-women-qualification/769415897-jiangxue-han-kisa-yoshioka?platform_type=mobile"
+    },
+    {
+        "montant": 1.98,
+        "cote": 1.605,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 11:42:32",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123123-world-tennis-yokohama-women-qualification/769418336-mayuka-aikawa-karen-tsutsumi?platform_type=mobile"
+    },
+    {
+        "montant": 5.26,
+        "cote": "1.605",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 11:44:46",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123123-world-tennis-yokohama-women-qualification/769418336-mayuka-aikawa-karen-tsutsumi?platform_type=mobile"
+    },
+    {
+        "montant": 13.95,
+        "cote": "1.605",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 11:55:06",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123123-world-tennis-yokohama-women-qualification/769418336-mayuka-aikawa-karen-tsutsumi?platform_type=mobile"
+    },
+    {
+        "montant": 1.21,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 15:30:54",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123078-world-tennis-santa-cruz-do-sul-qualification/769460781-franco-marini-gabriel-augusto-carvalho?platform_type=mobile"
+    },
+    {
+        "montant": 0.96,
+        "cote": 2.25,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 15:34:13",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123078-world-tennis-santa-cruz-do-sul-qualification/769460781-franco-marini-gabriel-augusto-carvalho?platform_type=mobile"
+    },
+    {
+        "montant": 1.73,
+        "cote": "2.25",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 15:39:07",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123078-world-tennis-santa-cruz-do-sul-qualification/769460781-franco-marini-gabriel-augusto-carvalho?platform_type=mobile"
+    },
+    {
+        "montant": 3.11,
+        "cote": "2.25",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 15:40:40",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123078-world-tennis-santa-cruz-do-sul-qualification/769460781-franco-marini-gabriel-augusto-carvalho?platform_type=mobile"
+    },
+    {
+        "montant": 5.6,
+        "cote": "2.25",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 15:46:06",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123078-world-tennis-santa-cruz-do-sul-qualification/769460781-franco-marini-gabriel-augusto-carvalho?platform_type=mobile"
+    },
+    {
+        "montant": 0.82,
+        "cote": 2.465,
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 15:48:40",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123078-world-tennis-santa-cruz-do-sul-qualification/769460781-franco-marini-gabriel-augusto-carvalho?platform_type=mobile"
+    },
+    {
+        "montant": 1.38,
+        "cote": "2.465",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 15:52:03",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123078-world-tennis-santa-cruz-do-sul-qualification/769460781-franco-marini-gabriel-augusto-carvalho?platform_type=mobile"
+    },
+    {
+        "montant": 1.38,
+        "cote": "2.465",
+        "jeu": 1,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 15:55:18",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123078-world-tennis-santa-cruz-do-sul-qualification/769460781-franco-marini-gabriel-augusto-carvalho?platform_type=mobile"
+    },
+    {
+        "montant": 2.32,
+        "cote": "2.465",
+        "jeu": 2,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 16:00:15",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123078-world-tennis-santa-cruz-do-sul-qualification/769460781-franco-marini-gabriel-augusto-carvalho?platform_type=mobile"
+    },
+    {
+        "montant": 2.77,
+        "cote": "2.465",
+        "jeu": 3,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 16:04:55",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123078-world-tennis-santa-cruz-do-sul-qualification/769460781-franco-marini-gabriel-augusto-carvalho?platform_type=mobile"
+    },
+    {
+        "montant": 0.75,
+        "cote": 2.608,
+        "jeu": 4,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 16:07:12",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123078-world-tennis-santa-cruz-do-sul-qualification/769460781-franco-marini-gabriel-augusto-carvalho?platform_type=mobile"
+    },
+    {
+        "montant": 1.21,
+        "cote": "2.608",
+        "jeu": 5,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 16:11:06",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123078-world-tennis-santa-cruz-do-sul-qualification/769460781-franco-marini-gabriel-augusto-carvalho?platform_type=mobile"
+    },
+    {
+        "montant": 1.33,
+        "cote": 1.904,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 22:07:46",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123300-world-tennis-chihuahua-women-qualification/769538498-judith-hernandez-miranda-kennedy-gibbs?platform_type=mobile"
+    },
+    {
+        "montant": 2.8,
+        "cote": "1.904",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 22:09:15",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123300-world-tennis-chihuahua-women-qualification/769538498-judith-hernandez-miranda-kennedy-gibbs?platform_type=mobile"
+    },
+    {
+        "montant": 4.19,
+        "cote": "1.904",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 22:12:31",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123300-world-tennis-chihuahua-women-qualification/769538498-judith-hernandez-miranda-kennedy-gibbs?platform_type=mobile"
+    },
+    {
+        "montant": 2.29,
+        "cote": "1.904",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 22:17:54",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123300-world-tennis-chihuahua-women-qualification/769538498-judith-hernandez-miranda-kennedy-gibbs?platform_type=mobile"
+    },
+    {
+        "montant": 0.82,
+        "cote": 2.465,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 22:38:08",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/769543611-nicolas-mejia-jack-kennedy?platform_type=mobile"
+    },
+    {
+        "montant": 1.38,
+        "cote": "2.465",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 22:42:31",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/769543611-nicolas-mejia-jack-kennedy?platform_type=mobile"
+    },
+    {
+        "montant": 1.67,
+        "cote": "2.465",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 22:46:35",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/769543611-nicolas-mejia-jack-kennedy?platform_type=mobile"
+    },
+    {
+        "montant": 2.0,
+        "cote": "2.465",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 22:52:58",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/769543611-nicolas-mejia-jack-kennedy?platform_type=mobile"
+    },
+    {
+        "montant": 2.4,
+        "cote": "2.465",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 23:00:03",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/769543611-nicolas-mejia-jack-kennedy?platform_type=mobile"
+    },
+    {
+        "montant": 2.87,
+        "cote": "2.465",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 23:02:59",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/769543611-nicolas-mejia-jack-kennedy?platform_type=mobile"
+    },
+    {
+        "montant": 2.03,
+        "cote": "2.465",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-09 23:07:26",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/769543611-nicolas-mejia-jack-kennedy?platform_type=mobile"
+    },
+    {
+        "montant": 2.43,
+        "cote": "2.465",
+        "jeu": 8,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-09 23:12:10",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/769543611-nicolas-mejia-jack-kennedy?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.465,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-10 13:03:02",
+        "url": "https://ca.1xbet.com/fr/live/tennis/6038-atp-stockholm/769680400-adrian-mannarino-alexander-shevchenko?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.36,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-10 17:13:50",
+        "url": "https://ca.1xbet.com/fr/live/tennis/107955-challenger-orleans/769735610-sebastian-baez-daniil-glinka?platform_type=mobile"
+    },
+    {
+        "montant": 0.29,
+        "cote": "2.36",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-10 17:15:44",
+        "url": "https://ca.1xbet.com/fr/live/tennis/107955-challenger-orleans/769735610-sebastian-baez-daniil-glinka?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.36",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-10 17:18:01",
+        "url": "https://ca.1xbet.com/fr/live/tennis/107955-challenger-orleans/769735610-sebastian-baez-daniil-glinka?platform_type=mobile"
+    },
+    {
+        "montant": 1.99,
+        "cote": 2.608,
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-11 09:37:27",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2827780-challenger-hersonissos/769909444-robin-bertrand-henry-searle?platform_type=mobile"
+    },
+    {
+        "montant": 3.23,
+        "cote": "2.608",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-11 09:44:01",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2827780-challenger-hersonissos/769909444-robin-bertrand-henry-searle?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.608,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-12 18:43:47",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/770314756-stefan-kozlov-braden-shick?platform_type=mobile"
+    },
+    {
+        "montant": 0.25,
+        "cote": "2.608",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-12 18:48:55",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/770314756-stefan-kozlov-braden-shick?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.608",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-12 18:52:17",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/770314756-stefan-kozlov-braden-shick?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.608",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-12 18:56:02",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/770314756-stefan-kozlov-braden-shick?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.608",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-12 19:00:14",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/770314756-stefan-kozlov-braden-shick?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.608",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-12 19:03:59",
+        "url": "https://ca.1xbet.com/fr/live/tennis/123621-challenger-knoxville/770314756-stefan-kozlov-braden-shick?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.25,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-13 11:13:07",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3100554-world-tennis-heraklion-women/770493970-ane-mintegi-del-olmo-tina-nadine-smith?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.184,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-14 10:41:26",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123008-world-tennis-paris-women/770788393-iva-primorac-pavicic-beatrise-zeltina?platform_type=mobile"
+    },
+    {
+        "montant": 0.34,
+        "cote": "2.184",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-14 10:43:37",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123008-world-tennis-paris-women/770788393-iva-primorac-pavicic-beatrise-zeltina?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.184",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-14 10:52:43",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123008-world-tennis-paris-women/770788393-iva-primorac-pavicic-beatrise-zeltina?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.25,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-14 11:01:21",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/770793115-valeriya-yushchenko-anais-gabriel?platform_type=mobile"
+    },
+    {
+        "montant": 0.32,
+        "cote": "2.25",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-14 11:02:54",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/770793115-valeriya-yushchenko-anais-gabriel?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.09,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-14 11:22:47",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/770799780-ilay-yoruk-diana-ioana-simionescu?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-14 11:28:34",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/770799780-ilay-yoruk-diana-ioana-simionescu?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-14 11:42:18",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123847-world-tennis-nules-women/770802963-katerina-tsygourova-neus-torner-sensano?platform_type=mobile"
+    },
+    {
+        "montant": 0.22,
+        "cote": 1.904,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-14 12:55:44",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123008-world-tennis-paris-women/770820433-isis-louise-van-den-broek-chelsea-fontenel?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.465,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-15 13:27:09",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3122726-world-tennis-paris-women-qualification/771160379-megan-mae-root-alexandra-biot?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-15 13:50:39",
+        "url": "https://ca.1xbet.com/fr/live/tennis/269455-challenger-helsinki-qualification/771165432-sumit-nagal-sebastian-gima?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "1.995",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-15 13:54:55",
+        "url": "https://ca.1xbet.com/fr/live/tennis/269455-challenger-helsinki-qualification/771165432-sumit-nagal-sebastian-gima?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.184,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-15 14:45:10",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123536-world-tennis-vale-do-lobo/771177900-daniel-jade-pavel-lagutin?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.184,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-15 21:18:19",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3120348-wta-world-tour-finals-indian-wells/771281790-elina-svitolina-mirra-andreeva?platform_type=mobile"
+    },
+    {
+        "montant": 0.34,
+        "cote": "2.184",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-15 21:19:20",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3120348-wta-world-tour-finals-indian-wells/771281790-elina-svitolina-mirra-andreeva?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.184",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-15 21:22:14",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3120348-wta-world-tour-finals-indian-wells/771281790-elina-svitolina-mirra-andreeva?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-15 21:30:51",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771289596-lui-maxted-tom-hands?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.8,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-15 23:19:57",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.22,
+        "cote": "2.8",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-15 23:24:01",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.34,
+        "cote": "2.8",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-15 23:25:46",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.53,
+        "cote": "2.8",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-15 23:29:58",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.83,
+        "cote": "2.8",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-15 23:35:24",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 1.29,
+        "cote": "2.8",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-15 23:39:57",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 2.01,
+        "cote": "2.8",
+        "jeu": 8,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-15 23:42:53",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 3.12,
+        "cote": "2.8",
+        "jeu": 9,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-15 23:46:34",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 3.12,
+        "cote": "2.8",
+        "jeu": 2,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-15 23:49:15",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 3.18,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 00:55:27",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127488-challenger-drummondville-qualification/771325118-maximilian-marterer-ben-jones?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "3.18",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 01:08:20",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127488-challenger-drummondville-qualification/771325118-maximilian-marterer-ben-jones?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.36,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 01:26:12",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771329849-derek-pham-pavle-marinkov?platform_type=mobile"
+    },
+    {
+        "montant": 0.29,
+        "cote": "2.36",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 01:30:52",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771329849-derek-pham-pavle-marinkov?platform_type=mobile"
+    },
+    {
+        "montant": 0.51,
+        "cote": "2.36",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 01:33:42",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771329849-derek-pham-pavle-marinkov?platform_type=mobile"
+    },
+    {
+        "montant": 0.88,
+        "cote": "2.36",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 01:37:18",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771329849-derek-pham-pavle-marinkov?platform_type=mobile"
+    },
+    {
+        "montant": 1.53,
+        "cote": "2.36",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 01:43:19",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771329849-derek-pham-pavle-marinkov?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.36",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 01:46:43",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771329849-derek-pham-pavle-marinkov?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.36",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 01:53:26",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771329849-derek-pham-pavle-marinkov?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.36",
+        "jeu": 8,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 01:56:14",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771329849-derek-pham-pavle-marinkov?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.36",
+        "jeu": 9,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 02:00:16",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771329849-derek-pham-pavle-marinkov?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.36",
+        "jeu": 10,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 02:03:30",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771329849-derek-pham-pavle-marinkov?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.25,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 05:00:21",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771357677-isaac-becroft-hayden-jones?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.25",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 05:02:55",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771357677-isaac-becroft-hayden-jones?platform_type=mobile"
+    },
+    {
+        "montant": 0.32,
+        "cote": "2.25",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 05:06:54",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771357677-isaac-becroft-hayden-jones?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.465,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 05:36:59",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771362207-kokoro-isomura-jason-jung?platform_type=mobile"
+    },
+    {
+        "montant": 0.27,
+        "cote": "2.465",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 05:41:06",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771362207-kokoro-isomura-jason-jung?platform_type=mobile"
+    },
+    {
+        "montant": 0.46,
+        "cote": "2.465",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 05:43:27",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2471748-challenger-sydney-qualification/771362207-kokoro-isomura-jason-jung?platform_type=mobile"
+    },
+    {
+        "montant": 0.25,
+        "cote": 1.795,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 10:18:07",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3122726-world-tennis-paris-women-qualification/771403739-severine-deppner-alexandra-biot?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.184,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 11:13:04",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127403-world-tennis-funchal-women-qualification/771414389-ella-haavisto-min-liu?platform_type=mobile"
+    },
+    {
+        "montant": 0.34,
+        "cote": "2.184",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 11:15:56",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127403-world-tennis-funchal-women-qualification/771414389-ella-haavisto-min-liu?platform_type=mobile"
+    },
+    {
+        "montant": 0.62,
+        "cote": "2.184",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 11:18:20",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127403-world-tennis-funchal-women-qualification/771414389-ella-haavisto-min-liu?platform_type=mobile"
+    },
+    {
+        "montant": 0.25,
+        "cote": 1.795,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 11:47:20",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3100554-world-tennis-heraklion-women/771421560-giulia-safina-popa-elena-korokozidi?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.465,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 11:59:37",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3122726-world-tennis-paris-women-qualification/771423329-sophie-bekker-juliette-mazzoni?platform_type=mobile"
+    },
+    {
+        "montant": 0.27,
+        "cote": "2.465",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 12:02:28",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3122726-world-tennis-paris-women-qualification/771423329-sophie-bekker-juliette-mazzoni?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.465",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 12:06:06",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3122726-world-tennis-paris-women-qualification/771423329-sophie-bekker-juliette-mazzoni?platform_type=mobile"
+    },
+    {
+        "montant": 0.27,
+        "cote": "2.465",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 12:08:42",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3122726-world-tennis-paris-women-qualification/771423329-sophie-bekker-juliette-mazzoni?platform_type=mobile"
+    },
+    {
+        "montant": 0.5,
+        "cote": 1.795,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 13:52:19",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3100554-world-tennis-heraklion-women/771445301-maria-garcia-cid-gaia-maduzzi?platform_type=mobile"
+    },
+    {
+        "montant": 0.5,
+        "cote": "1.795",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 13:56:39",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3100554-world-tennis-heraklion-women/771445301-maria-garcia-cid-gaia-maduzzi?platform_type=mobile"
+    },
+    {
+        "montant": 0.35,
+        "cote": 1.57,
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 15:42:39",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3100554-world-tennis-heraklion-women/771462013-eleni-tsetsou-jule-niemeier?platform_type=mobile"
+    },
+    {
+        "montant": 0.28,
+        "cote": 1.725,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 16:30:02",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3031767-world-tennis-sao-paulo-women-qualification/771476236-julia-pretti-sofia-omati-albieri?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.36,
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 17:28:37",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127963-world-tennis-santa-cruz-de-la-sierra-qualification/771483743-valentin-guadagno-pedro-liborio?platform_type=mobile"
+    },
+    {
+        "montant": 0.22,
+        "cote": 1.904,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 18:42:15",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/771504217-leyre-romero-gormaz-ipek-oz?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 20:42:06",
+        "url": "https://ca.1xbet.com/fr/live/tennis/265503-challenger-montevideo-qualification/771528641-pedro-boscardin-dias-thiago-cigarran?platform_type=mobile"
+    },
+    {
+        "montant": 0.4,
+        "cote": "1.995",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 20:47:32",
+        "url": "https://ca.1xbet.com/fr/live/tennis/265503-challenger-montevideo-qualification/771528641-pedro-boscardin-dias-thiago-cigarran?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "1.995",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 20:53:02",
+        "url": "https://ca.1xbet.com/fr/live/tennis/265503-challenger-montevideo-qualification/771528641-pedro-boscardin-dias-thiago-cigarran?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.74,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 20:57:21",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2319918-atp-world-tour-finals-turin/771523987-daniil-medvedev-flavio-cobolli?platform_type=mobile"
+    },
+    {
+        "montant": 0.23,
+        "cote": "2.74",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 20:58:24",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2319918-atp-world-tour-finals-turin/771523987-daniil-medvedev-flavio-cobolli?platform_type=mobile"
+    },
+    {
+        "montant": 0.36,
+        "cote": "2.74",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 21:01:38",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2319918-atp-world-tour-finals-turin/771523987-daniil-medvedev-flavio-cobolli?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.74",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 21:04:51",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2319918-atp-world-tour-finals-turin/771523987-daniil-medvedev-flavio-cobolli?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.74",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 21:09:11",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2319918-atp-world-tour-finals-turin/771523987-daniil-medvedev-flavio-cobolli?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.74",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 21:13:13",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2319918-atp-world-tour-finals-turin/771523987-daniil-medvedev-flavio-cobolli?platform_type=mobile"
+    },
+    {
+        "montant": 0.23,
+        "cote": "2.74",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 21:16:39",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2319918-atp-world-tour-finals-turin/771523987-daniil-medvedev-flavio-cobolli?platform_type=mobile"
+    },
+    {
+        "montant": 0.36,
+        "cote": "2.74",
+        "jeu": 8,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 21:18:50",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2319918-atp-world-tour-finals-turin/771523987-daniil-medvedev-flavio-cobolli?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.184,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 22:09:20",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/771544152-tristan-boyer-hugo-dellien?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.184",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 22:16:35",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/771544152-tristan-boyer-hugo-dellien?platform_type=mobile"
+    },
+    {
+        "montant": 0.34,
+        "cote": "2.184",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 22:19:06",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/771544152-tristan-boyer-hugo-dellien?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.184",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 22:25:04",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/771544152-tristan-boyer-hugo-dellien?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.184",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 22:28:45",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/771544152-tristan-boyer-hugo-dellien?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 23:25:19",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/771556807-luisina-giovannini-ariana-geerlings-martinez?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "1.995",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 23:28:50",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/771556807-luisina-giovannini-ariana-geerlings-martinez?platform_type=mobile"
+    },
+    {
+        "montant": 0.4,
+        "cote": "1.995",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-16 23:31:59",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/771556807-luisina-giovannini-ariana-geerlings-martinez?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "1.995",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-16 23:34:37",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/771556807-luisina-giovannini-ariana-geerlings-martinez?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.608,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 00:45:30",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2926368-challenger-drummondville/771567502-duncan-chan-michael-mmoh?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.96,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 02:39:22",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125353-challenger-champaign/771585346-adam-jilly-spencer-johnson?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.96",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 02:44:12",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125353-challenger-champaign/771585346-adam-jilly-spencer-johnson?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.96",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 02:45:45",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125353-challenger-champaign/771585346-adam-jilly-spencer-johnson?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.09,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 03:11:10",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/771588806-kasidit-samrej-yuta-tomida?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.74,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 04:27:59",
+        "url": "https://ca.1xbet.com/fr/live/tennis/156519-challenger-sydney/771600321-august-holmgren-dhakshineswar-suresh?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.465,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 04:37:12",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/771601295-masamichi-imamura-yuta-shimizu?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.465",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 04:41:20",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/771601295-masamichi-imamura-yuta-shimizu?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.09,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 04:58:47",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123338-world-tennis-kuala-lumpur/771603961-geun-jun-kim-lorenzo-lorusso?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.608,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 05:46:08",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/771610130-kaichi-uchida-benjamin-hassan?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.608",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 05:59:46",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/771610130-kaichi-uchida-benjamin-hassan?platform_type=mobile"
+    },
+    {
+        "montant": 0.25,
+        "cote": "2.608",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 06:01:15",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/771610130-kaichi-uchida-benjamin-hassan?platform_type=mobile"
+    },
+    {
+        "montant": 0.4,
+        "cote": "2.608",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 06:03:33",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/771610130-kaichi-uchida-benjamin-hassan?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.608",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 06:10:30",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/771610130-kaichi-uchida-benjamin-hassan?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.09,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 06:34:27",
+        "url": "https://ca.1xbet.com/fr/live/tennis/156519-challenger-sydney/771617925-alafia-ayeni-mustafa-ege-sik?platform_type=mobile"
+    },
+    {
+        "montant": 0.37,
+        "cote": "2.09",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 06:36:45",
+        "url": "https://ca.1xbet.com/fr/live/tennis/156519-challenger-sydney/771617925-alafia-ayeni-mustafa-ege-sik?platform_type=mobile"
+    },
+    {
+        "montant": 0.71,
+        "cote": "2.09",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 06:40:18",
+        "url": "https://ca.1xbet.com/fr/live/tennis/156519-challenger-sydney/771617925-alafia-ayeni-mustafa-ege-sik?platform_type=mobile"
+    },
+    {
+        "montant": 1.36,
+        "cote": "2.09",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 06:43:45",
+        "url": "https://ca.1xbet.com/fr/live/tennis/156519-challenger-sydney/771617925-alafia-ayeni-mustafa-ege-sik?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.184,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 07:47:21",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119308-world-tennis-antalya-women-qualification/771628460-anastasia-safta-klara-vaja?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.96,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 08:00:24",
+        "url": "https://ca.1xbet.com/fr/live/tennis/156519-challenger-sydney/771631372-kokoro-isomura-sebastian-gorzny?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.96",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 08:04:23",
+        "url": "https://ca.1xbet.com/fr/live/tennis/156519-challenger-sydney/771631372-kokoro-isomura-sebastian-gorzny?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 3.18,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 08:25:13",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/771637064-taisei-ichikawa-max-schoenhaus?platform_type=mobile"
+    },
+    {
+        "montant": 0.24,
+        "cote": 1.85,
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 08:52:34",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/771639065-aryan-lakshmanan-atharva-sharma?platform_type=mobile"
+    },
+    {
+        "montant": 0.52,
+        "cote": "1.85",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 08:57:49",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/771639065-aryan-lakshmanan-atharva-sharma?platform_type=mobile"
+    },
+    {
+        "montant": 1.13,
+        "cote": "1.85",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 08:59:56",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/771639065-aryan-lakshmanan-atharva-sharma?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.608,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 09:33:07",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/771648956-takuya-kumasaka-yi-zhou?platform_type=mobile"
+    },
+    {
+        "montant": 0.25,
+        "cote": "2.608",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 09:37:56",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/771648956-takuya-kumasaka-yi-zhou?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.608",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 09:41:12",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/771648956-takuya-kumasaka-yi-zhou?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.36,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 09:50:38",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/771652455-aashravya-mehra-svarmanyu-singh?platform_type=mobile"
+    },
+    {
+        "montant": 0.29,
+        "cote": "2.36",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 09:56:35",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/771652455-aashravya-mehra-svarmanyu-singh?platform_type=mobile"
+    },
+    {
+        "montant": 0.28,
+        "cote": 1.725,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 10:11:06",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/771656727-shiho-tsujioka-victoria-gomez?platform_type=mobile"
+    },
+    {
+        "montant": 0.22,
+        "cote": 1.904,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 12:50:19",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3100554-world-tennis-heraklion-women/771689612-denislava-glushkova-sarina-schnyder?platform_type=mobile"
+    },
+    {
+        "montant": 0.46,
+        "cote": "1.904",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 12:54:50",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3100554-world-tennis-heraklion-women/771689612-denislava-glushkova-sarina-schnyder?platform_type=mobile"
+    },
+    {
+        "montant": 0.22,
+        "cote": "1.904",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 12:57:12",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3100554-world-tennis-heraklion-women/771689612-denislava-glushkova-sarina-schnyder?platform_type=mobile"
+    },
+    {
+        "montant": 0.46,
+        "cote": "1.904",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 13:02:21",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3100554-world-tennis-heraklion-women/771689612-denislava-glushkova-sarina-schnyder?platform_type=mobile"
+    },
+    {
+        "montant": 0.28,
+        "cote": 1.725,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 13:28:05",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/771697298-lorena-solar-donoso-sae-noguchi?platform_type=mobile"
+    },
+    {
+        "montant": 0.66,
+        "cote": "1.725",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 13:29:26",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/771697298-lorena-solar-donoso-sae-noguchi?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.608,
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 14:21:36",
+        "url": "https://ca.1xbet.com/fr/live/tennis/127065-challenger-helsinki/771710190-stefano-travaglia-luka-mikrut?platform_type=mobile"
+    },
+    {
+        "montant": 0.25,
+        "cote": "2.608",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 14:24:42",
+        "url": "https://ca.1xbet.com/fr/live/tennis/127065-challenger-helsinki/771710190-stefano-travaglia-luka-mikrut?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.608",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 14:28:15",
+        "url": "https://ca.1xbet.com/fr/live/tennis/127065-challenger-helsinki/771710190-stefano-travaglia-luka-mikrut?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.608",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 14:31:21",
+        "url": "https://ca.1xbet.com/fr/live/tennis/127065-challenger-helsinki/771710190-stefano-travaglia-luka-mikrut?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.465,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 14:40:23",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/771714118-carmen-gallardo-guevara-rocio-patier?platform_type=mobile"
+    },
+    {
+        "montant": 0.27,
+        "cote": "2.465",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 14:42:27",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/771714118-carmen-gallardo-guevara-rocio-patier?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.09,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 15:31:55",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128059-world-tennis-trnava-women/771728567-greet-minnen-teodora-kostovic?platform_type=mobile"
+    },
+    {
+        "montant": 0.37,
+        "cote": "2.09",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 15:34:43",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128059-world-tennis-trnava-women/771728567-greet-minnen-teodora-kostovic?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 15:41:40",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128059-world-tennis-trnava-women/771728567-greet-minnen-teodora-kostovic?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 15:46:47",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128059-world-tennis-trnava-women/771728567-greet-minnen-teodora-kostovic?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 15:53:11",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128059-world-tennis-trnava-women/771728567-greet-minnen-teodora-kostovic?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 15:55:42",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128059-world-tennis-trnava-women/771728567-greet-minnen-teodora-kostovic?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 16:19:16",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128059-world-tennis-trnava-women/771728567-greet-minnen-teodora-kostovic?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.36,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 16:30:53",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128237-world-tennis-alcala-de-henares/771741350-gian-luca-tanner-zura-tkemaladze?platform_type=mobile"
+    },
+    {
+        "montant": 0.29,
+        "cote": "2.36",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 16:35:57",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128237-world-tennis-alcala-de-henares/771741350-gian-luca-tanner-zura-tkemaladze?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.184,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-17 16:44:53",
+        "url": "https://ca.1xbet.com/fr/live/tennis/127065-challenger-helsinki/771742769-moez-echargui-otto-virtanen?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.25,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-17 17:03:51",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128059-world-tennis-trnava-women/771746866-anastasia-kulikova-alena-kovackova?platform_type=mobile"
+    },
+    {
+        "montant": 1.33,
+        "cote": 1.66,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-18 12:29:49",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3100554-world-tennis-heraklion-women/771976083-ane-mintegi-del-olmo-lydia-panagiotidou?platform_type=mobile"
+    },
+    {
+        "montant": 0.3,
+        "cote": 1.66,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-18 12:31:08",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3100554-world-tennis-heraklion-women/771976083-ane-mintegi-del-olmo-lydia-panagiotidou?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.25,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-18 13:16:37",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/771986789-federica-trevisan-armine-yesaian?platform_type=mobile"
+    },
+    {
+        "montant": 0.32,
+        "cote": "2.25",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-18 13:22:59",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/771986789-federica-trevisan-armine-yesaian?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.25",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-18 13:29:02",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/771986789-federica-trevisan-armine-yesaian?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.36,
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-18 13:40:36",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123008-world-tennis-paris-women/771988178-laia-petretic-mariella-thamm?platform_type=mobile"
+    },
+    {
+        "montant": 0.29,
+        "cote": "2.36",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-18 13:43:05",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123008-world-tennis-paris-women/771988178-laia-petretic-mariella-thamm?platform_type=mobile"
+    },
+    {
+        "montant": 0.51,
+        "cote": "2.36",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-18 13:46:04",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123008-world-tennis-paris-women/771988178-laia-petretic-mariella-thamm?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.25,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-18 13:50:43",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/771993613-anna-shkutova-eva-marie-voracek?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.25,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-18 22:59:57",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/772117724-genaro-alberto-olivieri-tristan-boyer?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.25",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-18 23:04:16",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/772117724-genaro-alberto-olivieri-tristan-boyer?platform_type=mobile"
+    },
+    {
+        "montant": 0.22,
+        "cote": 1.904,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-18 23:58:37",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772125091-ariana-geerlings-martinez-laura-samson?platform_type=mobile"
+    },
+    {
+        "montant": 0.22,
+        "cote": "1.904",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 00:01:52",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772125091-ariana-geerlings-martinez-laura-samson?platform_type=mobile"
+    },
+    {
+        "montant": 0.34,
+        "cote": 2.184,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-19 03:20:37",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/772155648-jay-friend-rio-noguchi?platform_type=mobile"
+    },
+    {
+        "montant": 0.62,
+        "cote": "2.184",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 03:22:38",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/772155648-jay-friend-rio-noguchi?platform_type=mobile"
+    },
+    {
+        "montant": 1.15,
+        "cote": "2.184",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-19 03:25:32",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/772155648-jay-friend-rio-noguchi?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.184",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 03:29:12",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/772155648-jay-friend-rio-noguchi?platform_type=mobile"
+    },
+    {
+        "montant": 0.51,
+        "cote": "2.184",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-19 03:32:44",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/772155648-jay-friend-rio-noguchi?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.465,
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 03:39:40",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123338-world-tennis-kuala-lumpur/772156704-azuma-visaya-darrshan-suresh?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.465,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-19 04:34:57",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/772169710-billy-harris-max-schoenhaus?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.465",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 04:40:01",
+        "url": "https://ca.1xbet.com/fr/live/tennis/1103673-challenger-kobe/772169710-billy-harris-max-schoenhaus?platform_type=mobile"
+    },
+    {
+        "montant": 3.22,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 06:06:15",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3122785-world-tennis-hua-hin/772182241-daisuke-sumizawa-manuel-plunger?platform_type=mobile"
+    },
+    {
+        "montant": 6.45,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 06:06:50",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3122785-world-tennis-hua-hin/772182241-daisuke-sumizawa-manuel-plunger?platform_type=mobile"
+    },
+    {
+        "montant": 2.18,
+        "cote": 2.465,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 08:50:54",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772206496-oleksii-krutykh-conor-gannon?platform_type=mobile"
+    },
+    {
+        "montant": 3.22,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 09:26:54",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/772215721-meritxell-teixido-garcia-stefanie-auer?platform_type=mobile"
+    },
+    {
+        "montant": 0.6,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 14:55:17",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772282712-carmen-gallardo-guevara-sophia-biolay?platform_type=mobile"
+    },
+    {
+        "montant": 1.21,
+        "cote": "1.995",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-19 14:56:17",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772282712-carmen-gallardo-guevara-sophia-biolay?platform_type=mobile"
+    },
+    {
+        "montant": 2.42,
+        "cote": "1.995",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 15:02:25",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772282712-carmen-gallardo-guevara-sophia-biolay?platform_type=mobile"
+    },
+    {
+        "montant": 0.51,
+        "cote": 2.184,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 15:08:56",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128341-world-tennis-bradenton/772285286-adam-majchrzak-tristan-mccormick?platform_type=mobile"
+    },
+    {
+        "montant": 0.94,
+        "cote": "2.184",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-19 15:11:36",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128341-world-tennis-bradenton/772285286-adam-majchrzak-tristan-mccormick?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.184",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 15:13:37",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128341-world-tennis-bradenton/772285286-adam-majchrzak-tristan-mccormick?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.184",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-19 15:17:04",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128341-world-tennis-bradenton/772285286-adam-majchrzak-tristan-mccormick?platform_type=mobile"
+    },
+    {
+        "montant": 0.6,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-19 15:34:52",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772291881-lucia-bronzetti-carole-monnet?platform_type=mobile"
+    },
+    {
+        "montant": 1.21,
+        "cote": "1.995",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 15:37:27",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772291881-lucia-bronzetti-carole-monnet?platform_type=mobile"
+    },
+    {
+        "montant": 0.51,
+        "cote": 2.184,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-19 16:40:22",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128341-world-tennis-bradenton/772305160-maximus-dussault-ronald-hohmann?platform_type=mobile"
+    },
+    {
+        "montant": 0.41,
+        "cote": 2.465,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 17:00:02",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128341-world-tennis-bradenton/772308837-jamie-mackenzie-william-jansen?platform_type=mobile"
+    },
+    {
+        "montant": 0.69,
+        "cote": "2.465",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-19 17:00:50",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128341-world-tennis-bradenton/772308837-jamie-mackenzie-william-jansen?platform_type=mobile"
+    },
+    {
+        "montant": 0.48,
+        "cote": 2.25,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-19 17:36:54",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/772318809-oriol-roca-batalla-zdenek-kolar?platform_type=mobile"
+    },
+    {
+        "montant": 0.51,
+        "cote": 2.184,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-19 18:48:30",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772331801-valeriya-strakhova-veronika-erjavec?platform_type=mobile"
+    },
+    {
+        "montant": 0.83,
+        "cote": 1.725,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 02:30:40",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/772420587-kristina-penickova-violeta-martinez?platform_type=mobile"
+    },
+    {
+        "montant": 0.51,
+        "cote": 2.184,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 02:35:07",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/772420788-laetitia-pulchartova-sophie-llewellyn?platform_type=mobile"
+    },
+    {
+        "montant": 0.83,
+        "cote": "1.725",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 02:40:40",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/772420587-kristina-penickova-violeta-martinez?platform_type=mobile"
+    },
+    {
+        "montant": 1.97,
+        "cote": 1.725,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 02:40:50",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/772420788-laetitia-pulchartova-sophie-llewellyn?platform_type=mobile"
+    },
+    {
+        "montant": 0.55,
+        "cote": 2.09,
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 02:41:49",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/772420587-kristina-penickova-violeta-martinez?platform_type=mobile"
+    },
+    {
+        "montant": 1.59,
+        "cote": "1.725",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 02:44:00",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/772420788-laetitia-pulchartova-sophie-llewellyn?platform_type=mobile"
+    },
+    {
+        "montant": 3.78,
+        "cote": "1.725",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 02:47:08",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/772420788-laetitia-pulchartova-sophie-llewellyn?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 02:49:22",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/772420587-kristina-penickova-violeta-martinez?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 02:52:02",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/772420587-kristina-penickova-violeta-martinez?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 02:56:27",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/772420587-kristina-penickova-violeta-martinez?platform_type=mobile"
+    },
+    {
+        "montant": 0.55,
+        "cote": 2.09,
+        "jeu": 8,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 03:01:57",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/772420587-kristina-penickova-violeta-martinez?platform_type=mobile"
+    },
+    {
+        "montant": 0.75,
+        "cote": 1.795,
+        "jeu": 9,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 03:10:33",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119537-world-tennis-orlando-women/772420587-kristina-penickova-violeta-martinez?platform_type=mobile"
+    },
+    {
+        "montant": 0.44,
+        "cote": 2.36,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 03:42:29",
+        "url": "https://ca.1xbet.com/fr/live/tennis/156519-challenger-sydney/772430757-hiroki-moriya-omar-jasika?platform_type=mobile"
+    },
+    {
+        "montant": 0.55,
+        "cote": 2.09,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 03:45:47",
+        "url": "https://ca.1xbet.com/fr/live/tennis/156519-challenger-sydney/772430757-hiroki-moriya-omar-jasika?platform_type=mobile"
+    },
+    {
+        "montant": 0.44,
+        "cote": 2.36,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 09:05:44",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772482052-oleksii-krutykh-menelaos-efstathiou?platform_type=mobile"
+    },
+    {
+        "montant": 0.48,
+        "cote": 2.25,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 09:08:51",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772482268-gilles-arnaud-bailly-julio-cesar-porras?platform_type=mobile"
+    },
+    {
+        "montant": 0.79,
+        "cote": "2.36",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 09:10:33",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772482052-oleksii-krutykh-menelaos-efstathiou?platform_type=mobile"
+    },
+    {
+        "montant": 0.71,
+        "cote": 1.85,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 09:13:22",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772482268-gilles-arnaud-bailly-julio-cesar-porras?platform_type=mobile"
+    },
+    {
+        "montant": 1.54,
+        "cote": "1.85",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 09:17:24",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772482268-gilles-arnaud-bailly-julio-cesar-porras?platform_type=mobile"
+    },
+    {
+        "montant": 2.1,
+        "cote": "2.36",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 09:19:25",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772482052-oleksii-krutykh-menelaos-efstathiou?platform_type=mobile"
+    },
+    {
+        "montant": 5.82,
+        "cote": "1.85",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 09:20:36",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772482268-gilles-arnaud-bailly-julio-cesar-porras?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.36",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 09:24:27",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772482052-oleksii-krutykh-menelaos-efstathiou?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.36",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 09:29:22",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772482052-oleksii-krutykh-menelaos-efstathiou?platform_type=mobile"
+    },
+    {
+        "montant": 0.59,
+        "cote": "2.36",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 09:33:51",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772482052-oleksii-krutykh-menelaos-efstathiou?platform_type=mobile"
+    },
+    {
+        "montant": 0.37,
+        "cote": 2.608,
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 09:38:22",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772482052-oleksii-krutykh-menelaos-efstathiou?platform_type=mobile"
+    },
+    {
+        "montant": 0.37,
+        "cote": "2.608",
+        "jeu": 1,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 09:43:57",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772482052-oleksii-krutykh-menelaos-efstathiou?platform_type=mobile"
+    },
+    {
+        "montant": 0.41,
+        "cote": 2.465,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 10:07:41",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128237-world-tennis-alcala-de-henares/772495357-enrique-carrascosa-diaz-pablo-perez-ramos?platform_type=mobile"
+    },
+    {
+        "montant": 0.55,
+        "cote": 2.09,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 10:09:00",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128237-world-tennis-alcala-de-henares/772495357-enrique-carrascosa-diaz-pablo-perez-ramos?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 10:12:22",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128237-world-tennis-alcala-de-henares/772495357-enrique-carrascosa-diaz-pablo-perez-ramos?platform_type=mobile"
+    },
+    {
+        "montant": 0.73,
+        "cote": "2.09",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 10:13:39",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128237-world-tennis-alcala-de-henares/772495357-enrique-carrascosa-diaz-pablo-perez-ramos?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 10:18:34",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128237-world-tennis-alcala-de-henares/772495357-enrique-carrascosa-diaz-pablo-perez-ramos?platform_type=mobile"
+    },
+    {
+        "montant": 0.48,
+        "cote": 2.25,
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 10:20:46",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128237-world-tennis-alcala-de-henares/772495357-enrique-carrascosa-diaz-pablo-perez-ramos?platform_type=mobile"
+    },
+    {
+        "montant": 0.65,
+        "cote": "2.25",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 10:27:01",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128237-world-tennis-alcala-de-henares/772495357-enrique-carrascosa-diaz-pablo-perez-ramos?platform_type=mobile"
+    },
+    {
+        "montant": 0.55,
+        "cote": 2.09,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 10:35:30",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128059-world-tennis-trnava-women/772502218-elizara-yaneva-mariam-bolkvadze?platform_type=mobile"
+    },
+    {
+        "montant": 1.06,
+        "cote": "2.09",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 10:39:55",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128059-world-tennis-trnava-women/772502218-elizara-yaneva-mariam-bolkvadze?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 10:43:40",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128059-world-tennis-trnava-women/772502218-elizara-yaneva-mariam-bolkvadze?platform_type=mobile"
+    },
+    {
+        "montant": 0.73,
+        "cote": "2.09",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 10:48:43",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128059-world-tennis-trnava-women/772502218-elizara-yaneva-mariam-bolkvadze?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 10:55:38",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128059-world-tennis-trnava-women/772502218-elizara-yaneva-mariam-bolkvadze?platform_type=mobile"
+    },
+    {
+        "montant": 0.55,
+        "cote": 2.09,
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 11:01:31",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772502806-benjamin-pietri-ioannis-xilas?platform_type=mobile"
+    },
+    {
+        "montant": 1.06,
+        "cote": "2.09",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 11:06:38",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772502806-benjamin-pietri-ioannis-xilas?platform_type=mobile"
+    },
+    {
+        "montant": 2.03,
+        "cote": "2.09",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 11:10:33",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772502806-benjamin-pietri-ioannis-xilas?platform_type=mobile"
+    },
+    {
+        "montant": 0.75,
+        "cote": 1.795,
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 11:21:02",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3101668-world-tennis-heraklion/772502806-benjamin-pietri-ioannis-xilas?platform_type=mobile"
+    },
+    {
+        "montant": 0.41,
+        "cote": 2.465,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 11:41:26",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123536-world-tennis-vale-do-lobo/772514602-pavel-lagutin-diogo-morais?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.465",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 11:54:38",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123536-world-tennis-vale-do-lobo/772514602-pavel-lagutin-diogo-morais?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.465",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 11:58:59",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123536-world-tennis-vale-do-lobo/772514602-pavel-lagutin-diogo-morais?platform_type=mobile"
+    },
+    {
+        "montant": 0.6,
+        "cote": 1.995,
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 12:06:23",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772518317-neus-torner-sensano-tian-jialin?platform_type=mobile"
+    },
+    {
+        "montant": 1.21,
+        "cote": "1.995",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 12:07:52",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772518317-neus-torner-sensano-tian-jialin?platform_type=mobile"
+    },
+    {
+        "montant": 0.55,
+        "cote": 2.09,
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 12:10:57",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772518317-neus-torner-sensano-tian-jialin?platform_type=mobile"
+    },
+    {
+        "montant": 0.83,
+        "cote": 1.725,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 12:49:04",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123008-world-tennis-paris-women/772529165-olga-danilova-karla-popovic?platform_type=mobile"
+    },
+    {
+        "montant": 0.55,
+        "cote": 2.09,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 12:53:26",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3123008-world-tennis-paris-women/772529165-olga-danilova-karla-popovic?platform_type=mobile"
+    },
+    {
+        "montant": 0.6,
+        "cote": 1.995,
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 13:26:19",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127687-world-tennis-funchal-women/772535037-charo-esquiva-banuls-arantxa-rus?platform_type=mobile"
+    },
+    {
+        "montant": 0.55,
+        "cote": 2.09,
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 13:30:46",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127687-world-tennis-funchal-women/772535037-charo-esquiva-banuls-arantxa-rus?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.09",
+        "jeu": 8,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 13:38:06",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127687-world-tennis-funchal-women/772535037-charo-esquiva-banuls-arantxa-rus?platform_type=mobile"
+    },
+    {
+        "montant": 0.73,
+        "cote": "2.09",
+        "jeu": 9,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 13:42:28",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127687-world-tennis-funchal-women/772535037-charo-esquiva-banuls-arantxa-rus?platform_type=mobile"
+    },
+    {
+        "montant": 0.66,
+        "cote": 1.904,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 14:32:23",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127687-world-tennis-funchal-women/772558238-lea-boskovic-nellie-taraba-wallberg?platform_type=mobile"
+    },
+    {
+        "montant": 1.39,
+        "cote": "1.904",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 14:36:39",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127687-world-tennis-funchal-women/772558238-lea-boskovic-nellie-taraba-wallberg?platform_type=mobile"
+    },
+    {
+        "montant": 2.93,
+        "cote": "1.904",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 14:39:51",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127687-world-tennis-funchal-women/772558238-lea-boskovic-nellie-taraba-wallberg?platform_type=mobile"
+    },
+    {
+        "montant": 0.6,
+        "cote": 1.995,
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 14:43:50",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127687-world-tennis-funchal-women/772558238-lea-boskovic-nellie-taraba-wallberg?platform_type=mobile"
+    },
+    {
+        "montant": 1.21,
+        "cote": "1.995",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 14:47:49",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127687-world-tennis-funchal-women/772558238-lea-boskovic-nellie-taraba-wallberg?platform_type=mobile"
+    },
+    {
+        "montant": 0.48,
+        "cote": 2.25,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 15:04:06",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128341-world-tennis-bradenton/772562910-romain-gales-ilyas-milad-fahim?platform_type=mobile"
+    },
+    {
+        "montant": 0.86,
+        "cote": "2.25",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 15:08:43",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128341-world-tennis-bradenton/772562910-romain-gales-ilyas-milad-fahim?platform_type=mobile"
+    },
+    {
+        "montant": 0.46,
+        "cote": 2.3,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 15:49:35",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3105220-world-tennis-india/772576875-yash-chaurasia-hitesh-chauhan?platform_type=mobile"
+    },
+    {
+        "montant": 0.42,
+        "cote": 2.43,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 15:51:41",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/772576832-chirag-duhan-kabir-hans?platform_type=mobile"
+    },
+    {
+        "montant": 0.78,
+        "cote": "2.3",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 15:53:05",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3105220-world-tennis-india/772576875-yash-chaurasia-hitesh-chauhan?platform_type=mobile"
+    },
+    {
+        "montant": 0.48,
+        "cote": 2.25,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 16:01:47",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/772578728-yash-chaurasia-hitesh-chauhan?platform_type=mobile"
+    },
+    {
+        "montant": 0.66,
+        "cote": 1.904,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 16:07:47",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772580270-leyre-romero-gormaz-irene-burillo?platform_type=mobile"
+    },
+    {
+        "montant": 0.48,
+        "cote": 2.25,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 16:08:21",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/772578728-yash-chaurasia-hitesh-chauhan?platform_type=mobile"
+    },
+    {
+        "montant": 1.19,
+        "cote": "1.904",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 16:08:47",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772580270-leyre-romero-gormaz-irene-burillo?platform_type=mobile"
+    },
+    {
+        "montant": 1.82,
+        "cote": "2.25",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 16:11:45",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/772578728-yash-chaurasia-hitesh-chauhan?platform_type=mobile"
+    },
+    {
+        "montant": 4.52,
+        "cote": "1.904",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 16:13:26",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772580270-leyre-romero-gormaz-irene-burillo?platform_type=mobile"
+    },
+    {
+        "montant": 6.73,
+        "cote": "1.904",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 16:15:26",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772580270-leyre-romero-gormaz-irene-burillo?platform_type=mobile"
+    },
+    {
+        "montant": 3.27,
+        "cote": "2.25",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 16:15:44",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/772578728-yash-chaurasia-hitesh-chauhan?platform_type=mobile"
+    },
+    {
+        "montant": 9.06,
+        "cote": "2.25",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 16:21:58",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/772578728-yash-chaurasia-hitesh-chauhan?platform_type=mobile"
+    },
+    {
+        "montant": 0.6,
+        "cote": 1.995,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 16:30:48",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128190-world-tennis-orlando/772584976-tanishk-konduri-enzo-kohlmann-de-freitas?platform_type=mobile"
+    },
+    {
+        "montant": 1.21,
+        "cote": "1.995",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 16:31:33",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128190-world-tennis-orlando/772584976-tanishk-konduri-enzo-kohlmann-de-freitas?platform_type=mobile"
+    },
+    {
+        "montant": 2.42,
+        "cote": "1.995",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 16:36:08",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128190-world-tennis-orlando/772584976-tanishk-konduri-enzo-kohlmann-de-freitas?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "1.995",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 16:41:22",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128190-world-tennis-orlando/772584976-tanishk-konduri-enzo-kohlmann-de-freitas?platform_type=mobile"
+    },
+    {
+        "montant": 0.8,
+        "cote": "1.995",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 16:44:19",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128190-world-tennis-orlando/772584976-tanishk-konduri-enzo-kohlmann-de-freitas?platform_type=mobile"
+    },
+    {
+        "montant": 1.61,
+        "cote": "1.995",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 16:49:46",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128190-world-tennis-orlando/772584976-tanishk-konduri-enzo-kohlmann-de-freitas?platform_type=mobile"
+    },
+    {
+        "montant": 0.51,
+        "cote": 2.184,
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 16:54:56",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128190-world-tennis-orlando/772584976-tanishk-konduri-enzo-kohlmann-de-freitas?platform_type=mobile"
+    },
+    {
+        "montant": 0.75,
+        "cote": 1.795,
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 17:44:26",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3031867-world-tennis-sao-paulo-women/772602240-marie-mettraux-lucciana-perez-alarcon?platform_type=mobile"
+    },
+    {
+        "montant": 0.55,
+        "cote": 2.09,
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 17:50:20",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3031867-world-tennis-sao-paulo-women/772602240-marie-mettraux-lucciana-perez-alarcon?platform_type=mobile"
+    },
+    {
+        "montant": 0.34,
+        "cote": 2.74,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 19:12:41",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128341-world-tennis-bradenton/772567001-teodor-davidov-lorenzo-claverie?platform_type=mobile"
+    },
+    {
+        "montant": 0.51,
+        "cote": 2.184,
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 19:16:31",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128341-world-tennis-bradenton/772567001-teodor-davidov-lorenzo-claverie?platform_type=mobile"
+    },
+    {
+        "montant": 0.94,
+        "cote": "2.184",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 19:21:56",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128341-world-tennis-bradenton/772567001-teodor-davidov-lorenzo-claverie?platform_type=mobile"
+    },
+    {
+        "montant": 1.73,
+        "cote": "2.184",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 19:25:17",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128341-world-tennis-bradenton/772567001-teodor-davidov-lorenzo-claverie?platform_type=mobile"
+    },
+    {
+        "montant": 0.55,
+        "cote": 2.09,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 19:31:02",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/772634651-oriol-roca-batalla-thiago-seyboth-wild?platform_type=mobile"
+    },
+    {
+        "montant": 1.06,
+        "cote": "2.09",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 19:33:52",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/772634651-oriol-roca-batalla-thiago-seyboth-wild?platform_type=mobile"
+    },
+    {
+        "montant": 0.51,
+        "cote": 2.184,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 19:35:49",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 1.02,
+        "cote": "2.09",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 19:37:33",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/772634651-oriol-roca-batalla-thiago-seyboth-wild?platform_type=mobile"
+    },
+    {
+        "montant": 1.8,
+        "cote": "2.184",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 19:39:18",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 0.34,
+        "cote": 2.74,
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 19:39:41",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/772634651-oriol-roca-batalla-thiago-seyboth-wild?platform_type=mobile"
+    },
+    {
+        "montant": 0.79,
+        "cote": "2.184",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 19:43:18",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 1.46,
+        "cote": "2.184",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 19:46:25",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 0.99,
+        "cote": "2.74",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 19:47:07",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/772634651-oriol-roca-batalla-thiago-seyboth-wild?platform_type=mobile"
+    },
+    {
+        "montant": 2.4,
+        "cote": "2.74",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 19:50:59",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/772634651-oriol-roca-batalla-thiago-seyboth-wild?platform_type=mobile"
+    },
+    {
+        "montant": 0.48,
+        "cote": 2.25,
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 19:51:19",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 0.62,
+        "cote": "2.74",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 19:56:15",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/772634651-oriol-roca-batalla-thiago-seyboth-wild?platform_type=mobile"
+    },
+    {
+        "montant": 1.36,
+        "cote": "2.25",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 19:58:17",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 0.98,
+        "cote": "2.74",
+        "jeu": 8,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 19:59:20",
+        "url": "https://ca.1xbet.com/fr/live/tennis/121175-challenger-montevideo/772634651-oriol-roca-batalla-thiago-seyboth-wild?platform_type=mobile"
+    },
+    {
+        "montant": 3.23,
+        "cote": "2.25",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 20:03:42",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 0.55,
+        "cote": 2.09,
+        "jeu": 8,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 20:06:55",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 0.51,
+        "cote": 2.184,
+        "jeu": 9,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 20:11:37",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 0.94,
+        "cote": "2.184",
+        "jeu": 10,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 20:15:03",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 1.73,
+        "cote": "2.184",
+        "jeu": 11,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 20:20:06",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 3.19,
+        "cote": "2.184",
+        "jeu": 12,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 20:23:58",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 5.89,
+        "cote": "2.184",
+        "jeu": 1,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 20:33:09",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 10.86,
+        "cote": "2.184",
+        "jeu": 2,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 20:35:15",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 10.86,
+        "cote": "2.184",
+        "jeu": 3,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 20:39:45",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 0.66,
+        "cote": 1.904,
+        "jeu": 4,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 20:50:22",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 0.41,
+        "cote": 2.465,
+        "jeu": 5,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 20:55:15",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 0.69,
+        "cote": "2.465",
+        "jeu": 6,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 20:58:48",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 0.48,
+        "cote": 2.25,
+        "jeu": 7,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 21:06:33",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 0.86,
+        "cote": "2.25",
+        "jeu": 8,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 21:09:37",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2214759-billie-jean-king-cup/772637291-martyna-kubka-caijsa-wilda-hennemann?platform_type=mobile"
+    },
+    {
+        "montant": 0.55,
+        "cote": 2.09,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:15",
+        "timestamp": "2026-11-20 21:19:13",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128190-world-tennis-orlando/772665556-jerrid-gaines-jr-nicolas-oliveira?platform_type=mobile"
+    },
+    {
+        "montant": 0.51,
+        "cote": 2.184,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "15:0",
+        "timestamp": "2026-11-20 21:20:53",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128190-world-tennis-orlando/772665556-jerrid-gaines-jr-nicolas-oliveira?platform_type=mobile"
     }
 ]

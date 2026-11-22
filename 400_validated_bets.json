@@ -1,0 +1,26 @@
+[
+    {
+        "montant": 0.2,
+        "cote": 5,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": [
+            "40:0"
+        ],
+        "timestamp": "2026-11-08 15:19:41",
+        "url": "https://ca.1xbet.com/fr/live/tennis/7304-atp-paris/769186111-ben-shelton-carlos-alcaraz-garfia?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "5",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": [
+            "40:0"
+        ],
+        "timestamp": "2026-11-08 15:24:13",
+        "url": "https://ca.1xbet.com/fr/live/tennis/7304-atp-paris/769186129-ben-shelton-carlos-alcaraz-garfia"
+    }
+]

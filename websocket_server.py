@@ -177,16 +177,18 @@ class ExtensionBridge:
         appel, et si 1xBet affichait un autre contenu (foot, basket) sur cette
         même URL, la page restait figée dessus indéfiniment.
 
-        timeout=20 (pas 15) : côté extension, waitForTabLoad() (service_worker.js)
-        a son propre timer de repli à exactement 15000ms -- avec un timeout client
-        identique, la réponse serveur (qui arrive TOUJOURS, au plus tard à 15s +
+        timeout=50 (relevé 20 -> 30 le 2026-11-09, puis -> 50 le 2026-11-10) :
+        côté extension, waitForTabLoad() (service_worker.js) a son propre timer
+        de repli, relevé à 45000ms le 2026-11-10 (retour utilisateur direct : la
+        page était encore visiblement en train de charger à l'abandon, malgré un
+        premier relevé à 25000ms) -- avec un timeout client trop proche de ce
+        délai, la réponse serveur (qui arrive TOUJOURS, au plus tard à 45s +
         marge de transit réseau) peut atterrir juste après que Python ait déjà
-        abandonné (constaté le 2026-10-30 : "Timeout attente réponse action=navigate"
-        systématique sur le flux Same Game Multi, juste après une résolution IA qui
-        laisse l'onglet "occupé" plus longtemps). Un timeout client strictement plus
-        grand que le pire cas serveur élimine cette course.
+        abandonné (même course déjà rencontrée et corrigée le 2026-10-30 sur un
+        autre repli côté extension -- cf. historique). Un timeout client
+        strictement plus grand que le pire cas serveur élimine cette course.
         """
-        resp = self._send_and_wait({'action': 'navigate', 'url': url, 'force': force}, timeout=20)
+        resp = self._send_and_wait({'action': 'navigate', 'url': url, 'force': force}, timeout=50)
         if resp.get('tab_id'):
             self._tab_id = resp['tab_id']
         return resp
@@ -351,16 +353,25 @@ class ExtensionBridge:
         """DEBUG uniquement : compte les éléments correspondant à un sélecteur CSS exact."""
         return self._send_and_wait({'action': 'debug_count_selector', 'selector': selector}, timeout=15)
 
-    def debug_get_text(self, selector=None, click_selector=None, max_len=20000):
+    def debug_get_text(self, selector=None, click_selector=None, max_len=20000, html=False,
+                        scroll_rounds=0, scroll_wait_ms=800):
         """DEBUG uniquement : texte visible d'un sélecteur (page entière si omis).
         click_selector clique chaque élément matché avant lecture (ex: déplier un
-        accordéon)."""
+        accordéon). html=True retourne outerHTML (structure DOM) au lieu du texte
+        visible -- utile quand le texte seul perd la structure (lignes de tableau,
+        attributs data-*, etc.). scroll_rounds>0 scrolle la page en bas N fois
+        (scroll_wait_ms entre chaque) avant de lire -- pour déclencher le lazy-load
+        d'une liste à scroll infini (ex: historique de paris 1xBet), s'arrête tôt si
+        la hauteur de page ne grandit plus pendant 2 tours."""
         return self._send_and_wait({
             'action': 'debug_get_text',
             'selector': selector,
             'clickSelector': click_selector,
             'maxLen': max_len,
-        }, timeout=15)
+            'html': html,
+            'scrollRounds': scroll_rounds,
+            'scrollWaitMs': scroll_wait_ms,
+        }, timeout=15 + scroll_rounds * (scroll_wait_ms / 1000 + 0.5))
 
     def get_match_list(self):
         """Retourne [{leagueName, matches:[{p1,p2,score,url,hasBall}]}]."""

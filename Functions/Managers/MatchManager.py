@@ -62,7 +62,7 @@ class MatchManager:
 
     # (supprimé: version dupliquée de _init_db)
 
-    def add_match(self, match_id: str, url: str = None, bot_family: str = None) -> None:
+    def add_match(self, match_id: str, url: str = None, bot_family: str = None) -> bool:
         """
         Ajoute un nouveau match à la base de données.
 
@@ -80,6 +80,15 @@ class MatchManager:
                 get_instance()/match_manager jamais appelé avec un vrai nom) :
                 1530A et 456P engageant le même match_id collisionnaient déjà sur
                 cette table (2e INSERT avalé par l'IntegrityError ci-dessous).
+
+        Returns:
+            bool: True si CET appel a réellement créé la ligne (on est le premier à
+                engager ce match pour cette famille) -- False si elle existait déjà
+                (un autre process de la même famille, ex. l'autre instance 1530A-1/-2,
+                l'a engagé entre-temps). L'appelant DOIT vérifier cette valeur et
+                abandonner le match si False, sous peine de parier en double sur le
+                même match (constaté le 2026-11-19 : 1530A-1 et 1530A-2 engagés sur le
+                même match, la valeur de retour n'était jusqu'ici jamais vérifiée).
         """
         bot_family = bot_family if bot_family is not None else (getattr(config, 'bot_family', '') or '')
         with sqlite3.connect(self.db_path) as conn:
@@ -100,14 +109,35 @@ class MatchManager:
                 ).fetchone()
             script_types = row[0] if row else None
             total_gain_wanted = row[1] if row else None
+            script_num = getattr(config, 'script_num', None)
             try:
                 conn.execute(
-                    "INSERT INTO matches (match_id, strategy, created_at, status, script_types, total_gain_wanted, url) "
-                    "VALUES (?, ?, ?, ?, ?, ?, ?)",
-                    (match_id, bot_family, datetime.now(), "active", script_types, total_gain_wanted, url)
+                    "INSERT INTO matches (match_id, strategy, created_at, status, script_types, total_gain_wanted, url, script_num) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                    (match_id, bot_family, datetime.now(), "active", script_types, total_gain_wanted, url, script_num)
                 )
             except sqlite3.IntegrityError:
-                pass
+                return False
+        return True
+
+    def get_match_owner_script_num(self, match_id: str, bot_family: str = None) -> Optional[int]:
+        """
+        Numéro d'instance (script_num) qui a engagé ce match pour cette famille, ou None
+        si inconnu (ligne absente, ou créée avant la migration `script_num` -- cf. _init_db).
+        Sert à distinguer "mon propre match interrompu" de "le match ACTIF d'une autre
+        instance de la même famille" avant une reprise (cf. get_interrupted_match).
+        """
+        bot_family = bot_family if bot_family is not None else (getattr(config, 'bot_family', '') or '')
+        try:
+            with sqlite3.connect(self.db_path) as conn:
+                row = conn.execute(
+                    "SELECT script_num FROM matches WHERE match_id = ? AND strategy = ?",
+                    (match_id, bot_family)
+                ).fetchone()
+                return row[0] if row and row[0] is not None else None
+        except Exception as e:
+            config.log(f"Erreur DB get_match_owner_script_num: {e}", 'warning', True)
+            return None
 
     def get_match_url(self, match_id: str) -> Optional[str]:
         """URL 1xBet mémorisée à l'engagement du match (None si inconnue)."""
@@ -320,6 +350,21 @@ class MatchManager:
                 conn.execute("ALTER TABLE matches ADD COLUMN total_gain_wanted FLOAT")
             if 'url' not in match_cols:
                 conn.execute("ALTER TABLE matches ADD COLUMN url TEXT")
+            if 'script_num' not in match_cols:
+                # Identifie QUELLE instance (1530A-1 vs 1530A-2, etc.) a réellement engagé
+                # ce match -- `strategy` seul (ex: "1530A") ne distingue pas les instances
+                # d'une même famille, volontairement (c'est ce qui permet à add_match()
+                # de détecter un doublon entre -1 et -2 sur un match tout neuf). Mais ça
+                # veut aussi dire que rien ne permettait de savoir, pour un match "en
+                # cours" détecté via la table `running` (indexée par script_type SEUL,
+                # sans matchname ni process), s'il appartenait à MOI ou à l'AUTRE instance
+                # active en ce moment -- get_interrupted_match() traitait donc le match
+                # ACTIF de l'autre instance comme "interrompu, à reprendre" dès qu'un de
+                # ses scriptTypes partageait un nom avec le pool de l'appelant (constaté le
+                # 2026-11-19 : 1530A-2 "reprenait" le match en cours de 1530A-1). NULL pour
+                # les lignes déjà existantes avant cette migration (comportement permissif
+                # inchangé pour elles).
+                conn.execute("ALTER TABLE matches ADD COLUMN script_num INTEGER")
 
             # Table pour les matchs à faire
             conn.execute('''

@@ -27,8 +27,19 @@ class StakeExtensionBridge(ExtensionBridge):
         resp = self._send_and_wait({'action': 'stake_get_state'}, timeout=10)
         return resp.get('data') or {}
 
-    def search_match(self, equipe1: str, timeout: int = 20) -> dict:
-        """Tape equipe1 dans la recherche Stake. Retourne {found, candidates: [{text, url}]}."""
+    def search_match(self, equipe1: str, timeout: int = 90) -> dict:
+        """Tape equipe1 dans la recherche Stake. Retourne {found, candidates: [{text, url}]}.
+
+        timeout=90 (relevé 20 -> 28 -> 65 -> 90 le 2026-11-10 -- toujours
+        insuffisant à chaque étape d'après retour utilisateur, "le loader du
+        site tournait encore" à l'abandon) -- searchMatch (stake.js) attend
+        maintenant explicitement la disparition du splash-screen Stake
+        (_waitForPreloaderGone, jusqu'à 20s) avant de commencer, PUIS peut
+        enchaîner jusqu'à 3 appels _typeAndCollect en repli (nom complet,
+        mot-clé seul, variante de casse), chacun pollant jusqu'à 18s -- pire cas
+        ~75s côté JS, qu'un timeout Python trop juste coupait avant la réponse
+        (constaté à répétition : "Timeout attente réponse
+        action=stake_search_match")."""
         return self._send_and_wait({'action': 'stake_search_match', 'equipe1': equipe1}, timeout=timeout)
 
     def get_odds(self, search_labels: list, timeout: int = 10) -> dict:
@@ -39,22 +50,37 @@ class StakeExtensionBridge(ExtensionBridge):
         """Cote Draw No Bet (Handicap X (0)) pour l'équipe 1 ou 2."""
         return self._send_and_wait({'action': 'stake_get_odds', 'dnb_team_idx': team_idx}, timeout=timeout)
 
-    def get_table_market_odds(self, handicap_market: dict, timeout: int = 10) -> dict:
+    def get_table_market_odds(self, handicap_market: dict, timeout: int = 65) -> dict:
         """Cote d'un marché "table à 2 colonnes" (tennis) -- Handicap de sets/jeux,
         Total de jeux (global ou par joueur) -- le nom de colonne n'est pas dans le
         bouton (cf. stake.js _findTableMarketButton). handicap_market: dict avec
-        marketLabel (nom exact) OU marketSubstrings (liste), + targetName + handicapValue."""
+        marketLabel (nom exact) OU marketSubstrings (liste), + targetName + handicapValue.
+
+        timeout=65 (relevé 10 -> 16 -> 22 -> 65 le 2026-11-10) -- le chemin props
+        joueur (_findPlayerStatContainer, cf. stake.js) attend maintenant la
+        disparition du splash-screen Stake (jusqu'à 20s), PUIS fait du polling
+        jusqu'à 18s pour trouver le joueur PUIS jusqu'à 18s pour déplier son
+        accordéon -- pire cas ~56s côté JS avant même la marge réseau du bridge --
+        un timeout Python trop juste coupait la réponse avant qu'elle n'arrive
+        (constaté à répétition : "Timeout attente réponse action=stake_get_odds"
+        sur un prop alors que le marché était bel et bien trouvé peu après côté JS)."""
         return self._send_and_wait({
             'action': 'stake_get_odds',
             'handicap_market': handicap_market,
         }, timeout=timeout)
 
     def place_bet(self, search_labels: list = None, mise: float = None, dnb_team_idx: int = None,
-                  handicap_market: dict = None, dry_run: bool = False, timeout: int = 15) -> dict:
+                  handicap_market: dict = None, dry_run: bool = False, timeout: int = 70) -> dict:
         """Clique la sélection (par label, DNB, ou handicap de sets/jeux), saisit la
         mise, confirme. Retourne {success, error?}.
         dry_run=True : s'arrête juste avant le clic de confirmation finale (aucun pari réel) —
-        retourne {success: True, simulated: True} si tout le reste s'est bien déroulé."""
+        retourne {success: True, simulated: True} si tout le reste s'est bien déroulé.
+
+        timeout=70 (relevé 20 -> 26 -> 70 le 2026-11-10) -- pour un marché props
+        joueur (handicap_market avec playerSubstrings), l'attente du splash-screen
+        + la recherche du joueur + l'ouverture de son accordéon peuvent prendre
+        jusqu'à ~56s de polling côté JS (cf. get_table_market_odds) AVANT même le
+        clic + la saisie de la mise + la confirmation qui suivent."""
         return self._send_and_wait({
             'action': 'stake_place_bet',
             'search_labels': search_labels,

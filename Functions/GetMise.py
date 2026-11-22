@@ -35,8 +35,6 @@ def GetMise(driver):
             pass
         if cote_vb:
             config.cote = cote_vb
-            config.log(f'cote recupéré (validated_bet) {str(config.cote)}', 'info', False)
-            logline += 1
         else:
             config.log("Rattrapage, recuperation de la cote", 'info', False)
             logline += 1

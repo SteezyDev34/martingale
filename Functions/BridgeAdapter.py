@@ -76,9 +76,21 @@ def wait_for_new_score(current_score, timeout=30) -> str | None:
 def get_state_from_bridge() -> dict:
     """Retourne l'état complet depuis l'extension (score, jeu, set, players)."""
     try:
-        return _bridge().get_state() or {}
+        state = _bridge().get_state() or {}
     except Exception:
         return {}
+    # Publie le solde dès qu'on tombe dessus (getState().balance, cf. 1xbet.js -- absent
+    # la plupart du temps, visible surtout sur la page "Résumé du match" desktop) : n'importe
+    # quel bot peut le rapporter, le dashboard affiche juste la dernière valeur connue
+    # (demandé le 2026-11-20).
+    bal = state.get('balance')
+    if bal is not None:
+        try:
+            from Functions import RedisIPC
+            RedisIPC.set_account_balance(float(bal))
+        except Exception:
+            pass
+    return state
 
 
 # ─── Score actuel ─────────────────────────────────────────────────────────────

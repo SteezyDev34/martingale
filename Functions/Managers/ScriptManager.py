@@ -92,8 +92,15 @@ class ScriptManager:
     def _cleanup_inactive_scripts(self, conn, timeout_minutes=5):
         """Nettoie les scripts inactifs"""
         timeout = datetime.now().timestamp() - (timeout_minutes * 60)
+        # strftime('%s', ...) renvoie du TEXTE -- le comparer directement à un paramètre
+        # REAL (le float `timeout` lié par sqlite3) ne fonctionnait jamais : en SQLite,
+        # une valeur TEXT est toujours "supérieure" à une valeur NUMERIC par classe de
+        # stockage, donc TEXT < REAL était systématiquement faux, quelle que soit la
+        # valeur. Cette purge n'a donc jamais supprimé une seule ligne (constaté le
+        # 2026-11-19 : une ligne "1530A-1" vieille de près de 2h restait en base).
+        # CAST en INTEGER avant de comparer pour une vraie comparaison numérique.
         conn.execute(
-            "DELETE FROM running_scripts WHERE strftime('%s', last_heartbeat) < ?",
+            "DELETE FROM running_scripts WHERE CAST(strftime('%s', last_heartbeat) AS INTEGER) < ?",
             (timeout,)
         )
 

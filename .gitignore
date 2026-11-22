@@ -35,6 +35,7 @@ bet_labels.db
 watcher_err.log
 watcher_out.log
 telegram_media/
+Logs/dashboard_*.log
 
 COMPTE-RENDU-IA.md
 venv_wsl/

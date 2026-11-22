@@ -667,7 +667,17 @@ def log(message, type="", clear=True, indent=0, show_script_type=True):
     horodatage = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     sys.stdout.write(f"{color}[{horodatage}] {s} {indent}{message}{RESET}\n")
     global log_line_count
-    log_line_count += 1
+    if not clear:
+        # Ne compter que les lignes qui RESTENT affichées après cet appel : une ligne
+        # clear=True s'auto-efface juste en dessous, son effet net sur l'écran est nul.
+        # L'incrémenter quand même désynchronisait les appelants qui se basent sur ce
+        # compteur pour savoir combien de LEURS PROPRES lignes effacer ensuite (cf.
+        # ScriptRechercheDeMatch.py, diff avant/après un sous-appel) : une ligne déjà
+        # auto-effacée ici était comptée en plus, menant l'appelant à effacer une ligne
+        # de trop -- mangeant un bout du contenu précédent (le nom de ligue, par ex.)
+        # au lieu de la sienne. Constaté le 2026-11-19 : des lignes de ligue/match jamais
+        # nettoyées s'accumulaient dans _bridge_recherche_match à chaque passage de scan.
+        log_line_count += 1
 
     if clear:
         # Effacement de la ligne précédente

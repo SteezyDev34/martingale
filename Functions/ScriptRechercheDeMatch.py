@@ -1,6 +1,7 @@
 import inspect
 import json
 import os
+import sys
 import time
 from datetime import datetime
 
@@ -252,6 +253,71 @@ def _within_first_n_games(raw_score, max_games):
         return False
 
 
+def _truncate_for_oneline(text, max_len=45):
+    """
+    Tronque un message pour qu'il tienne sur une seule ligne d'écran, quelle que soit la
+    largeur du terminal. Nécessaire pour tout message suivi d'un config.log_clear_line() :
+    celui-ci ne remonte que d'1 ligne "logique" via \\x1b[1A -- si le texte a wrappé sur 2+
+    lignes d'écran (fenêtre Terminal.app étroite, ex. 80 colonnes par défaut), l'effacement
+    ne récupère que la dernière et laisse un résidu qui s'accumule à chaque passage de scan
+    (constaté le 2026-11-19 sur les noms de ligue longs, ex. "challenger. champaign. double.
+    dur intérieur (en salle)").
+    """
+    return text if len(text) <= max_len else text[:max_len - 1].rstrip() + '…'
+
+
+_last_scan_status = None
+
+
+def _print_scan_status(text, color=''):
+    """
+    Affiche un statut de scan, mais seulement s'il diffère du précédent -- évite
+    d'empiler indéfiniment la même ligne ("Aucun match trouvé...", un même nom de ligue)
+    à chaque passage de scan. Repli sur une vraie ligne (avec \\n) plutôt qu'un \\r
+    auto-écrasant sur la même ligne : ce dernier s'est révélé peu fiable selon le terminal
+    (le \\r était visiblement traduit en retour à la ligne complet dans la fenêtre
+    Terminal.app native utilisée pour lancer chaque bot, constaté le 2026-11-19) -- la
+    déduplication protège du même problème (lignes qui s'accumulent) sans dépendre de ce
+    que fait le terminal avec les caractères de contrôle.
+    """
+    global _last_scan_status
+    truncated = _truncate_for_oneline(text, 100)
+    if truncated == _last_scan_status:
+        return
+    _last_scan_status = truncated
+    sys.stdout.write(f'{color}{truncated}{config.RESET}\n')
+    sys.stdout.flush()
+
+
+def _match_owned_by_live_other_instance(matchname):
+    """
+    True si `matchname` a été engagé par une AUTRE instance (script_num différent) de la
+    même famille (ex: 1530A-1 vs 1530A-2), ET que cette instance est actuellement vivante.
+
+    La table `running` (RedisIPC) qui sert à détecter un "match interrompu à reprendre"
+    (get_interrupted_match) est indexée par script_type SEUL, sans matchname ni notion de
+    process -- elle ne peut donc pas distinguer "MON match interrompu par un crash" du
+    "match ACTIF de l'autre instance de ma famille" dès que les deux process piochent dans
+    le même pool de scriptTypes (ce qui est le cas : rien ne partitionne 1530A-1 et
+    1530A-2). Constaté le 2026-11-19 : 1530A-2 "reprenait" le match en cours de 1530A-1.
+    On vérifie donc explicitement le vrai propriétaire via matches.db (script_num, cf.
+    MatchManager.add_match) avant d'accepter une reprise.
+    """
+    from Functions.Managers.MatchManager import match_manager
+    owner_num = match_manager.get_match_owner_script_num(matchname)
+    if owner_num is None or owner_num == config.script_num:
+        return False
+    other_script_id = f"{config.bot_family}-{owner_num}"
+    for script_id, _start, _beat, _status, pid in script_manager.get_running_scripts():
+        if script_id == other_script_id:
+            try:
+                os.kill(pid, 0)
+                return True
+            except OSError:
+                return False
+    return False
+
+
 def _get_valid_scripttypes_for_match(match_id):
     """
     Lecture pure (pas d'effet de bord) : renvoie les scriptTypes calculés au classement
@@ -357,11 +423,14 @@ def _bridge_recherche_match():
     from Functions.Managers.MatchManager import match_manager
     from Functions._to_remove import AddRunning
 
-    # Affichage dynamique auto-nettoyant : chaque match rejeté efface ses propres
-    # lignes (logmatchline), chaque ligue entièrement parcourue sans match efface les
-    # siennes (logligueline), et l'ensemble du passage (toutes ligues) s'efface une
-    # fois terminé si rien n'a été trouvé (logline) — même principe que rechercheDeMatch.
-    logline = 0
+    # Affichage : le détail de ce qui est juste "en cours de vérification" (ligue, match
+    # regardé, raison de rejet) ne s'affiche qu'en devMode (type 'debug', cf. config.log)
+    # -- invisible et donc jamais accumulé par défaut, sans dépendre d'aucun caractère de
+    # contrôle terminal (\r/\x1b[1A se sont révélés peu fiables selon le terminal -- le \r
+    # était par ex. traduit en retour à la ligne complet dans la fenêtre Terminal.app
+    # native utilisée pour lancer chaque bot, constaté le 2026-11-19). Seul un résultat
+    # qui doit RESTER visible par défaut (match trouvé, résumé "aucun match") utilise
+    # _print_scan_status, qui dédoublonne par rapport au tout dernier statut affiché.
     # force=True (2026-11-06) : navigue vers la même URL à chaque tentative, donc
     # sans ça aucun vrai rechargement n'a jamais lieu après le premier appel (cf.
     # service_worker.js) -- si 1xBet affiche un autre contenu (foot, basket) sur
@@ -370,27 +439,22 @@ def _bridge_recherche_match():
     time.sleep(2)
     leagues = bridge.get_match_list()  # service worker attend que la page soit chargée
     if not leagues:
-        config.log('ligues introuvables!', 'warning', False, 2, False)
+        _print_scan_status('ligues introuvables!', config.YELLOW)
         return False
 
-    config.log(f'ligues trouvées! ({len(leagues)})', 'success', False, 2, False)
-    logline += 1
+    config.log(f'ligues trouvées! ({len(leagues)})', 'debug', False, 2, False)
 
     for league in leagues:
-        logligueline = 0
         ligue_name = league.get('leagueName', '')
         config.ligue_name = ligue_name
         if not ligue_name:
             continue
-        config.log(ligue_name, 'info', False, 2, False)
-        logligueline += 1
+        config.log(ligue_name, 'debug', False, 2, False)
 
         if not getCompet():
-            config.log_clear_line(logligueline)
             continue
 
         for match in league.get('matches', []):
-            logmatchline = 0
             url = match.get('url', '')
             score = (match.get('score') or '').replace('\n', '').strip()
             raw_score = (match.get('rawScore') or '').replace('\n', '').strip()
@@ -398,8 +462,7 @@ def _bridge_recherche_match():
             p1 = match.get('p1') or ''
             p2 = match.get('p2') or ''
 
-            config.log(f'{p1} vs {p2} — {score}', 'info', False, 3, False)
-            logmatchline += 1
+            config.log(f'{p1} vs {p2} — {score}', 'debug', False, 3, False)
 
             # Extraire l'ID du match depuis l'URL (fait avant le filtre score_to_start pour
             # pouvoir vérifier si ce match est déjà dans matches_todo, cf. ci-dessous).
@@ -408,15 +471,10 @@ def _bridge_recherche_match():
                 parts = url_clean.split('-')
                 newmatch_id = parts[-3] + '-' + parts[-2] + '-' + parts[-1]
             except Exception:
-                config.log('Impossible de lire ID match!', 'warning', False, 4)
-                logmatchline += 1
-                config.log_clear_line(logmatchline)
+                config.log('Impossible de lire ID match!', 'debug', False, 4, False)
                 continue
 
             if match_manager.match_exists(newmatch_id):
-                config.log('Match déjà parié!', 'warning', False, 4, False)
-                logmatchline += 1
-                config.log_clear_line(logmatchline)
                 continue
 
             # Vérifier AVANT de naviguer qu'un scriptType exploitable existe pour ce
@@ -428,13 +486,8 @@ def _bridge_recherche_match():
             within_first_5 = _within_first_n_games(raw_score, 5)
             score_ok = has_ball and (raw_score in config.score_to_start or within_first_5)
             if not _get_valid_scripttypes_for_match(newmatch_id):
-                _lines_before = config.log_line_count
                 classe = score_ok and _classer_match_a_la_volee(p1, p2, ligue_name, newmatch_id)
-                logmatchline += config.log_line_count - _lines_before
                 if not classe:
-                    config.log(f'{newmatch_id} sans scriptType exploitable, ignoré (pas de navigation)', 'warning', False, 4, False)
-                    logmatchline += 1
-                    config.log_clear_line(logmatchline)
                     continue
 
             # Même vérification que l'ancien Selenium : le texte brut du conteneur
@@ -448,16 +501,11 @@ def _bridge_recherche_match():
             # commencé affiche aussi "00(0)00(0)" (0 jeu, donc "dans les 5 premiers")
             # et était accepté sans balle, alors qu'il pouvait démarrer bien plus tard.
             if not score_ok:
-                config.log('Score NOT OK', 'warning', False, 4, False)
-                logmatchline += 1
-                config.log_clear_line(logmatchline)
                 continue
             if within_first_5 and raw_score not in config.score_to_start:
                 config.log(f'Match déjà en cours (5 premiers jeux) mais scriptType exploitable, accepté ({raw_score})', 'success', False, 4, False)
-                logmatchline += 1
 
             config.log('Match OK — navigation', 'success', False, 4, False)
-            logmatchline += 1
             config.newmatch = newmatch_id
             # Le lien vient de la page desktop — reconstruire l'URL mobile avant de naviguer
             # (comportement déjà présent dans le code Selenium d'origine, cf. VerificationMatchTrouve.py).
@@ -477,9 +525,7 @@ def _bridge_recherche_match():
                     break
                 time.sleep(1)
             if not score_readable:
-                config.log('Score toujours illisible après recherche, match ignoré', 'warning', False, 4, False)
-                logmatchline += 1
-                config.log_clear_line(logmatchline)
+                config.log('Score toujours illisible, match ignoré', 'debug', False, 4, False)
                 continue
 
             try:
@@ -491,29 +537,12 @@ def _bridge_recherche_match():
                 # mais sans scriptType valide pour ce bot) — ne pas s'y engager, sinon le
                 # bot reste bloqué dessus indéfiniment (scriptTypeList vide = boucle à
                 # vide dans Functions_431a.all_script, jamais de sortie).
-                config.log(f'{config.newmatch} sans scriptType exploitable, match ignoré', 'warning', False, 4, False)
-                logmatchline += 1
-                config.log_clear_line(logmatchline)
+                config.log(f'{config.newmatch} sans scriptType exploitable, ignoré', 'debug', False, 4, False)
                 continue
             config.match_found = True
             return True
 
-        # Ligue entièrement parcourue sans match retenu : on efface son bloc (nom de
-        # ligue + tentatives déjà auto-effacées entre-temps ne laissent que le nom).
-        config.log_clear_line(logligueline)
-
-    # Toutes les ligues ont été parcourues sans succès : on efface tout le bloc de
-    # cette passe de recherche (ne laisse pas un historique de "PAS DE MATCH TROUVE!"
-    # s'accumuler à chaque nouvelle tentative). logline est remis à 0 juste après
-    # l'effacement : les lignes qu'il comptait ont déjà disparu, les recompter pour
-    # le prochain effacement mangerait des lignes qui n'ont jamais été réimprimées
-    # (ex: le titre "RECHERCHE DE MATCH" de l'appelant).
-    config.log_clear_line(logline)
-    logline = 0
-    config.log('PAS DE MATCH TROUVE!', 'warning', False, 2, False)
-    logline += 1
-    time.sleep(2)
-    config.log_clear_line(logline)
+    _print_scan_status('Aucun match trouvé, nouvelle tentative...', config.YELLOW)
     return False
 
 
@@ -538,12 +567,21 @@ def rechercheDeMatch(driver):
                     # prérequis — un échec ne doit pas empêcher la recherche de match en direct.
                     config.log(f'[Bridge] classementeDeMatch échoué, ignoré: {e}', 'warning', False)
                     config.last_classement = datetime.now().strftime("%Y-%m-%d")
-            script_manager.check_previous_scripts(config.scriptType, config.script_num)
+            # config.bot_family (clé de famille stable), pas config.scriptType : ce dernier
+            # reste collé au dernier marché pariè du match précédent (muté par chaque
+            # config.switchScript pendant le pari) -- vérifier contre lui faisait attendre
+            # -2 un script_type au hasard qu'1 n'avait peut-être jamais enregistré, bloquant
+            # indéfiniment "en attente des scripts précédents" (constaté le 2026-11-19).
+            script_manager.check_previous_scripts(config.bot_family, config.script_num)
             # Match interrompu (bot crashé/tué en plein match : la table running est
             # restée à 1) : on le rouvre pour le reprendre au lieu de l'abandonner avec
             # ses pertes en cours. Le bouton "Vider running" du dashboard annule la reprise.
             from Functions import RedisIPC
             interrupted = RedisIPC.get_interrupted_match(_family_scripttypes())
+            if interrupted and _match_owned_by_live_other_instance(interrupted[0]):
+                # Pas MON match interrompu -- celui d'une autre instance vivante de la
+                # même famille, cf. _match_owned_by_live_other_instance.
+                interrupted = None
             if interrupted and interrupted[0] not in _resume_attempted and not GetIfMatchPage(driver):
                 # Une seule tentative par match et par process : si le match est fini
                 # côté 1xBet, sa page n'existe plus et on ne doit pas y renaviguer en boucle.

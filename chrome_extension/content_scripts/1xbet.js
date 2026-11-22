@@ -177,8 +177,33 @@
       // bot restait bloqué indéfiniment sur "ON ATTEND LE RESULTAT" alors que le marché
       // était déjà "Événement bloqué" côté 1xBet (constaté en live le 2026-11-15 sur un
       // pari 300).
-      const matchEnded = !!qs('.after-game-info__text, .game-over-panel-banner, .game-over-panel__progress');
-      return { score, set_actuel: set, jeu_actuel: jeu, players, url: location.href, isMatchPage, matchEnded };
+      // 3e variante constatée le 2026-11-17 (spasov-yanaki-milev) : aucune des classes
+      // ci-dessus, juste <h2 class="ui-section-nav__title">Événement terminé</h2> -- 1xBet
+      // fait visiblement évoluer cette UI sans classe CSS stable d'une version à l'autre.
+      // Repli sur le TEXTE du titre de la page plutôt qu'une classe de plus, pour ne pas
+      // avoir à rechasser une 4e variante la prochaine fois.
+      // 4e variante constatée le 2026-11-20 (william-rejchtman-vinciguerra) : la page
+      // "Résumé du match" en layout DESKTOP (1xBet bascule dessus une fois le match
+      // réellement terminé, même avec ?platform_type=mobile dans l'URL) -- le titre
+      // "Événement terminé" y est affiché dans un bandeau d'en-tête différent, pas dans
+      // .ui-section-nav__title (qui n'existe pas sur cette page). Au lieu de rechasser
+      // encore une classe précise, on scanne maintenant TOUT élément de titre/en-tête
+      // générique (h1/h2/h3 ou classe contenant "title"/"header") pour ce texte -- couvre
+      // mobile et desktop sans dépendre d'une classe CSS spécifique à l'un ou l'autre.
+      const titleTexts = qsa('h1, h2, h3, [class*="title" i], [class*="header" i]')
+        .map(el => (el.textContent || '').trim().toLowerCase());
+      const hasEndedTitle = titleTexts.some(t => t.includes('événement terminé') || t.includes('evenement termine'));
+      const matchEnded = !!qs('.after-game-info__text, .game-over-panel-banner, .game-over-panel__progress')
+        || hasEndedTitle;
+      // Solde du compte -- attribut data-gtm vu sur la variante desktop
+      // ("account-balance-value-desktop"), sélecteur "contains" pour couvrir aussi une
+      // éventuelle variante "-mobile" sans avoir à la connaître précisément. Absent sur
+      // la page de live mobile normale (seulement vu sur la page "Résumé du match"
+      // desktop après fin de match, 2026-11-20) -- balance reste donc null la plupart
+      // du temps, mis à jour quand l'occasion se présente plutôt que recherché activement.
+      const balanceEl = qs('[data-gtm*="account-balance-value"]');
+      const balance = balanceEl ? parseFloat((balanceEl.textContent || '').replace(',', '.')) : null;
+      return { score, set_actuel: set, jeu_actuel: jeu, players, url: location.href, isMatchPage, matchEnded, balance };
     },
 
     getPlayers() {
@@ -858,6 +883,22 @@
         seen.add(href);
         leagues.push({ name, href });
       };
+
+      // Liste à chargement au scroll (même symptôme que searchMatchInModal, cf.
+      // commentaire plus haut dans ce fichier : seuls les groupes déjà rendus dans
+      // le DOM sont vus par qsa, le reste n'apparaît qu'en scrollant -- sans ça,
+      // le scan complet ne remontait que ~28 compétitions au lieu de la totalité
+      // réellement offerte par 1xBet (constaté le 2026-11-16). On scrolle le
+      // conteneur pays jusqu'à ce que le nombre de groupes rendus se stabilise.
+      let previousGroupCount = 0;
+      for (let i = 0; i < 25; i++) {
+        const count = qsa('.sports-menu-group-by-champ', country).length;
+        if (count === previousGroupCount && i > 0) break;
+        previousGroupCount = count;
+        country.scrollTop = country.scrollHeight;
+        country.dispatchEvent(new Event('scroll', { bubbles: true }));
+        await sleep(450);
+      }
 
       for (const group of qsa('.sports-menu-group-by-champ', country)) {
         const text = (group.innerText || '').toLowerCase();

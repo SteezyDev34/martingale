@@ -2,6 +2,7 @@ import os
 import subprocess
 import sys
 import time
+import traceback
 
 # Récupérer le chemin absolu du fichier actuel
 current_file_path = os.path.abspath(__file__)
@@ -58,6 +59,7 @@ from Functions import Functions_431a
 from Functions.GetJsonData import DispatchPerte
 from Functions.ScriptRechercheDeMatch import classementeDeMatch, newclassementeDeMatch
 config.in_stat = True
+config.bot_family = '1530A'
 config.scriptTypeList = config.scriptTypeList
 for i in config.scriptTypeList:
     config.ScriptConfig(i)

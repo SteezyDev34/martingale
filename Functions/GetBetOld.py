@@ -90,20 +90,30 @@ def GetBetOld(driver, nextBet=False, selection='', mobile=False):
                         config.win_type = ['0:40']  # inversé
                         sType = f"Jeu {config.looking_game} 0:40+, Joueur {first_player}"
             if config.scriptType in ('3P400', '3P3015', '3P1530', '3P040', 'AT4015', 'AT1540'):
-                # Marchés "Score du jeu. Après 3/4 points." -- le score donné dans le nom
-                # du marché est déjà celui du SERVEUR (pas de distinction joueur 1/2 côté
-                # 1xBet, contrairement à 015/030/150/300), donc pas de logique first_player
-                # ici : le texte et la cible sont fixes pour tout le match.
+                # Marchés "Score du jeu. Après 3/4 points." -- le texte cliqué (sType) est
+                # le libellé fixe du marché, inchangé quel que soit le serveur. MAIS
+                # win_type est comparé par GetResult.py à config.score_actuel, qui est
+                # TOUJOURS en ordre fixe joueur1:joueur2 (cf. GetScoreActuel.py) -- et le
+                # libellé du marché est lui exprimé du point de vue du SERVEUR (confirmé
+                # par l'utilisateur le 2026-11-21 : win_type de 3P3015 dépend de si le
+                # serveur est joueur 1 ou joueur 2). Il faut donc convertir, comme pour
+                # 400/4015/4030 ci-dessus (même logique first_player/nextBet -- nextBet
+                # est toujours True ici, cf. GetAndPlaceBet.py, donc on prédit le serveur
+                # du jeu+1, pas le serveur actuel).
                 _SCORE_LABEL_153040 = {
                     '3P400': '40-0', '3P3015': '30-15', '3P1530': '15-30', '3P040': '0-40',
                     'AT4015': '40-15', 'AT1540': '15-40',
                 }
-                _WIN_TYPE_153040 = {
+                _WIN_TYPE_SERVEUR_153040 = {
                     '3P400': '40:0', '3P3015': '30:15', '3P1530': '15:30', '3P040': '0:40',
                     'AT4015': '40:15', 'AT1540': '15:40',
                 }
                 sType = f"Jeu {jeu}, {_SCORE_LABEL_153040[config.scriptType]}"
-                config.win_type = _WIN_TYPE_153040[config.scriptType]
+                score_serveur, score_receveur = _WIN_TYPE_SERVEUR_153040[config.scriptType].split(':')
+                if (len(first_player) > 0 and not nextBet) or (len(first_player) == 0 and nextBet):
+                    config.win_type = f"{score_serveur}:{score_receveur}"  # joueur 1 sert
+                else:
+                    config.win_type = f"{score_receveur}:{score_serveur}"  # joueur 2 sert
             if config.scriptType == '030':
                 sType = f"Jeu {jeu}, Receveur va mener 30-0"
                 # print(sType)

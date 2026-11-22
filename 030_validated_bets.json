@@ -1,0 +1,502 @@
+[
+    {
+        "montant": 0.2,
+        "cote": 6.4,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-08 15:19:14",
+        "url": "https://ca.1xbet.com/fr/live/tennis/7304-atp-paris/769186111-ben-shelton-carlos-alcaraz-garfia?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "6.4",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-08 15:21:22",
+        "url": "https://ca.1xbet.com/fr/live/tennis/7304-atp-paris/769186111-ben-shelton-carlos-alcaraz-garfia?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "6.4",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-08 15:24:26",
+        "url": "https://ca.1xbet.com/fr/live/tennis/7304-atp-paris/769186111-ben-shelton-carlos-alcaraz-garfia?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "6.4",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-08 15:28:08",
+        "url": "https://ca.1xbet.com/fr/live/tennis/7304-atp-paris/769186111-ben-shelton-carlos-alcaraz-garfia?platform_type=mobile"
+    },
+    {
+        "montant": 0.23,
+        "cote": 6.2,
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-11 09:37:36",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2827780-challenger-hersonissos/769909444-robin-bertrand-henry-searle?platform_type=mobile"
+    },
+    {
+        "montant": 0.27,
+        "cote": "6.2",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-11 09:44:20",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2827780-challenger-hersonissos/769909444-robin-bertrand-henry-searle?platform_type=mobile"
+    },
+    {
+        "montant": 0.33,
+        "cote": "6.2",
+        "jeu": 8,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-11 09:47:04",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2827780-challenger-hersonissos/769909444-robin-bertrand-henry-searle?platform_type=mobile"
+    },
+    {
+        "montant": 0.39,
+        "cote": "6.2",
+        "jeu": 9,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-11 09:51:22",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2827780-challenger-hersonissos/769909444-robin-bertrand-henry-searle?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 7.3,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-15 23:20:05",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "7.3",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-15 23:24:19",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "7.3",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-15 23:26:03",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "7.3",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-15 23:30:17",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "7.3",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-15 23:35:42",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "7.3",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-15 23:40:16",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.22,
+        "cote": "7.3",
+        "jeu": 8,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-15 23:44:00",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.26,
+        "cote": "7.3",
+        "jeu": 9,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-15 23:46:55",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.26,
+        "cote": "7.3",
+        "jeu": 1,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-15 23:48:59",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.3,
+        "cote": "7.3",
+        "jeu": 2,
+        "set": "2",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-15 23:50:24",
+        "url": "https://ca.1xbet.com/fr/live/tennis/125029-challenger-champaign-qualification/771308913-giles-hussey-lucas-horve?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.95,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-16 16:30:10",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3031767-world-tennis-sao-paulo-women-qualification/771476236-julia-pretti-sofia-omati-albieri?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 5.1,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-17 00:45:38",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2926368-challenger-drummondville/771567502-duncan-chan-michael-mmoh?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "5.1",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-17 00:49:59",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2926368-challenger-drummondville/771567502-duncan-chan-michael-mmoh?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "5.1",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-17 00:53:21",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2926368-challenger-drummondville/771567502-duncan-chan-michael-mmoh?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "5.1",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-17 00:57:42",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2926368-challenger-drummondville/771567502-duncan-chan-michael-mmoh?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "5.1",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-17 01:00:53",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2926368-challenger-drummondville/771567502-duncan-chan-michael-mmoh?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "5.1",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-17 01:04:06",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2926368-challenger-drummondville/771567502-duncan-chan-michael-mmoh?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "5.1",
+        "jeu": 8,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-17 01:06:58",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2926368-challenger-drummondville/771567502-duncan-chan-michael-mmoh?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 3.65,
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-17 08:52:42",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/771639065-aryan-lakshmanan-atharva-sharma?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "3.65",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-17 08:58:07",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/771639065-aryan-lakshmanan-atharva-sharma?platform_type=mobile"
+    },
+    {
+        "montant": 0.23,
+        "cote": "3.65",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-17 09:00:13",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3127979-world-tennis-bhubaneshwar/771639065-aryan-lakshmanan-atharva-sharma?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 2.95,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-17 13:28:13",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/771697298-lorena-solar-donoso-sae-noguchi?platform_type=mobile"
+    },
+    {
+        "montant": 0.21,
+        "cote": "2.95",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-17 13:29:43",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/771697298-lorena-solar-donoso-sae-noguchi?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.95",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-17 13:36:53",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/771697298-lorena-solar-donoso-sae-noguchi?platform_type=mobile"
+    },
+    {
+        "montant": 0.21,
+        "cote": "2.95",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-17 13:41:12",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/771697298-lorena-solar-donoso-sae-noguchi?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "2.95",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-17 13:47:04",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3119129-world-tennis-antalya-women/771697298-lorena-solar-donoso-sae-noguchi?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 5.4,
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-17 14:40:31",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/771714118-carmen-gallardo-guevara-rocio-patier?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "5.4",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-17 14:42:45",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/771714118-carmen-gallardo-guevara-rocio-patier?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 5,
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-18 13:50:51",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/771993613-anna-shkutova-eva-marie-voracek?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 4.2,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-20 10:09:33",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772495876-carmen-gallardo-guevara-mariia-makarova?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "4.2",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-20 10:11:13",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772495876-carmen-gallardo-guevara-mariia-makarova?platform_type=mobile"
+    },
+    {
+        "montant": 0.25,
+        "cote": "4.2",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-20 10:15:42",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772495876-carmen-gallardo-guevara-mariia-makarova?platform_type=mobile"
+    },
+    {
+        "montant": 0.33,
+        "cote": "4.2",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-20 10:19:03",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772495876-carmen-gallardo-guevara-mariia-makarova?platform_type=mobile"
+    },
+    {
+        "montant": 0.43,
+        "cote": "4.2",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-20 10:25:37",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772495876-carmen-gallardo-guevara-mariia-makarova?platform_type=mobile"
+    },
+    {
+        "montant": 0.57,
+        "cote": "4.2",
+        "jeu": 6,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-20 10:30:34",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772495876-carmen-gallardo-guevara-mariia-makarova?platform_type=mobile"
+    },
+    {
+        "montant": 0.74,
+        "cote": "4.2",
+        "jeu": 7,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-20 10:37:01",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772495876-carmen-gallardo-guevara-mariia-makarova?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "4.2",
+        "jeu": 8,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-20 10:40:26",
+        "url": "https://ca.1xbet.com/fr/live/tennis/3128238-world-tennis-alcala-de-henares-women/772495876-carmen-gallardo-guevara-mariia-makarova?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": 3.75,
+        "jeu": 1,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-20 16:07:53",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772580270-leyre-romero-gormaz-irene-burillo?platform_type=mobile"
+    },
+    {
+        "montant": 0.22,
+        "cote": "3.75",
+        "jeu": 2,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-20 16:09:04",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772580270-leyre-romero-gormaz-irene-burillo?platform_type=mobile"
+    },
+    {
+        "montant": 0.3,
+        "cote": "3.75",
+        "jeu": 3,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-20 16:13:45",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772580270-leyre-romero-gormaz-irene-burillo?platform_type=mobile"
+    },
+    {
+        "montant": 0.41,
+        "cote": "3.75",
+        "jeu": 4,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "0:30",
+        "timestamp": "2026-11-20 16:15:43",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772580270-leyre-romero-gormaz-irene-burillo?platform_type=mobile"
+    },
+    {
+        "montant": 0.2,
+        "cote": "3.75",
+        "jeu": 5,
+        "set": "1",
+        "numero_point": false,
+        "winscore": "30:0",
+        "timestamp": "2026-11-20 16:24:37",
+        "url": "https://ca.1xbet.com/fr/live/tennis/2475015-wta-colina/772580270-leyre-romero-gormaz-irene-burillo?platform_type=mobile"
+    }
+]

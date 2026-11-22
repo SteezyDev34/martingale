@@ -1166,8 +1166,23 @@ _WOMEN_SAMPLE_GATED_SCRIPT_TYPES = {'150', '300'}
 # de données AuxoTracker augmente -- support backtest ajouté ce même jour
 # (BacktestTennisScores.php côté AuxoTracker), pas encore de recul long terme
 # comme les trois autres.
-_BACKTESTED_LOWER_THRESHOLD_SCRIPT_TYPES = {'150', '015', '40A', '30A', '030'}
+# BREAK ajouté le 2026-11-19 à la demande explicite de l'utilisateur (alléger son
+# acceptation) -- même seuil 90%/85% que les autres, bien qu'aucun backtest dédié
+# n'existe encore pour ce scriptType précis côté AuxoTracker.
+_BACKTESTED_LOWER_THRESHOLD_SCRIPT_TYPES = {'150', '015', '40A', '30A', '030', 'BREAK'}
 _BACKTESTED_THRESHOLD_MEN = 90.0
+
+# Demandé explicitement le 2026-11-19 : ces 6 scriptTypes 153040 (ajoutés le 2026-11-14,
+# cf. _ALL_SCRIPT_TYPES) ont leur champ probs_in_set présent sous leur propre nom exact
+# (vérifié en direct sur l'API : "3P400": null, etc.) mais TOUJOURS null quel que soit le
+# match -- les compteurs AuxoTracker sous-jacents viennent d'être créés et n'ont pas
+# encore assez d'historique point-by-point. Sans ce repli, `if proba_pct is None:
+# continue` les ignore pour TOUS les matchs, 153040 ne s'active donc jamais. Activés ici
+# SANS AUCUN FILTRE DE PROBABILITÉ tant que la donnée est absente (pari "à l'aveugle",
+# assumé temporairement par l'utilisateur) -- dès qu'AuxoTracker renverra une vraie
+# valeur pour un match donné, ce repli ne s'applique plus et le seuil normal (100%, pas
+# dans _BACKTESTED_LOWER_THRESHOLD_SCRIPT_TYPES) s'applique comme pour tout le reste.
+_NO_DATA_YET_FALLBACK_SCRIPT_TYPES = {'3P400', '3P3015', '3P1530', '3P040', 'AT4015', 'AT1540'}
 _BACKTESTED_THRESHOLD_WOMEN = 85.0
 
 
@@ -1278,6 +1293,12 @@ def compute_script_types_from_match_data(match_data, mode=None, ligue_name=None)
             raw_edge = edges.get(field)
             edge = float(raw_edge) if raw_edge is not None else None
         if proba_pct is None:
+            if st in _NO_DATA_YET_FALLBACK_SCRIPT_TYPES:
+                # cf. commentaire sur _NO_DATA_YET_FALLBACK_SCRIPT_TYPES plus haut --
+                # activation sans filtre tant que la donnée AuxoTracker est absente.
+                script_types.append(st)
+                details[st] = {'proba': None, 'note': 'sans donnée AuxoTracker (fallback temporaire demandé le 2026-11-19)'}
+                continue
             # Champ absent (API pas encore à jour pour ce match) — on ignore
             # ce scriptType plutôt que de deviner.
             continue
@@ -1311,10 +1332,11 @@ def compute_script_types_from_match_data(match_data, mode=None, ligue_name=None)
             # (WTA/ITF/world tennis femmes -- même détection is_women_wta_itf,
             # 85% choisi car c'est le seuil déjà officiellement validé côté
             # AuxoTracker). Les autres scriptTypes gardent 100% sans exception --
-            # rien n'indique qu'ils ont le même plafond structurel, et 030/BREAK
-            # n'ont aucune donnée de backtest pour justifier un seuil différent
-            # pour l'instant (à revoir une fois ce backtest ajouté côté
-            # AuxoTracker).
+            # rien n'indique qu'ils ont le même plafond structurel. 030 n'a que
+            # 7 matchs verts de backtest pour l'instant, et BREAK (ajouté le
+            # 2026-11-19 à la demande explicite de l'utilisateur) aucun backtest
+            # dédié du tout -- à réévaluer dès que le volume de données
+            # AuxoTracker augmente pour ces deux-là.
             if st in _BACKTESTED_LOWER_THRESHOLD_SCRIPT_TYPES:
                 threshold_pct = _BACKTESTED_THRESHOLD_WOMEN if is_women_wta_itf else _BACKTESTED_THRESHOLD_MEN
                 activable = round(proba_pct) >= threshold_pct

@@ -9,6 +9,63 @@
 
     function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
 
+    // Attend la disparition du splash-screen Stake (GIF animé du logo, affiché à
+    // chaque chargement/navigation tant que l'app n'est pas prête) -- trouvé le
+    // 2026-11-10 suite à un retour utilisateur direct ("le loader du site est
+    // encore en cours" pendant un échec) : <img class="loader ..." alt="loading"
+    // src=".../stake-preloader-....gif"> dans le HTML initial, absent une fois
+    // l'app chargée (vérifié : 0 occurrence après chargement complet). Signal
+    // DOM fiable, contrairement à la classe "loading" du widget de stats
+    // Sportradar qui reste collée indéfiniment (cf. _findPlayerStatContainer) --
+    // à utiliser en priorité sur un simple délai fixe avant toute recherche.
+    // maxMs généreux (ce n'est qu'un plafond de sécurité, on sort dès que le
+    // splash disparaît) plutôt qu'un vrai délai d'attente.
+    async function _waitForPreloaderGone(maxMs = 20000) {
+      const deadline = Date.now() + maxMs;
+      while (Date.now() < deadline) {
+        if (!document.querySelector('img[alt="loading"]')) return true;
+        await sleep(200);
+      }
+      console.warn('[_waitForPreloaderGone] splash encore présent après', maxMs, 'ms -- on continue quand même');
+      return false;
+    }
+
+    // Clique un filtre de catégorie de marché par son libellé EXACT (ex: "Buts",
+    // "Joueurs") -- sur l'onglet "Pari Multiple sur un Même Match" (SGM), des
+    // sections entières de marchés (total par équipe, props joueur) ne sont
+    // PAS montées dans le DOM tant que le bon filtre n'est pas sélectionné
+    // (contrairement à la page marché standard où tout est déjà présent) --
+    // constaté le 2026-11-12 sur bet #995 : "France total" et "Tirs cadrés du
+    // joueur" invisibles en vue par défaut ("Tout"), apparus seulement après
+    // avoir cliqué "Buts"/"Joueurs". No-op silencieux si le libellé n'existe
+    // pas sur cette page (sport sans cette catégorie, ou page non-SGM) --
+    // sans danger à appeler "au cas où" peu importe le sport/marché visé.
+    async function _clickCategoryChip(label) {
+      // Repasse d'abord par "Tout" -- le filtre choisi par un appel PRÉCÉDENT
+      // (ex: "Buts" pour une jambe précédente du même SGM) reste actif tant
+      // qu'on ne le change pas explicitement, et peut MASQUER des marchés
+      // d'une autre catégorie (ex: "Double chance" invisible sous le filtre
+      // "Buts") -- régression constatée le 2026-11-12 : la jambe X2 a échoué
+      // après que la jambe "France total" ait laissé le filtre sur "Buts".
+      // Repartir de "Tout" avant chaque nouveau filtre garantit un état
+      // connu, indépendant de ce qu'une jambe précédente a cliqué.
+      if (label !== 'Tout') {
+        const reset = Array.from(document.querySelectorAll('*'))
+          .find((e) => e.children.length === 0 && (e.textContent || '').trim() === 'Tout');
+        if (reset) {
+          dispatchClick(reset.closest('button, [role="tab"], [role="button"]') || reset);
+          await sleep(400);
+        }
+      }
+      const all = Array.from(document.querySelectorAll('*'));
+      const el = all.find((e) => e.children.length === 0 && (e.textContent || '').trim() === label);
+      if (!el) return false;
+      const clickable = el.closest('button, [role="tab"], [role="button"]') || el;
+      dispatchClick(clickable);
+      await sleep(600);
+      return true;
+    }
+
     function firstVisible(selectors) {
       for (const sel of selectors) {
         const els = Array.from(document.querySelectorAll(sel));
@@ -50,6 +107,7 @@
     // ou résolution IA) puis renavigue directement via bridge.navigate(url).
 
     async function searchMatch(equipe1) {
+      await _waitForPreloaderGone();
       const SEARCH_INPUT_SELS = [
         'input.game-search__input',
         '[class*="game-search__input"]',
@@ -117,21 +175,7 @@
 
       const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
 
-      async function _typeAndCollect(query) {
-        input.focus();
-        setter.call(input, query);
-        input.dispatchEvent(new Event('input', { bubbles: true }));
-        await sleep(900);
-
-        // Clic "Paris Sportifs" si présent (bascule l'onglet de résultats)
-        for (const btn of Array.from(document.querySelectorAll('button'))) {
-          if ((btn.textContent || '').toLowerCase().includes('paris sportifs')) {
-            dispatchClick(btn);
-            await sleep(300);
-            break;
-          }
-        }
-
+      function _scrapeCandidates() {
         const found = [];
         const seen = new Set();
         for (const link of Array.from(document.querySelectorAll("a[href*='/sports/']"))) {
@@ -144,6 +188,63 @@
           seen.add(href);
           const absolute = href.startsWith('http') ? href : (location.origin + href);
           found.push({ text, url: absolute });
+        }
+        return found;
+      }
+
+      async function _typeAndCollect(query) {
+        input.focus();
+        // Vide le champ et laisse le dropdown se réinitialiser AVANT de taper
+        // la nouvelle requête -- une 2e recherche avec un texte différent sur
+        // le même champ (sans jamais le vider) peut rester bloquée sur les
+        // résultats de la 1ère recherche (constaté le 2026-11-13, pari combiné
+        // #1004 : après une 1ère recherche "Pays Bas", chercher "Ecosse"
+        // renvoyait de façon stable 2 résultats sans rapport ("Ecosse -
+        // Australie", "Coupe d'Ecosse"), identiques à ceux d'une requête
+        // "Macédoine du Nord" juste après -- signe que le dropdown n'avait
+        // jamais vraiment pris en compte la nouvelle frappe).
+        if (input.value) {
+          setter.call(input, '');
+          input.dispatchEvent(new Event('input', { bubbles: true }));
+          await sleep(300);
+        }
+        setter.call(input, query);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+
+        // Repli "Paris Sportifs" si présent (bascule l'onglet de résultats) -- retenté
+        // pendant le polling ci-dessous, le bouton peut n'apparaître qu'après les
+        // premiers résultats.
+        let tabClicked = false;
+
+        // Polling au lieu d'un sleep(900) fixe suivi d'un scrape unique -- un rendu
+        // plus lent que 900ms (charge réseau, plusieurs onglets Stake pilotés en
+        // parallèle par le bridge) faisait scraper un DOM pas encore à jour et
+        // retournait 0 candidat alors que le match apparaissait l'instant d'après
+        // (constaté le 2026-11-08 : "Estrela vs Benfica" en échec répété côté bot,
+        // alors que le même lien était présent et visible en quelques centaines de
+        // ms lors d'une recherche manuelle). On réessaie toutes les 250ms jusqu'à
+        // trouver un candidat ou expiration d'un timeout de 18s (relevé de 8s le
+        // 2026-11-10, toujours insuffisant d'après retour utilisateur -- le loader
+        // du site tournait encore au moment de l'abandon. Généreux plutôt que
+        // d'itérer petit à petit : sans coût sur le cas rapide puisqu'on sort dès
+        // qu'un résultat apparaît, seul le cas lent en profite).
+        const deadline = Date.now() + 18000;
+        let found = [];
+        await sleep(250); // laisser le DOM quitter l'état pré-frappe avant le 1er scrape
+        while (Date.now() < deadline) {
+          if (!tabClicked) {
+            for (const btn of Array.from(document.querySelectorAll('button'))) {
+              if ((btn.textContent || '').toLowerCase().includes('paris sportifs')) {
+                dispatchClick(btn);
+                tabClicked = true;
+                await sleep(200);
+                break;
+              }
+            }
+          }
+          found = _scrapeCandidates();
+          if (found.length > 0) break;
+          await sleep(250);
         }
         return found;
       }
@@ -255,35 +356,101 @@
     //   nom extrait côté bot ("Humbert Ugo") ne correspond pas exactement à
     //   l'affichage Stake ("Humbert, Ugo")).
 
-    function _findMarketContainer(marketLabel, marketSubstrings, root) {
-      root = root || document;
+    async function _findMarketContainer(marketLabel, marketSubstrings, root) {
+      // Rendu async avec attente du splash-screen + polling le 2026-11-12 --
+      // jusque-là une SEULE lecture synchrone du DOM, sans la moindre patience
+      // (contrairement à _findPlayerStatContainer, corrigé le 2026-11-10) :
+      // retour utilisateur direct sur un handicap de jeux tennis ("Handicap 2
+      // (+4.5)") introuvable alors que le marché était bel et bien affiché sur
+      // Stake -- "il n'a même pas pris le temps de chercher". Ce chemin couvre
+      // Handicap de sets/jeux, Total Asiatique, etc. (tout sauf les props joueur).
+      await _waitForPreloaderGone();
+      // Clic proactif AVANT toute recherche (pas en repli après coup) -- sur
+      // l'onglet SGM, si une mauvaise occurrence (autre marché) est trouvée
+      // en premier avant que la bonne section soit montée, la recherche
+      // s'arrête dessus sans jamais tenter le clic (constaté le 2026-11-12,
+      // même famille de bug que _findPlayerStatContainer ci-dessous). No-op
+      // silencieux si le libellé n'existe pas sur cette page/sport.
+      await _clickCategoryChip('Buts');
+      root = root || document.body;
+      // matchFn prend l'ÉLÉMENT (pas juste son texte) depuis le 2026-11-12 : sur
+      // l'onglet Bet Builder ("Pari Multiple sur un Même Match"), un total par
+      // équipe affiche le nom d'équipe et "Total" sur deux lignes/éléments
+      // SÉPARÉS au lieu d'un seul libellé combiné comme sur la page marché
+      // standard ("Boston Celtics total (prolongations incluses)" -- un seul
+      // leaf) -- confirmé par Steeven sur le match Italie-France (bet #995,
+      // jambe "France total +0.5 but" introuvable alors que le marché est bien
+      // affiché). On exige le 1er substring (le plus spécifique -- nom
+      // d'équipe/joueur) sur le propre texte du leaf, puis on tolère que les
+      // autres substrings soient juste à proximité (jusqu'à 3 ancêtres) plutôt
+      // que sur ce même leaf.
       const matchFn = marketSubstrings
-        ? (t) => { const low = t.toLowerCase(); return marketSubstrings.every((s) => low.includes(s.toLowerCase())); }
-        : (t) => t.toLowerCase() === (marketLabel || '').toLowerCase();
-      const all = Array.from(root.querySelectorAll('*'));
-      const headerEl = all.find((el) => el.children.length === 0 && matchFn((el.textContent || '').trim()));
-      if (!headerEl) return null;
-      let container = headerEl;
-      for (let i = 0; i < 10 && container; i++) {
-        if (container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) break;
-        container = container.parentElement;
-      }
-      if (!container) return null;
-      const outcomeBtns = Array.from(container.querySelectorAll('[data-testid="fixture-outcome"]'));
-      if (outcomeBtns.length < 2) return null;
+        ? (el) => {
+            const own = (el.textContent || '').trim().toLowerCase();
+            const first = marketSubstrings[0].toLowerCase();
+            if (!own.includes(first)) return false;
+            const rest = marketSubstrings.slice(1).map((s) => s.toLowerCase());
+            if (!rest.length) return true;
+            let ctx = el;
+            for (let i = 0; i < 4 && ctx; i++) {
+              const ctxText = (ctx.textContent || '').toLowerCase();
+              if (rest.every((s) => ctxText.includes(s))) return true;
+              ctx = ctx.parentElement;
+            }
+            return false;
+          }
+        : (el) => (el.textContent || '').trim().toLowerCase() === (marketLabel || '').toLowerCase();
 
-      const headerOwnText = (headerEl.textContent || '').trim().toLowerCase();
-      const SKIP = new Set([headerOwnText, 'table', 'tout', 'tous']);
-      const headers = [];
-      for (const el of container.querySelectorAll('*')) {
-        if (el.children.length !== 0 || el.closest('button')) continue;
-        const t = (el.textContent || '').trim();
-        if (!t || SKIP.has(t.toLowerCase()) || /^-?\d/.test(t)) continue; // valeur numérique = pas un en-tête
-        headers.push(t);
-        if (headers.length === 2) break;
+      // Tags à exclure des candidats -- <title>/<style>/<link> etc. ont
+      // children.length===0 (pas d'enfant ÉLÉMENT) donc passent le filtre
+      // "leaf", et leur texte peut contenir n'importe quel mot par coïncidence
+      // (ex: <title>"Italie vs France | Stake"</title> matche le substring
+      // "france") -- constaté le 2026-11-12, bet #995 : faux positif sur
+      // <title> a fait remonter le climb jusqu'à <html> (TOUT le document),
+      // ramenant les boutons de TOUS les marchés de la page au lieu d'un seul.
+      const _EXCLUDE_TAGS = new Set(['SCRIPT', 'STYLE', 'LINK', 'TITLE', 'META', 'NOSCRIPT', 'HEAD']);
+      const attempt = () => {
+        const all = Array.from(root.querySelectorAll('*'));
+        const headerEl = all.find((el) => el.children.length === 0 && !_EXCLUDE_TAGS.has(el.tagName) && matchFn(el));
+        if (!headerEl) return null;
+        let container = headerEl;
+        for (let i = 0; i < 10 && container; i++) {
+          if (container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) break;
+          container = container.parentElement;
+        }
+        // Garde-fou : un container qui finit par englober TOUT le document
+        // (remontée jusqu'à <body>/<html> sans jamais trouver de conteneur
+        // plus étroit) n'est pas un vrai marché -- mieux vaut échouer
+        // proprement que ramener des dizaines de boutons sans rapport.
+        if (!container || container === document.body || container === document.documentElement) return null;
+        const outcomeBtns = Array.from(container.querySelectorAll('[data-testid="fixture-outcome"]'));
+        if (outcomeBtns.length < 2) return null;
+
+        const headerOwnText = (headerEl.textContent || '').trim().toLowerCase();
+        const SKIP = new Set([headerOwnText, 'table', 'tout', 'tous']);
+        const headers = [];
+        for (const el of container.querySelectorAll('*')) {
+          if (el.children.length !== 0 || el.closest('button')) continue;
+          const t = (el.textContent || '').trim();
+          if (!t || SKIP.has(t.toLowerCase()) || /^-?\d/.test(t)) continue; // valeur numérique = pas un en-tête
+          headers.push(t);
+          if (headers.length === 2) break;
+        }
+        if (headers.length < 2) return null;
+        return { headers, outcomeBtns, container };
+      };
+
+      // Polling 18s (même durée que _findPlayerStatContainer) -- le marché peut
+      // mettre du temps à se rendre sur une connexion lente, sans que rien ne le
+      // signale visuellement une fois le splash-screen parti.
+      const deadline = Date.now() + 18000;
+      let result = null;
+      while (Date.now() < deadline) {
+        result = attempt();
+        if (result) break;
+        await sleep(300);
       }
-      if (headers.length < 2) return null;
-      return { headers, outcomeBtns, container };
+      return result;
     }
 
     // Scope la recherche d'un marché au conteneur d'UN joueur (ex: props
@@ -295,41 +462,116 @@
     // .secondary-accordion.level-2` d'un joueur regroupe déjà TOUTES ses
     // props (vérifié : 42 boutons pour un seul joueur) -- même technique de
     // remontée par nombre de fixture-outcome que _findMarketContainer.
-    async function _findPlayerStatContainer(playerSubstrings) {
-      // Marge d'hydratation SPA : navigate() côté Python ne garantit que l'event
-      // 'complete' du chargement + 400ms (cf. waitForTabLoad, service_worker.js),
-      // pas la fin de l'hydratation Svelte -- sans cette marge, l'onglet "Props du
-      // Joueur" n'existe pas encore dans le DOM au moment du clic (constaté le
-      // 2026-11-02 : échec systématique sans délai, succès fiable avec).  Même
-      // nécessité déjà documentée pour _bridge_search_match (sleep(1) après son
-      // propre navigate), jamais appliquée à ce chemin avant ce jour.
-      await sleep(1000);
+    async function _findPlayerStatContainer(playerSubstrings, statTokens) {
+      await _waitForPreloaderGone();
+      // Scope la recherche du nom de joueur aux conteneurs [data-testid="players"]
+      // (un par équipe) -- SANS ça, une recherche sur tout `document` peut tomber
+      // sur un AUTRE widget de la page qui mentionne aussi le joueur, ex: le
+      // panneau de stats live Sportradar ("sr-lmt-plus-..." -- leader de passes
+      // affiché hors du contexte pari) -- constaté le 2026-11-08 sur un match NFL
+      // (Washington Commanders @ Los Angeles Rams, "Stafford" trouvé dans ce
+      // panneau AVANT la vraie section props, 0 bouton d'issue dans son
+      // ascendance -> échec silencieux malgré le marché bel et bien présent plus
+      // loin dans le DOM). Repli sur `document` si ce conteneur n'existe pas
+      // (sport/page sans panneau de stats live, comportement inchangé).
+      //
+      // Un même joueur peut apparaître dans PLUSIEURS marchés distincts (ex:
+      // "Buteur pendant le match" ET "Tirs cadrés du joueur" listent tous les
+      // deux "Michael Olise") -- prendre la PREMIÈRE occurrence trouvée au
+      // hasard menait à scorer les mauvais en-têtes contre statTokens et
+      // abandonner alors que le bon marché existait bien ailleurs sur la page
+      // (constaté le 2026-11-12, bet #995). Quand plusieurs occurrences
+      // existent, on départage par le nombre de statTokens présents dans le
+      // contexte proche (jusqu'à 6 ancêtres) de chacune.
       const matchFn = () => {
-        const all = Array.from(document.querySelectorAll('*'));
-        return all.find((el) => el.children.length === 0 && playerSubstrings.every(
-          (s) => (el.textContent || '').toLowerCase().includes(s.toLowerCase())
-        ));
-      };
-      let headerEl = matchFn();
-      if (!headerEl) {
-        // Les props joueur ne sont rendues dans le DOM que sous l'onglet
-        // "Props du Joueur" -- absentes de l'onglet par défaut "Marchés"
-        // (constaté le 2026-11-02 : le nom du joueur n'apparaît nulle part
-        // dans document.body.innerText tant que cet onglet n'est pas actif).
-        const propsTab = document.querySelector('[data-testid="tab-playerProps"]');
-        if (propsTab) {
-          propsTab.click();
-          await sleep(1200);
-          headerEl = matchFn();
+        const scopes = Array.from(document.querySelectorAll('[data-testid="players"]'));
+        const roots = scopes.length ? scopes : [document];
+        const candidates = [];
+        for (const root of roots) {
+          const all = Array.from(root.querySelectorAll('*'));
+          for (const el of all) {
+            if (el.children.length === 0 && !el.closest('[class*="sr-lmt"]')
+                && playerSubstrings.every((s) => (el.textContent || '').toLowerCase().includes(s.toLowerCase()))) {
+              candidates.push(el);
+            }
+          }
         }
+        if (!candidates.length) return null;
+        if (candidates.length === 1 || !statTokens || !statTokens.length) return candidates[0];
+        let best = candidates[0];
+        let bestScore = -1;
+        for (const cand of candidates) {
+          let ctx = cand;
+          let score = 0;
+          for (let i = 0; i < 6 && ctx; i++) {
+            const ctxText = (ctx.textContent || '').toLowerCase();
+            const hit = statTokens.filter((t) => ctxText.includes(t.toLowerCase())).length;
+            if (hit > score) score = hit;
+            ctx = ctx.parentElement;
+          }
+          if (score > bestScore) { bestScore = score; best = cand; }
+        }
+        return best;
+      };
+
+      // Polling au lieu d'un sleep(1000) fixe suivi d'un essai unique -- un
+      // chargement à froid (première navigation vers CE match) peut prendre plus
+      // de 1000ms à hydrater (constaté le 2026-11-08 : échec intermittent avec le
+      // délai fixe sur une page fraîchement chargée, succès systématique dès que
+      // le DOM a eu le temps d'apparaître -- même famille de bug que
+      // _bridge_search_match, cf. _typeAndCollect). On réessaie toutes les 300ms
+      // jusqu'à trouver le joueur ou expiration d'un timeout de 18s (relevé de 8s
+      // le 2026-11-10, encore insuffisant d'après retour utilisateur -- le loader
+      // du site tournait encore à l'abandon), en cliquant l'onglet "Props du
+      // Joueur" (une seule fois -- les props n'étant rendues que sous cet onglet,
+      // cf. 2026-11-02) dès qu'il est présent et pas déjà actif.
+      // Clic proactif AVANT toute recherche (pas en repli après coup) -- sur
+      // l'onglet SGM, il n'y a pas de tab-playerProps : les props joueur
+      // n'apparaissent dans le DOM qu'après avoir cliqué ce filtre de
+      // catégorie. Un clic tardif (après avoir déjà trouvé une MAUVAISE
+      // occurrence du joueur, ex: le marché Buteur qui le liste aussi) arrive
+      // trop tard -- la boucle s'arrête dès la 1ère correspondance trouvée,
+      // avant même d'atteindre le clic de repli (constaté le 2026-11-12, bet
+      // #995 : "Olise" trouvé en 13ms dans le marché Buteur, abandon avant
+      // que "Joueurs" soit jamais cliqué). No-op silencieux si absent.
+      await _clickCategoryChip('Joueurs');
+
+      let headerEl = null;
+      let clickCount = 0;
+      const headerDeadline = Date.now() + 18000;
+      const t0 = Date.now();
+      while (Date.now() < headerDeadline) {
+        headerEl = matchFn();
+        if (headerEl) break;
+        // Re-clique tant que l'onglet n'est pas confirmé actif (data-state="on"),
+        // pas une seule fois -- un premier clic trop tôt (bouton pas encore
+        // interactif pendant l'hydratation SPA) peut ne pas "prendre", et sans
+        // retenter on reste bloqué à poller un onglet jamais vraiment activé
+        // (constaté le 2026-11-09 : tabClicked=true mais joueur introuvable après
+        // les 8s complètes de polling -- le clic initial n'avait probablement rien
+        // fait). Idempotent sur un onglet déjà actif (role="radio", reclique = no-op).
+        const propsTab = document.querySelector('[data-testid="tab-playerProps"]');
+        if (propsTab && propsTab.getAttribute('data-state') !== 'on') {
+          propsTab.click();
+          clickCount++;
+        }
+        await sleep(300);
       }
-      if (!headerEl) return null;
+      if (!headerEl) {
+        console.warn(`[_findPlayerStatContainer] joueur "${playerSubstrings.join(' ')}" introuvable après ${Date.now() - t0}ms de polling (clics onglet: ${clickCount})`);
+        return null;
+      }
+      console.log(`[_findPlayerStatContainer] joueur trouvé après ${Date.now() - t0}ms: "${headerEl.textContent.trim().slice(0, 60)}"`);
+
       let container = headerEl;
       for (let i = 0; i < 8 && container; i++) {
         if (container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) break;
         container = container.parentElement;
       }
-      if (container && container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) return container;
+      if (container && container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) {
+        console.log(`[_findPlayerStatContainer] conteneur déjà ouvert, ${container.querySelectorAll('[data-testid="fixture-outcome"]').length} boutons`);
+        return container;
+      }
 
       // Accordéon de props repliè par défaut (constaté le 2026-11-02 : aucun
       // bouton monté dans le DOM tant que la section du joueur n'est pas
@@ -343,15 +585,26 @@
         if ((header.className || '').toString().includes('header')) break;
         header = header.parentElement;
       }
-      if (header) {
-        header.click();
-        await sleep(1000);
+      if (!header) {
+        console.warn('[_findPlayerStatContainer] aucun ancêtre "header" trouvé pour déplier -- conteneur retourné sans boutons');
+        return container;
       }
-      container = headerEl;
-      for (let i = 0; i < 8 && container; i++) {
-        if (container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) break;
-        container = container.parentElement;
+      header.click();
+      // Polling au lieu d'un sleep(1000) fixe -- même raison que ci-dessus
+      // (relevé à 18s le 2026-11-10, même motif).
+      const expandDeadline = Date.now() + 18000;
+      const t1 = Date.now();
+      while (Date.now() < expandDeadline) {
+        container = headerEl;
+        for (let i = 0; i < 8 && container; i++) {
+          if (container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) break;
+          container = container.parentElement;
+        }
+        if (container && container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) break;
+        await sleep(300);
       }
+      const finalCount = container ? container.querySelectorAll('[data-testid="fixture-outcome"]').length : -1;
+      console.log(`[_findPlayerStatContainer] après clic accordéon + ${Date.now() - t1}ms : ${finalCount} boutons trouvés`);
       return container;
     }
 
@@ -382,6 +635,56 @@
       return total ? (2 * overlap) / total : 0;
     }
 
+    // Cherche la SECTION de catégorie de stat (ex: "Tirs cadrés du joueur
+    // (incl. prolongations)") plutôt que le joueur d'abord -- ce header est
+    // UNIQUE et partagé par TOUS les joueurs de cette stat, alors que le nom
+    // d'un joueur peut apparaître dans PLUSIEURS marchés différents (Buteur,
+    // Tirs, Tirs cadrés...) -- chercher le joueur en premier risque de tomber
+    // sur la MAUVAISE occurrence et de ne jamais trouver le bon header en
+    // scannant seulement sa ligne (trop étroite, cf. commentaire plus bas).
+    // Constaté le 2026-11-12, bet #995 : le conteneur "déjà ouvert" trouvé en
+    // partant du joueur ne contenait aucun texte lié à statTokens, abandon.
+    async function _findStatCategoryContainer(statTokens, root) {
+      await _waitForPreloaderGone();
+      // Sans ce clic, la section (ex: "Tirs cadrés du joueur") n'est jamais
+      // montée dans le DOM sur l'onglet SGM -- contrairement à
+      // _findPlayerStatContainer (ancien chemin de repli), cette fonction ne
+      // le faisait pas elle-même, donc échouait TOUJOURS en premier essai
+      // (constaté le 2026-11-12 : catégorie introuvable, repli déclenché à
+      // chaque fois alors que le but de cette fonction est d'éviter le repli).
+      await _clickCategoryChip('Joueurs');
+      root = root || document.body;
+      const _EXCLUDE_TAGS = new Set(['SCRIPT', 'STYLE', 'LINK', 'TITLE', 'META', 'NOSCRIPT', 'HEAD']);
+      const attempt = () => {
+        const all = Array.from(root.querySelectorAll('*'));
+        let best = null;
+        let bestScore = 0;
+        for (const el of all) {
+          if (el.children.length !== 0 || _EXCLUDE_TAGS.has(el.tagName) || el.closest('button')) continue;
+          const t = (el.textContent || '').trim();
+          if (!t) continue;
+          const score = _diceScore(statTokens || [], _normWords(t));
+          if (score > bestScore) { bestScore = score; best = el; }
+        }
+        if (!best || bestScore < 0.34) return null;
+        let container = best;
+        for (let i = 0; i < 10 && container; i++) {
+          if (container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) break;
+          container = container.parentElement;
+        }
+        if (!container || container === document.body || container === document.documentElement) return null;
+        return container;
+      };
+      const deadline = Date.now() + 18000;
+      let result = null;
+      while (Date.now() < deadline) {
+        result = attempt();
+        if (result) break;
+        await sleep(300);
+      }
+      return result;
+    }
+
     async function _findTableMarketButton(args) {
       const { marketLabel, marketSubstrings, targetName, handicapValue, playerSubstrings, statTokens } = args || {};
 
@@ -401,35 +704,106 @@
       // de" sont directement DANS le texte du bouton -- recherche directe par
       // texte de bouton, pas par handicapValue (absent du texte ici).
       if (playerSubstrings) {
-        const playerRoot = await _findPlayerStatContainer(playerSubstrings);
-        if (!playerRoot) return null;
-        const all = Array.from(playerRoot.querySelectorAll('*'));
-        let best = null;
-        let bestScore = 0;
-        for (const el of all) {
-          if (el.children.length !== 0 || el.closest('button')) continue;
-          const t = (el.textContent || '').trim();
-          if (!t || /^les\s+\d|^plus\s+de$|^moins\s+de$|^-?\d/i.test(t)) continue;
-          const score = _diceScore(statTokens || [], _normWords(t));
-          if (score > bestScore) { bestScore = score; best = el; }
+        console.log(`[_findTableMarketButton] recherche prop joueur: playerSubstrings=${JSON.stringify(playerSubstrings)} statTokens=${JSON.stringify(statTokens)} targetName="${targetName}" handicapValue=${handicapValue}`);
+
+        // Approche "catégorie d'abord" (prioritaire) : le header de stat (ex:
+        // "Tirs cadrés du joueur") est UNIQUE et partagé par tous les joueurs,
+        // alors que le NOM d'un joueur peut apparaître dans plusieurs marchés
+        // différents (Buteur, Tirs, Tirs cadrés...) -- chercher le joueur
+        // d'abord risque de tomber sur la mauvaise occurrence et de scanner
+        // une ligne trop étroite pour jamais trouver le bon en-tête (constaté
+        // le 2026-11-12, bet #995 : conteneur "déjà ouvert" sans aucun texte
+        // lié à statTokens à proximité).
+        let container = null;
+        const categoryContainer = await _findStatCategoryContainer(statTokens);
+        if (categoryContainer) {
+          const all = Array.from(categoryContainer.querySelectorAll('*'));
+          const playerLeaf = all.find((el) => el.children.length === 0
+            && playerSubstrings.every((s) => (el.textContent || '').toLowerCase().includes(s.toLowerCase())));
+          if (playerLeaf) {
+            let c = playerLeaf;
+            for (let i = 0; i < 8 && c; i++) {
+              if (c.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) break;
+              c = c.parentElement;
+            }
+            // Rejette si le climb remonte jusqu'à catégorieContainer lui-même
+            // (contiendrait TOUS les joueurs, pas que le nôtre -- risque de
+            // cliquer le bouton d'un autre joueur).
+            if (c && c !== categoryContainer) {
+              console.log(`[_findTableMarketButton] catégorie+joueur trouvés directement: "${categoryContainer.textContent.trim().slice(0, 60)}" / "${playerLeaf.textContent.trim()}"`);
+              container = c;
+            }
+          } else {
+            console.warn('[_findTableMarketButton] catégorie trouvée mais joueur introuvable dedans -- repli joueur-d\'abord');
+          }
         }
-        // Seuil empirique : exige au moins ~1/3 de recouvrement, pour éviter un
-        // faux match quasi vide si `intitule` ne décrit pas clairement la stat.
-        if (!best || bestScore < 0.34) return null;
-        let container = best;
-        for (let i = 0; i < 10 && container; i++) {
-          if (container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) break;
-          container = container.parentElement;
+
+        // Repli : ancien chemin joueur-d'abord (utile pour les marchés
+        // combinés "Points + Assists + Rebonds" où l'en-tête de stat n'est pas
+        // une section séparée mais une sous-ligne DANS la ligne du joueur,
+        // cf. 2026-11-02 -- toujours valide pour ce cas).
+        if (!container) {
+          const playerRoot = await _findPlayerStatContainer(playerSubstrings, statTokens);
+          if (!playerRoot) {
+            console.warn('[_findTableMarketButton] playerRoot introuvable -- abandon');
+            return null;
+          }
+          const all = Array.from(playerRoot.querySelectorAll('*'));
+          let best = null;
+          let bestScore = 0;
+          const candidates = [];
+          for (const el of all) {
+            if (el.children.length !== 0 || el.closest('button')) continue;
+            const t = (el.textContent || '').trim();
+            if (!t || /^les\s+\d|^plus\s+de$|^moins\s+de$|^-?\d/i.test(t)) continue;
+            const score = _diceScore(statTokens || [], _normWords(t));
+            if (score > 0) candidates.push(`"${t}"=${score.toFixed(2)}`);
+            if (score > bestScore) { bestScore = score; best = el; }
+          }
+          console.log(`[_findTableMarketButton] meilleur en-tête (repli): "${best ? best.textContent.trim() : null}" score=${bestScore.toFixed(2)} (candidats>0: ${candidates.slice(0, 8).join(', ') || 'aucun'})`);
+          if (!best || bestScore < 0.34) {
+            console.warn(`[_findTableMarketButton] score trop bas (${bestScore.toFixed(2)} < 0.34) -- abandon`);
+            return null;
+          }
+          let c = best;
+          for (let i = 0; i < 10 && c; i++) {
+            if (c.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) break;
+            c = c.parentElement;
+          }
+          if (!c) {
+            console.warn('[_findTableMarketButton] aucun conteneur à >=2 boutons trouvé en remontant depuis le meilleur en-tête');
+            return null;
+          }
+          container = c;
         }
-        if (!container) return null;
+
         const outcomeBtns = Array.from(container.querySelectorAll('[data-testid="fixture-outcome"]'));
         const nameLower = (targetName || '').toLowerCase();
-        return outcomeBtns.find((b) => (b.textContent || '').trim().toLowerCase().startsWith(nameLower)) || null;
+        let found = outcomeBtns.find((b) => (b.textContent || '').trim().toLowerCase().startsWith(nameLower)) || null;
+        // Repli "N+" -- certains marchés joueur (ex: "Tirs cadrés du joueur",
+        // buts marqués) n'ont AUCUN bouton "Plus de"/"Moins de" : seulement des
+        // seuils "1+", "2+", "3+" par ligne (même convention que le marché
+        // buteur, cf. _PLAYER_SCORER_RE côté Python) -- constaté le 2026-11-12
+        // sur bet #995 (Michael Olise, tirs cadrés), où "Plus de 0.5" ne
+        // matchait jamais alors que "1+" (strictement équivalent : au moins 1)
+        // était bien affiché. "Moins de" n'a pas d'équivalent direct dans ce
+        // format (pas de bouton "under"), non géré ici.
+        if (!found && nameLower === 'plus de' && Number.isFinite(handicapValue)) {
+          const nPlus = `${Math.floor(handicapValue + 0.5)}+`;
+          found = outcomeBtns.find((b) => (b.textContent || '').trim().toLowerCase().startsWith(nPlus.toLowerCase())) || null;
+        }
+        console.log(`[_findTableMarketButton] boutons dispo: [${outcomeBtns.map(b => `"${b.textContent.trim()}"`).join(', ')}] -- cherché "${nameLower}" -> ${found ? 'TROUVÉ: "' + found.textContent.trim() + '"' : 'NON TROUVÉ'}`);
+        return found;
       }
 
-      const parsed = _findMarketContainer(marketLabel, marketSubstrings);
-      if (!parsed) return null;
+      console.log(`[_findTableMarketButton] recherche marché table: marketLabel=${JSON.stringify(marketLabel)} marketSubstrings=${JSON.stringify(marketSubstrings)} targetName="${targetName}" handicapValue=${handicapValue}`);
+      const parsed = await _findMarketContainer(marketLabel, marketSubstrings);
+      if (!parsed) {
+        console.warn('[_findTableMarketButton] _findMarketContainer introuvable -- abandon');
+        return null;
+      }
       const { headers, outcomeBtns } = parsed;
+      console.log(`[_findTableMarketButton] conteneur table trouvé, en-têtes=${JSON.stringify(headers)} boutons=[${outcomeBtns.map(b => `"${b.textContent.trim()}"`).join(', ')}]`);
       const name = (targetName || '').trim();
       const firstWord = name.split(/\s+/)[0].toLowerCase();
       let colIndex = headers.findIndex((h) => h.toLowerCase().includes(firstWord));
@@ -484,6 +858,28 @@
       return `${(el.textContent || '')} ${_marketText(el)}`.toLowerCase();
     }
 
+    // Textes des boutons d'issue VISIBLES sur la page, pour un éventuel fallback
+    // IA côté Python (_ai_resolve_outcome, cf. StakeScraper.py) quand aucune
+    // variante de label ne correspond -- ajouté le 2026-11-12, "limite connue v1"
+    // documentée dans StakeScraper.py mais jamais comblée jusqu'ici. Dédupliqué et
+    // plafonné (une page peut avoir des centaines de boutons de cotes) pour ne pas
+    // alourdir inutilement le prompt IA ni la réponse bridge.
+    function _visibleOutcomeCandidates(maxCount = 60) {
+      const btns = Array.from(document.querySelectorAll(
+        "button[class*='outcome'], [class*='odd'], [class*='Odd'], [class*='price'], [data-test*='odd']"));
+      const seen = new Set();
+      const out = [];
+      for (const b of btns) {
+        if (b.offsetParent === null) continue;
+        const t = (b.textContent || '').trim();
+        if (!t || seen.has(t)) continue;
+        seen.add(t);
+        out.push(t);
+        if (out.length >= maxCount) break;
+      }
+      return out;
+    }
+
     function getOddsByLabel(searchLabels) {
       const labelsLower = searchLabels.map((s) => s.toLowerCase());
       const els = Array.from(document.querySelectorAll(
@@ -499,7 +895,7 @@
           if (!Number.isNaN(v) && v > 1.01 && v < 200) return { found: true, odds: v };
         }
       }
-      return { found: false, odds: null };
+      return { found: false, odds: null, candidates: _visibleOutcomeCandidates() };
     }
 
     function clickOutcomeByLabel(searchLabels, noReset) {
@@ -520,7 +916,7 @@
           return { clicked: true };
         }
       }
-      return { clicked: false };
+      return { clicked: false, candidates: _visibleOutcomeCandidates() };
     }
 
     // ─── Combiné multi-matchs (accumulateur "classique", matchs différents) ──
@@ -611,14 +1007,21 @@
     async function placeBet(args) {
       const { searchLabels, mise, dnbTeamIdx, handicapMarket, dryRun } = args || {};
       let clicked = false;
+      let candidates;
       if (dnbTeamIdx) {
         clicked = clickDnbOutcome(dnbTeamIdx).clicked;
       } else if (handicapMarket) {
         clicked = (await clickHandicapSetGameOutcome(handicapMarket)).clicked;
       } else {
-        clicked = clickOutcomeByLabel(searchLabels || []).clicked;
+        const r = clickOutcomeByLabel(searchLabels || []);
+        clicked = r.clicked;
+        candidates = r.candidates;
       }
-      if (!clicked) return { success: false, error: 'outcome_not_found' };
+      // Candidats remontés (cf. clickOutcomeByLabel) pour un éventuel fallback IA
+      // côté Python (_ai_resolve_outcome) -- utile seulement sur le chemin par
+      // label (DNB/handicapMarket ont leur propre structure, pas de candidats
+      // comparables ici).
+      if (!clicked) return { success: false, error: 'outcome_not_found', candidates };
 
       await sleep(900);
       // Pour DNB : vider betslip puis re-cliquer (Stake peut reset le 1er clic)
@@ -668,6 +1071,12 @@
 
     async function placeSameGameMulti(args) {
       const { combinedLegs, mise, dryRun } = args || {};
+
+      // Repart toujours de "Tout" avant la 1ère jambe -- un appel PRÉCÉDENT
+      // (même pari retenté, ou pari précédent sur le même match) peut avoir
+      // laissé le filtre de catégorie sur "Buts"/"Joueurs", masquant des
+      // marchés comme "Double chance" dont la 1ère jambe peut avoir besoin.
+      await _clickCategoryChip('Tout');
 
       // 1. Onglet SGM -- clic réel + vérification + retry (constaté le 2026-11-01 :
       // dispatchClick (MouseEvent synthétique) sur cet onglet est intermittent, comme
@@ -761,7 +1170,16 @@
         legResults.push({ type: 'search', clicked, labels: legSearchLabels });
       }
 
-      if (selectionsClicked < 2) {
+      // Exige TOUTES les jambes, pas seulement "au moins 2" -- un SGM à 3
+      // jambes où seulement 2 sont cliquées n'est PAS le pari demandé (marché
+      // différent, cote différente) : le placer quand même serait un pari
+      // silencieusement incorrect. Bug réel trouvé le 2026-11-12 (bet #995) :
+      // un combo à 2/3 jambes a été accepté comme "succès" avec de l'argent
+      // réel, la cote reportée étant celle du combo à 3 jambes attendu (donc
+      // fausse) puisque ce chemin ne revérifie jamais la cote réelle du combo
+      // partiel sur Stake.
+      const totalLegs = (combinedLegs || []).length;
+      if (selectionsClicked < totalLegs) {
         return { success: false, error: 'not_enough_selections', selectionsClicked, legResults };
       }
 
@@ -864,7 +1282,7 @@
       confirmCombo,
     };
 
-    console.log('[Stake] window._martingale créé ✓');
+    console.log('[Stake] window._martingale créé ✓ (build 2026-11-09-22h50)');
   } catch (e) {
     console.error('[Stake] ERREUR:', e);
   }
