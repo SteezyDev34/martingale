@@ -61,7 +61,10 @@ def load_env_file():
 
 load_env_file()
 
-# Sélection du provider IA via .env : USE_CLAUDE=1, USE_PERPLEXITY=1, sinon OpenAI par défaut
+from Functions.claude_code_client import ClientClaudeCode, claude_code_actif, modele_claude_code
+from Functions.ia_locale import ClientIALocale, ia_locale_active, modele_local, rappel_extraction, finaliser_extraction
+
+# Sélection du provider IA via .env, par priorité : USE_CLAUDE_CODE=1 (abonnement), USE_IA_LOCALE=1, USE_CLAUDE=1 (API), USE_PERPLEXITY=1, sinon OpenAI par défaut
 USE_CLAUDE = os.getenv('USE_CLAUDE', '0').lower() in ('1', 'true', 'yes')
 USE_PERPLEXITY = os.getenv('USE_PERPLEXITY', '0').lower() in ('1', 'true', 'yes')
 PERPLEXITY_BASE_URL = os.getenv('PERPLEXITY_BASE_URL', 'https://api.perplexity.ai')
@@ -70,7 +73,15 @@ DEFAULT_MODEL = os.getenv('MODEL_NAME', 'gpt-4o')
 # CLAUDE_API_KEY (ancienne clé) ou ANTHROPIC_API_KEY (nouvelle) — les deux acceptés
 CLAUDE_DEFAULT_MODEL = os.getenv('CLAUDE_MODEL') or os.getenv('CALUDE_MODEL') or 'claude-sonnet-4-6'
 
-if USE_PERPLEXITY:
+if claude_code_actif():
+    client = ClientClaudeCode()
+    MODEL_NAME = modele_claude_code()
+    PROVIDER = 'claude_code'
+elif ia_locale_active():
+    client = ClientIALocale()
+    MODEL_NAME = modele_local()
+    PROVIDER = 'local'
+elif USE_PERPLEXITY:
     api_key = os.getenv('PERPLEXITY_API_KEY')
     if not api_key:
         raise ValueError("PERPLEXITY_API_KEY non définie dans le .env")
@@ -99,6 +110,13 @@ else:
     client = _anthropic.Anthropic(api_key=api_key, timeout=60.0)
     MODEL_NAME = CLAUDE_DEFAULT_MODEL
     PROVIDER = 'claude'
+
+
+def _options_extraction():
+    """Arguments supplémentaires de messages.create, IA locale uniquement."""
+    if PROVIDER != 'local':
+        return {}
+    return {'rappel': rappel_extraction(time.strftime('%d/%m/%Y'))}
 
 
 # 🖼️ Charger l'image et la convertir en base64
@@ -396,7 +414,7 @@ def extraire_pari_depuis_image(image_path, msg):
     )
     user_text = f"Le fichier s'appelle {image_path} et le message qui l'accompagne est : {msg}. Retourne uniquement le JSON."
 
-    if PROVIDER == 'claude':
+    if PROVIDER in ('claude', 'claude_code', 'local'):  # même interface messages.create
         try:
             response = client.messages.create(
                 model=MODEL_NAME,
@@ -405,10 +423,11 @@ def extraire_pari_depuis_image(image_path, msg):
                 messages=[{"role": "user", "content": [
                     {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": image_b64}},
                     {"type": "text", "text": user_text}
-                ]}]
+                ]}],
+                **_options_extraction()
             )
         except Exception as e:
-            print(f"❌ Erreur Claude extraire_pari_depuis_image: {e}")
+            print(f"❌ Erreur {PROVIDER} extraire_pari_depuis_image: {e}")
             raise
         content = response.content[0].text if response.content else None
     else:
@@ -431,6 +450,10 @@ def extraire_pari_depuis_image(image_path, msg):
     if not content:
         raise ValueError(f"Empty or invalid model response: {response}")
 
+    if PROVIDER == 'local':
+        return finaliser_extraction(cleanJson(content), image_b64, system_prompt)
+    if PROVIDER == 'claude_code':
+        return finaliser_extraction(cleanJson(content))
     return cleanJson(content)
 
 
@@ -560,16 +583,19 @@ def extraire_pari_depuis_texte(texte_pari, msg=""):
             system=system_prompt,
             messages=[
                 {"role": "user", "content": f"Voici les données du pronostic à formatter :\n\n{texte_pari}\n\nMessage d'accompagnement : {msg}\n\nRetourne uniquement le JSON."}
-            ]
+            ],
+            **_options_extraction()
         )
     except Exception as e:
-        print(f"❌ Erreur Claude extraire_pari_depuis_texte: {e}")
+        print(f"❌ Erreur {PROVIDER} extraire_pari_depuis_texte: {e}")
         raise
 
     content = response.content[0].text if response.content else None
     if not content:
         raise ValueError(f"Empty or invalid model response: {response}")
 
+    if PROVIDER in ('local', 'claude_code'):
+        return finaliser_extraction(cleanJson(content))
     return cleanJson(content)
 
 

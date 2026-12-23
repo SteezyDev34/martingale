@@ -31,8 +31,14 @@ LOLLYBET_WINDOW = 8
 # ── Résolution IA (Claude) ────────────────────────────────────────────────────
 
 def _get_anthropic_client():
-    """Retourne un client Anthropic initialisé depuis la variable d'env."""
+    """Retourne le client IA : Claude Code (USE_CLAUDE_CODE=1), IA locale (USE_IA_LOCALE=1), sinon API Anthropic."""
     try:
+        from Functions.claude_code_client import ClientClaudeCode, claude_code_actif
+        if claude_code_actif():
+            return ClientClaudeCode()
+        from Functions.ia_locale import ClientIALocale, ia_locale_active
+        if ia_locale_active():
+            return ClientIALocale()
         import anthropic
         api_key = os.getenv("ANTHROPIC_API_KEY") or os.getenv("CLAUDE_API_KEY", "")
         if not api_key:

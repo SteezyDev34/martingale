@@ -848,6 +848,23 @@ def _tempete_filter_new(image_urls):
     return [u for u in image_urls if u not in seen]
 
 
+TEMPETE_AGE_MAX_H = 12
+
+
+def _tempete_trop_ancienne(response) -> bool:
+    """True si l'image a été mise en ligne il y a plus de TEMPETE_AGE_MAX_H heures.
+    Sans ce contrôle, des tickets restés en attente (panne OCR, script arrêté) étaient
+    lus après coup, datés du jour par l'IA, et envoyés comme de nouveaux paris.
+    Date absente ou illisible = refusée aussi : on ne parie pas dans le doute."""
+    from email.utils import parsedate_to_datetime
+    try:
+        mise_en_ligne = parsedate_to_datetime(response.headers['Last-Modified'])
+        age = datetime.datetime.now(datetime.timezone.utc) - mise_en_ligne
+        return age > datetime.timedelta(hours=TEMPETE_AGE_MAX_H)
+    except (KeyError, TypeError, ValueError):
+        return True
+
+
 def _tempete_mark_seen(url):
     conn = sqlite3.connect(TEMPETE_DB_PATH)
     try:
@@ -883,6 +900,10 @@ def _tempete_check_once() -> int:
                     r = requests.get(full_url, headers=TEMPETE_HEADERS, timeout=15, verify=False)
                     if r.status_code != 200:
                         log(f"[Tempête] Téléchargement échoué: {img_name} ({r.status_code})", "warning", clear=False)
+                        continue
+                    if _tempete_trop_ancienne(r):
+                        log(f"[Tempête] ⏭ Image ignorée (plus de {TEMPETE_AGE_MAX_H}h, mise en ligne: {r.headers.get('Last-Modified', 'inconnue')}): {img_name}", "warning", clear=False)
+                        _tempete_mark_seen(img_name)
                         continue
                     # parent_directory (calculé une fois au niveau module, pas __file__
                     # ré-évalué ici) -- ce thread dédié (threading.Thread, pas asyncio)
@@ -1094,6 +1115,8 @@ BACKLOG_CHANNELS = {
     "TEMPÊTE BETTING ®️":  ("PRONO DU JOUR", "PALIER"),
 }
 
+BACKLOG_AGE_MAX_H = 12  # au-delà, un message rattrapé est ignoré (match sans doute joué)
+
 # chat_id par titre de canal, peuplé au fil des messages live reçus par my_event_handler
 # -- cf. commentaire sur chat_title dans my_event_handler pour pourquoi ceci est plus
 # fiable que client.iter_dialogs() pour relance_canaux_backlog().
@@ -1153,6 +1176,7 @@ async def relance_canaux_backlog(limit_per_channel: int = 20):
         scanned = 0
         found = 0
         sent = 0
+        trop_vieux = 0
         try:
             # Priorité au chat_id déjà vu en live (fiable) -- repli sur iter_dialogs()
             # seulement si aucun message de ce canal n'est encore arrivé depuis le
@@ -1172,6 +1196,12 @@ async def relance_canaux_backlog(limit_per_channel: int = 20):
             scanned = len(messages)
             for msg in messages:
                 if not msg.media or _backlog_is_seen(chat_title, msg.id):
+                    continue
+                # Un vieux prono serait daté du jour par l'IA et envoyé comme un pari neuf
+                age = datetime.datetime.now(datetime.timezone.utc) - msg.date
+                if age > datetime.timedelta(hours=BACKLOG_AGE_MAX_H):
+                    trop_vieux += 1
+                    _backlog_mark_seen(chat_title, msg.id)
                     continue
                 msg_text = msg.raw_text or ""
                 if not _backlog_message_matches(chat_title, msg_text):
@@ -1197,7 +1227,7 @@ async def relance_canaux_backlog(limit_per_channel: int = 20):
                     if os.path.exists(image_path):
                         os.remove(image_path)
                     _backlog_mark_seen(chat_title, msg.id)
-            results[chat_title] = (scanned, found, sent)
+            results[chat_title] = (scanned, found, sent, trop_vieux)
         except Exception as e:
             log(f"[Backlog] Erreur canal '{chat_title}': {e}", "error", clear=False)
             results[chat_title] = None
@@ -1207,8 +1237,8 @@ async def relance_canaux_backlog(limit_per_channel: int = 20):
         if r is None:
             lines.append(f"❌ {chat_title}: canal introuvable ou erreur (voir logs)")
         else:
-            sc, f, s = r
-            lines.append(f"📩 {chat_title}: {sc} message(s) scanné(s), {f} image(s) nouvelle(s), {s} pari(s) envoyé(s)")
+            sc, f, s, v = r
+            lines.append(f"📩 {chat_title}: {sc} message(s) scanné(s), {f} image(s) nouvelle(s), {s} pari(s) envoyé(s), {v} trop ancien(s) ignoré(s)")
     Functions_telegram.send_telegram(Functions_telegram.auxo_bot_id, "\n".join(lines))
 # ---------------------------------------------------------------------------------
 
