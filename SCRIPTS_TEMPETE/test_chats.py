@@ -1,10 +1,15 @@
+import os
 import requests
 import urllib3
+
+from dotenv import load_dotenv
+
+load_dotenv()
 
 urllib3.disable_warnings()
 session = requests.Session()
 
-BOT_TOKEN = '1910869556:AAGy6Xdbf0Uvk-tz8WFzdnPvo14fu4SOLvc'
+BOT_TOKEN = os.environ['TELEGRAM_BOT_TOKEN']
 
 chats = {
     'auxo_bot': '820171667',

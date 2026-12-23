@@ -62,8 +62,12 @@ cmd = [
     }]
 
 
+# Token du bot
+BOT_TOKEN = os.environ['TELEGRAM_BOT_TOKEN']  # défini dans .env (chargé par config)
+
+
 def set_commands(cmd):
-    url = "https://api.telegram.org/bot1910869556:AAGy6Xdbf0Uvk-tz8WFzdnPvo14fu4SOLvc/setMyCommands?commands="
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/setMyCommands?commands="
     cmd = json.dumps(cmd)
     url = url + str(cmd)
     response = session.get(url, verify=False)
@@ -78,9 +82,6 @@ try:
     set_commands(cmd)
 except Exception as _e:
     print(f'set_commands ignoré (réseau): {_e}')
-
-# Token du bot
-BOT_TOKEN = '1910869556:AAGy6Xdbf0Uvk-tz8WFzdnPvo14fu4SOLvc'
 
 # Initialiser telepot avec gestion d'erreur
 try:
@@ -318,20 +319,29 @@ def get_updates(offset=None, timeout=30):
     Long-polling getUpdates, filtré aux callback_query uniquement (allowed_updates) --
     les messages normaux du chat admin sont déjà gérés par le client Telethon (compte
     utilisateur, cf. main-1.py my_event_handler) ; les traiter aussi ici ferait doublon.
+    Utilise une session éphémère (pas de pool partagé) pour éviter les conflits 409
+    liés à la réutilisation d'une connexion TCP stale.
     """
+    import requests as _requests
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/getUpdates"
+    params = {'timeout': timeout, 'allowed_updates': json.dumps(['callback_query'])}
+    if offset is not None:
+        params['offset'] = offset
+    _session = _requests.Session()
+    _session.verify = False
     try:
-        url = f"https://api.telegram.org/bot{BOT_TOKEN}/getUpdates"
-        params = {'timeout': timeout, 'allowed_updates': json.dumps(['callback_query'])}
-        if offset is not None:
-            params['offset'] = offset
-        response = session.get(url, params=params, timeout=timeout + 10, verify=False)
-        if response.status_code != 200:
-            print(f"Erreur HTTP getUpdates {response.status_code}: {response.text}")
-            return []
-        return response.json().get('result', [])
+        response = _session.get(url, params=params, timeout=timeout + 10, verify=False)
     except Exception as e:
         print(f"Une erreur est survenue (get_updates) : {e}")
         return []
+    finally:
+        _session.close()
+    if response.status_code == 409:
+        raise RuntimeError(f"getUpdates 409 (instance dupliquée): {response.text}")
+    if response.status_code != 200:
+        print(f"Erreur HTTP getUpdates {response.status_code}: {response.text}")
+        return []
+    return response.json().get('result', [])
 
 
 def send_telegram_group(groupid, message, code):

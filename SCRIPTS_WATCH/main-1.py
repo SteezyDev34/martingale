@@ -697,8 +697,13 @@ def _poll_callback_queries():
                 except Exception as e:
                     log(f"[CallbackPoller] Erreur traitement callback: {e}", "error", clear=False)
         except Exception as e:
-            log(f"[CallbackPoller] Erreur boucle: {e}", "error", clear=False)
-            time.sleep(5)
+            msg = str(e)
+            if '409' in msg:
+                log(f"[CallbackPoller] Conflit 409 (autre instance détectée) — pause 35s", "warning", clear=False)
+                time.sleep(35)
+            else:
+                log(f"[CallbackPoller] Erreur boucle: {e}", "error", clear=False)
+                time.sleep(5)
 # ---------------------------------------------------------------------------------
 
 
@@ -967,6 +972,7 @@ def run_adrbetting_scrape(txt: str = "Relance manuelle") -> int:
     except Exception as e:
         log(f"[AdrBetting] Erreur scraping: {e}", "error", clear=False)
     return sent_count
+
 
 
 def run_francepronos_scrape(txt: str = "Relance manuelle") -> int:

@@ -37,6 +37,7 @@ const WS_PORTS = [
   10105, // SCRIPTS_15V2/15V2-1.py (websocket_server.bridge, start_bridge port dedie)
   10106, // SCRIPTS_15V1/15V1-2.py (websocket_server.bridge, start_bridge port dedie)
   10107, // SCRIPTS_15V2/15V2-2.py (websocket_server.bridge, start_bridge port dedie)
+  10108, // Functions/FrancePronosScraper.py (onglet dedie france-pronos.com, SCRIPTS_WATCH/main-1.py)
   9999, // port historique — usage manuel/debug (python websocket_server.py)
 ];
 
@@ -505,6 +506,49 @@ async function handlePythonMessage(msg, port) {
         return { text: text.slice(0, maxLen || 20000), truncated: text.length > (maxLen || 20000) };
       }, { selector: msg.selector, clickSelector: msg.clickSelector, clickText: msg.clickText, maxLen: msg.maxLen, html: msg.html, scrollRounds: msg.scrollRounds, scrollWaitMs: msg.scrollWaitMs });
       sendToPython(port, { action: 'debug_get_text_response', req_id: msg.req_id, result, tab_id: tabId });
+      break;
+    }
+
+    // ─── france-pronos.com (Functions/FrancePronosScraper.py) ────────────────
+    // Lit les cartes div.app-prono-preview de /pronostics. textContent (et non
+    // innerText) : une partie des champs est dans des blocs masqués selon la
+    // largeur d'écran (hidden-mobile / hidden-desktop).
+    case 'fp_get_cards': {
+      const tabId = await resolveTabId(msg, conn);
+      if (!tabId) { sendToPython(port, { action: 'fp_get_cards_response', req_id: msg.req_id, error: 'no_tab' }); break; }
+      const result = await execInTab(tabId, async ({ maxWaitMs, stableMs }) => {
+        const clearOverlay = () => {
+          document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
+          document.body.classList.remove('cdk-global-scrollblock');
+        };
+        const count = () => document.querySelectorAll('div.app-prono-preview').length;
+        const start = Date.now();
+        let last = -1;
+        let stableSince = Date.now();
+        while (Date.now() - start < maxWaitMs) {
+          clearOverlay();
+          const n = count();
+          if (n !== last) { last = n; stableSince = Date.now(); }
+          else if (n > 0 && Date.now() - stableSince >= stableMs) break;
+          await new Promise((r) => setTimeout(r, 1000));
+        }
+        clearOverlay();
+        const txt = (card, sel) => ((card.querySelector(sel) || {}).textContent || '').replace(/\s+/g, ' ').trim();
+        const cards = Array.from(document.querySelectorAll('div.app-prono-preview')).map((card) => ({
+          sport: txt(card, '.sport-label:not(.tipsterLink)'),
+          tipster: txt(card, '.tipsterLink'),
+          hour: txt(card, '.hours'),
+          date: txt(card, '.date'),
+          title: txt(card, '.title-3'),
+          selection: txt(card, '.description'),
+          odds: txt(card, '.cote-value'),
+          code: txt(card, '.code-container .value'),
+          locked: !!card.querySelector('.premium-lock'),
+        }));
+        const loggedOut = /se connecter/i.test(document.body.textContent || '');
+        return { cards, loggedOut, url: location.href };
+      }, { maxWaitMs: msg.maxWaitMs || 60000, stableMs: msg.stableMs || 6000 });
+      sendToPython(port, { action: 'fp_get_cards_response', req_id: msg.req_id, result, tab_id: tabId });
       break;
     }
 

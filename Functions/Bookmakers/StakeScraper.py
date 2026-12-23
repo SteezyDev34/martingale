@@ -426,7 +426,7 @@ class StakeScraper:
         try:
             # ── 0. Naviguer vers la page sport pour filtrer les résultats ──
             sport_slug = SPORTS_MAP.get(str(sport), "soccer")
-            sport_url = f"{STAKE_URL}/fr/sports/{sport_slug}/matches/all"
+            sport_url = f"{STAKE_URL}/fr/sports/{sport_slug}"
             log(f"[Stake] Navigation sport: {sport_url}", "info")
             driver.get(sport_url)
             _human_wait(4.0, 5.0)
@@ -1206,7 +1206,7 @@ class StakeScraper:
         equipe_1 = equipe_1 or ""
         equipe_2 = equipe_2 or ""
         sport_slug = SPORTS_MAP.get(str(sport), "soccer")
-        stake_bridge.navigate(f"{STAKE_URL}/fr/sports/{sport_slug}/matches/all")
+        stake_bridge.navigate(f"{STAKE_URL}/fr/sports/{sport_slug}")
         # navigate() attend l'événement 'complete' du chargement de page, mais le
         # SPA Stake continue de s'hydrater/rendre après ça -- sans cette pause, la
         # recherche peut tomber sur un DOM pas encore interactif et retourner 0

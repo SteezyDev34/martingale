@@ -11,6 +11,10 @@ import requests
 import sqlite3
 from datetime import datetime
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 # Ajouter le répertoire parent au chemin Python
 current_file_path = os.path.abspath(__file__)
 parent_directory = os.path.dirname(current_file_path)
@@ -95,7 +99,7 @@ def test_telegram_bot():
         # Test SSL bot
         try:
             from telegram_ssl import TelegramBotSSL
-            bot = TelegramBotSSL('1910869556:AAGy6Xdbf0Uvk-tz8WFzdnPvo14fu4SOLvc')
+            bot = TelegramBotSSL(os.environ['TELEGRAM_BOT_TOKEN'])
             print("✅ Bot Telegram SSL configuré")
             ssl_ok = True
         except ImportError:
@@ -105,7 +109,7 @@ def test_telegram_bot():
         if not ssl_ok:
             try:
                 import telepot
-                bot = telepot.Bot('1910869556:AAGy6Xdbf0Uvk-tz8WFzdnPvo14fu4SOLvc')
+                bot = telepot.Bot(os.environ['TELEGRAM_BOT_TOKEN'])
                 print("✅ Bot Telegram standard configuré")
                 standard_ok = True
             except ImportError:

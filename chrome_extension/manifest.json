@@ -17,7 +17,9 @@
     "*://*.1xbet.fr/*",
     "*://*.1x-bet.mobi/*",
     "*://stake.bet/*",
-    "*://*.stake.bet/*"
+    "*://*.stake.bet/*",
+    "*://france-pronos.com/*",
+    "*://*.france-pronos.com/*"
   ],
 
   "background": {
