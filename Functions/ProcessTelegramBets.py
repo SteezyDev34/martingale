@@ -249,6 +249,57 @@ def _execute_bet(bet_id: int, bet_data: Dict, mise: float) -> Dict:
     return result
 
 
+def execute_direct_bet(bet_data: Dict, mise: float) -> Dict:
+    """
+    Placement IMMÉDIAT (canal "France Pronos Live"), sans passer par la file
+    telegram_bets, mais avec le même suivi que la boucle (demande utilisateur du
+    2026-12-23 : ces paris n'apparaissaient nulle part) :
+      - succès réel -> remonté à AuxoTracker (bankroll) ;
+      - échec -> ajouté à telegram_bets en erreur (visible dans /echecs) ;
+      - trace dans Logs/bet_traces dans tous les cas.
+    L'enregistrement se fait APRÈS la tentative, pour ne pas retarder un pari live.
+    """
+    tipster = bet_data.get("tipster", "")
+    all_matches = bet_data.get("matches", [])
+    direct_id = time.strftime("direct-%H%M%S") + f"-{int(time.time() * 1000) % 1000:03d}"
+    trace_dir = BetTrace.start(direct_id, {"tipster": tipster, "matches": all_matches, "mode": "direct"})
+    BetTrace.step(trace_dir, "mise_calculee", {"mise": mise, "ref_odds": all_matches[0].get("odds")})
+    try:
+        if len(all_matches) > 1:
+            result = place_combined_bet(all_matches, mise, trace_dir=trace_dir)
+        else:
+            result = place_best_bet({**all_matches[0], "tipster": tipster, "mise": mise, "trace_dir": trace_dir})
+    except Exception as e:
+        # Plantage en cours de route : impossible de savoir si le pari est parti.
+        result = {"success": False, "error": f"exception (vérifier sur le bookmaker avant de relancer): {e}"}
+
+    if result.get("success"):
+        BetTrace.step(trace_dir, "resultat", {"success": True, "simulated": bool(result.get("simulated")),
+                                              "bookmaker": result.get("bookmaker"), "odds": result.get("odds")})
+        if not result.get("simulated"):
+            _report_bet_to_auxotracker(direct_id, result, mise, tipster, all_matches)
+        return result
+
+    err = result.get("error") or "inconnue"
+    BetTrace.step(trace_dir, "resultat", {"success": False, "bookmaker": result.get("bookmaker"), "error": err,
+                                          "candidates": result.get("candidates")}, level="error")
+    # insert.php crée toujours le pari en "non traité" : le marqueur placement_direct
+    # empêche process_api_bets de le rejouer s'il passe avant le marquage en échec.
+    bet_id = telegram_bets_api.send_bet_to_api({**bet_data, "placement_direct": True})
+    if bet_id is None:
+        log("⚠️ Pari direct en échec non enregistré dans telegram_bets", "warning", clear=False)
+        return result
+    telegram_bets_api.mark_bet_as_processed(bet_id, processed=2, error=err,
+                                            bookmaker=result.get("bookmaker"), candidates=result.get("candidates"))
+    if trace_dir:
+        try:  # même identifiant que dans /echecs
+            os.rename(trace_dir, os.path.join(os.path.dirname(trace_dir), str(bet_id)))
+        except OSError as e:
+            log(f"Trace {direct_id} non renommée en {bet_id}: {e}", "warning", clear=False)
+    result["bet_id"] = bet_id
+    return result
+
+
 def process_api_bets(limit: int = 10) -> int:
     """
     Traite les paris non traités depuis l'API.
@@ -275,6 +326,11 @@ def process_api_bets(limit: int = 10) -> int:
 
         bet_data = _parse_bet_selection(bet)
         if not bet_data:
+            continue
+        if bet_data.get("placement_direct"):
+            # Déjà tenté en direct (cf. execute_direct_bet) : jamais rejoué ici,
+            # seulement à la main via /echecs. L'erreur d'origine n'est pas écrasée.
+            telegram_bets_api.mark_bet_as_processed(bet['id'], processed=2)
             continue
 
         all_matches = bet_data.get("matches", [])

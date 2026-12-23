@@ -7,7 +7,20 @@
   try {
     if (window._martingale && window._martingale.__site === 'stake') return;
 
-    function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+    // Chrome ralentit les setTimeout enchaînés d'un onglet en arrière-plan (jusqu'à un
+    // réveil par MINUTE) -- or l'onglet du bot y est presque toujours : une recherche
+    // sans résultat dépassait 90s (constaté le 2026-12-23). Le service worker n'est pas
+    // ralenti : on lui demande aussi d'attendre, le premier des deux qui répond gagne.
+    function sleep(ms) {
+      return new Promise((resolve) => {
+        setTimeout(resolve, ms);
+        try {
+          chrome.runtime.sendMessage({ action: 'sleep', ms }, (rep) => {
+            if (!chrome.runtime.lastError && rep && rep.slept) resolve();
+          });
+        } catch (e) { /* extension rechargée : le setTimeout local suffit */ }
+      });
+    }
 
     // Attend la disparition du splash-screen Stake (GIF animé du logo, affiché à
     // chaque chargement/navigation tant que l'app n'est pas prête) -- trouvé le
@@ -109,6 +122,10 @@
     async function searchMatch(equipe1) {
       await _waitForPreloaderGone();
       const SEARCH_INPUT_SELS = [
+        // Refonte Stake constatée le 2026-12-23 : placeholder "Recherche Stake.com"
+        // (au lieu de "Rechercher sur Stake...") -- plus aucun match trouvé avant ça.
+        'input[data-testid="search"]',
+        'input[placeholder*="Recherche Stake"]',
         'input.game-search__input',
         '[class*="game-search__input"]',
         'input[placeholder*="Rechercher sur Stake"]',
@@ -175,16 +192,29 @@
 
       const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
 
+      // La recherche s'ouvre dans une fenêtre posée PAR-DESSUS la page sport, dont
+      // les dizaines de matchs restent dans le DOM : on ne lit que cette fenêtre
+      // ([data-testid="top-search"]), sinon ces matchs sans rapport seraient pris pour
+      // des résultats (constaté le 2026-12-23 : Fulham-Brighton proposé pour Al Ahli-
+      // Al Nassr). Fenêtre introuvable = aucun candidat : mieux vaut rater un pari que
+      // miser sur un autre match.
+      function _searchRoot() {
+        const root = input.closest('[data-testid="top-search"]');
+        if (!root) console.warn('[searchMatch] fenêtre de recherche introuvable -- aucun candidat lu');
+        return root || document.createElement('div');
+      }
+
       function _scrapeCandidates() {
         const found = [];
         const seen = new Set();
-        for (const link of Array.from(document.querySelectorAll("a[href*='/sports/']"))) {
+        for (const link of Array.from(_searchRoot().querySelectorAll("a[href*='/sports/']"))) {
           if (link.offsetParent === null) continue;
           const href = (link.getAttribute('href') || '').split('?')[0];
           const text = (link.textContent || '').trim();
           if (!href || seen.has(href)) continue;
           const parts = href.replace(/\/$/, '').split('/');
           if (parts.length < 7) continue; // URL de match = au moins 7 segments
+          if (parts[parts.length - 1] === 'sgm') continue; // raccourci "pari multiple", pas la page du match
           seen.add(href);
           const absolute = href.startsWith('http') ? href : (location.origin + href);
           found.push({ text, url: absolute });
@@ -192,7 +222,7 @@
         return found;
       }
 
-      async function _typeAndCollect(query) {
+      async function _typeAndCollect(query, maxMs = 8000) {
         input.focus();
         // Vide le champ et laisse le dropdown se réinitialiser AVANT de taper
         // la nouvelle requête -- une 2e recherche avec un texte différent sur
@@ -223,17 +253,18 @@
         // (constaté le 2026-11-08 : "Estrela vs Benfica" en échec répété côté bot,
         // alors que le même lien était présent et visible en quelques centaines de
         // ms lors d'une recherche manuelle). On réessaie toutes les 250ms jusqu'à
-        // trouver un candidat ou expiration d'un timeout de 18s (relevé de 8s le
+        // trouver un candidat ou expiration de maxMs (ramené de 18s à 8s le 2026-12-23 :
+        // le chargement est attendu avant, et la recherche répond en 1-2s ; relevé de 8s le
         // 2026-11-10, toujours insuffisant d'après retour utilisateur -- le loader
         // du site tournait encore au moment de l'abandon. Généreux plutôt que
         // d'itérer petit à petit : sans coût sur le cas rapide puisqu'on sort dès
         // qu'un résultat apparaît, seul le cas lent en profite).
-        const deadline = Date.now() + 18000;
+        const deadline = Date.now() + maxMs;
         let found = [];
         await sleep(250); // laisser le DOM quitter l'état pré-frappe avant le 1er scrape
         while (Date.now() < deadline) {
           if (!tabClicked) {
-            for (const btn of Array.from(document.querySelectorAll('button'))) {
+            for (const btn of Array.from(_searchRoot().querySelectorAll('button'))) {
               if ((btn.textContent || '').toLowerCase().includes('paris sportifs')) {
                 dispatchClick(btn);
                 tabClicked = true;
@@ -259,7 +290,8 @@
       // premier mot NON-article (ex: "Le Havre" → "Havre", pas "Le" -- constaté le
       // 2026-10-30, "Le" seul ne retrouve pas le bon match) plutôt que de dépendre
       // du timing de saisie.
-      const STOPWORDS = new Set(['le', 'la', 'les', 'l', 'un', 'une', 'des', 'de', 'du']);
+      const STOPWORDS = new Set(['le', 'la', 'les', 'l', 'un', 'une', 'des', 'de', 'du',
+        'al', 'fc', 'kk', 'bc', 'ac', 'as', 'sc', 'cf']); // "Al Nassr FC" -> "Nassr", pas "Al"
       function _meaningfulWord(s) {
         const words = (s || '').trim().split(/\s+/);
         return words.find((w) => !STOPWORDS.has(w.toLowerCase())) || words[0];
@@ -267,7 +299,7 @@
 
       let keyWord = _meaningfulWord(equipe1);
       if (candidates.length === 0 && keyWord && keyWord !== equipe1) {
-        candidates = await _typeAndCollect(keyWord);
+        candidates = await _typeAndCollect(keyWord, 5000);
       }
 
       // Repli : la recherche Stake semble mettre en cache un résultat vide pour une
@@ -279,7 +311,7 @@
         const lastTry = keyWord || equipe1;
         const altCase = lastTry.toLowerCase() === lastTry ? lastTry.toUpperCase() : lastTry.toLowerCase();
         if (altCase && altCase !== lastTry) {
-          candidates = await _typeAndCollect(altCase);
+          candidates = await _typeAndCollect(altCase, 5000);
         }
       }
 

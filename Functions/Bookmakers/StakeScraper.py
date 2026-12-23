@@ -1266,8 +1266,8 @@ class StakeScraper:
         e1_words = _words(equipe_1)
         e2_words = _words(equipe_2)
 
-        def _try_exact_match():
-            resp = stake_bridge.search_match(equipe_1)
+        def _try_exact_match(equipe: str = equipe_1):
+            resp = stake_bridge.search_match(equipe)
             candidates = resp.get("candidates") or []
             for c in candidates:
                 t_words = _words(c["text"])
@@ -1291,6 +1291,13 @@ class StakeScraper:
             # sur un autre onglet Stake du bridge 1xBet/main-1.py en parallèle).
             time.sleep(1.5)
             url, n1, n2, candidates = _try_exact_match()
+        if not url and equipe_2:
+            # Repli : Stake peut nommer equipe_1 autrement ("Étoile Rouge" -> "KK
+            # Crvena zvezda", constaté le 2026-12-23) alors que l'adversaire, lui, est
+            # trouvable. Les candidats s'ajoutent, le choix se fait plus bas.
+            url, n1, n2, candidates_2 = _try_exact_match(equipe_2)
+            connus = {c["url"] for c in candidates}
+            candidates = candidates + [c for c in candidates_2 if c["url"] not in connus]
         if url:
             e1r, e2r = _assign_resolved_names(n1, n2)
             return url, e1r, e2r
@@ -1302,7 +1309,9 @@ class StakeScraper:
         # l'autre (constaté le 2026-10-29) -- une 2e recherche après une courte
         # pause retrouve souvent le match exact sans avoir besoin de l'IA.
         time.sleep(1.5)
-        url, n1, n2, candidates = _try_exact_match()
+        url, n1, n2, candidates_1 = _try_exact_match()
+        connus = {c["url"] for c in candidates}
+        candidates = candidates + [c for c in candidates_1 if c["url"] not in connus]
         if url:
             e1r, e2r = _assign_resolved_names(n1, n2)
             return url, e1r, e2r
@@ -1322,14 +1331,11 @@ class StakeScraper:
             from Functions.getTextFromImageGPT import _names_from_api
 
             def _auxotracker_names(team: str) -> set:
+                # Nom complet uniquement : l'ancien repli sur le premier mot ramenait
+                # des centaines d'équipes sans rapport ("Al" -> 301 noms) et a validé
+                # Fulham-Brighton pour Al Ahli-Al Nassr (constaté le 2026-12-23). Les
+                # abréviations ("Paris SG") sont laissées à l'IA juste en dessous.
                 names = _names_from_api(team, str(sport)) or set()
-                if not names:
-                    # "Paris SG" ne remonte rien côté AuxoTracker (constaté le
-                    # 2026-10-30) alors que "Paris" seul trouve "paris saint-germain"
-                    # -- même repli premier-mot que pour la recherche Stake elle-même.
-                    first_word = (team or "").strip().split(" ")[0]
-                    if first_word and first_word != team:
-                        names = _names_from_api(first_word, str(sport)) or set()
                 return names
 
             # Chaque variante (nom officiel OU un surnom) est testée comme

@@ -194,7 +194,7 @@ from Functions.Bookmakers.session_init import init_bookmaker_sessions
 from Functions.Bookmakers.router import place_best_bet, place_combined_bet
 import Functions.Bookmakers.router as bookmaker_router
 from Functions.GetMise import get_recommended_stake
-from Functions.ProcessTelegramBets import preview_bet, place_bet_now, place_bet_manually
+from Functions.ProcessTelegramBets import preview_bet, place_bet_now, place_bet_manually, execute_direct_bet
 from Functions import RedisIPC
 
 # Connexion manuelle aux bookmakers au démarrage
@@ -1347,13 +1347,7 @@ def _place_live_bet_direct(pari_dict, source_label):
             except Exception:
                 mise = 1.0
             log(f"[FrancePronosLive] 🎯 Placement direct ({source_label}, mise={mise}€) : {_format_live_matches(matches)}", "info", clear=False)
-            if len(matches) > 1:
-                result = place_combined_bet(matches, mise)
-            else:
-                match = dict(matches[0])
-                match["tipster"] = tipster
-                match["mise"] = mise
-                result = place_best_bet(match)
+            result = execute_direct_bet({**pari_dict, "tipster": tipster}, mise)
             if result.get("success"):
                 log(f"[FrancePronosLive] ✅ Pari placé sur {result.get('bookmaker')} @ {result.get('odds', '?')}", "info", clear=False)
                 for m in matches:

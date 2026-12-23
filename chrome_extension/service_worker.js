@@ -807,6 +807,10 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     return true;
   }
   if (!msg || !msg.action) return;
+  if (msg.action === 'sleep') { // minuterie non ralentie pour les onglets en arrière-plan (cf. stake.js)
+    setTimeout(() => sendResponse({ slept: true }), Math.min(Number(msg.ms) || 0, 20000));
+    return true; // réponse asynchrone
+  }
 
   const tabId = sender.tab?.id;
   const port = tabId != null ? portForTabId(tabId) : null;
