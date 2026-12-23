@@ -53,6 +53,18 @@
     // avoir cliqué "Buts"/"Joueurs". No-op silencieux si le libellé n'existe
     // pas sur cette page (sport sans cette catégorie, ou page non-SGM) --
     // sans danger à appeler "au cas où" peu importe le sport/marché visé.
+    //
+    // Les éléments du menu latéral / de la barre du haut (data-testid "neo-*")
+    // et les liens sont exclus : depuis la refonte Stake de décembre 2026, le
+    // 1er "Tout" de la page est le lien du menu vers /sports/all -- le clic
+    // quittait la page du match avant la lecture de la cote (constaté le
+    // 2026-12-23, paris 1164 à 1167).
+    function _findChip(label) {
+      return Array.from(document.querySelectorAll('*')).find((e) => e.children.length === 0
+        && (e.textContent || '').trim() === label
+        && !e.closest('a[href], [data-testid^="neo-"]'));
+    }
+
     async function _clickCategoryChip(label) {
       // Repasse d'abord par "Tout" -- le filtre choisi par un appel PRÉCÉDENT
       // (ex: "Buts" pour une jambe précédente du même SGM) reste actif tant
@@ -63,15 +75,13 @@
       // Repartir de "Tout" avant chaque nouveau filtre garantit un état
       // connu, indépendant de ce qu'une jambe précédente a cliqué.
       if (label !== 'Tout') {
-        const reset = Array.from(document.querySelectorAll('*'))
-          .find((e) => e.children.length === 0 && (e.textContent || '').trim() === 'Tout');
+        const reset = document.querySelector('[data-testid="tab-all"]') || _findChip('Tout');
         if (reset) {
           dispatchClick(reset.closest('button, [role="tab"], [role="button"]') || reset);
           await sleep(400);
         }
       }
-      const all = Array.from(document.querySelectorAll('*'));
-      const el = all.find((e) => e.children.length === 0 && (e.textContent || '').trim() === label);
+      const el = (label === 'Tout' && document.querySelector('[data-testid="tab-all"]')) || _findChip(label);
       if (!el) return false;
       const clickable = el.closest('button, [role="tab"], [role="button"]') || el;
       dispatchClick(clickable);
@@ -494,7 +504,102 @@
     // .secondary-accordion.level-2` d'un joueur regroupe déjà TOUTES ses
     // props (vérifié : 42 boutons pour un seul joueur) -- même technique de
     // remontée par nombre de fixture-outcome que _findMarketContainer.
-    async function _findPlayerStatContainer(playerSubstrings, statTokens) {
+    // Vrai si `text` désigne le joueur cherché : tous les mots du nom de famille,
+    // et (si le prénom est connu) un AUTRE mot de même initiale -- sans ça,
+    // "Johnson" suffisait à parier sur un homonyme du match (2026-12-23).
+    function _isPlayer(text, playerSubstrings, playerFirst) {
+      const words = _normWords(text);
+      const last = (playerSubstrings || []).flatMap((s) => _normWords(s));
+      if (!last.length || !last.every((w) => words.includes(w))) return false;
+      const first = _normWords(playerFirst || '')[0];
+      if (!first) return true;
+      return words.some((w) => !last.includes(w) && w[0] === first[0] && w.length > 0);
+    }
+
+    // Statistiques "de base" d'un libellé, FR/EN confondus -- deux libellés ne
+    // désignent le même marché que si ces ensembles sont identiques. Le score
+    // par mots communs seul acceptait "Points + Rebonds" pour "rebonds" quand
+    // la ligne simple s'appelle "Rebounds" ou manque (2026-12-23).
+    function _statKey(words) {
+      const w = new Set(words);
+      const has = (...l) => l.some((x) => w.has(x));
+      const k = [];
+      if (has('trois', 'threes', 'three') || (has('tirs', 'paniers') && has('points', 'pts'))) k.push('3pts');
+      else if (has('points', 'point', 'pts')) k.push('points');
+      if (has('rebonds', 'rebond', 'rebounds')) k.push('rebonds');
+      if (has('passes', 'passe', 'assists', 'assist')) k.push('passes');
+      if (has('blocks', 'contres', 'contre')) k.push('contres');
+      if (has('steals', 'interceptions', 'interception')) k.push('interceptions');
+      if (has('turnovers', 'pertes', 'balles')) k.push('pertes');
+      if (k.length && has('quart', 'quarter')) k.push('quart');
+      if (k.length && has('mi', 'moitie', 'half')) k.push('mi-temps');
+      return k.join('+');
+    }
+
+    function _statScore(statTokens, text) {
+      const words = _normWords(text);
+      const a = _statKey(statTokens || []);
+      const b = _statKey(words);
+      if (a !== b) return 0;
+      return a ? 1 : _diceScore(statTokens || [], words);
+    }
+
+    // Remonte du nom du joueur jusqu'à SA section dépliée ; null si repliée
+    // (ne déborde jamais sur la section d'un autre joueur).
+    function _playerSection(headerEl) {
+      let el = headerEl;
+      for (let i = 0; i < 8 && el; i++) {
+        if (el.querySelectorAll('.header').length > 1) return null;
+        if (el.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) return el;
+        el = el.parentElement;
+      }
+      return null;
+    }
+
+    // Seuil affiché sur une ligne de prop joueur : menu déroulant, sinon un
+    // nombre seul en ",5"/".5" hors bouton de cote. null si illisible.
+    function _rowLine(row) {
+      const num = (t) => (/^\d+(?:[.,]\d+)?$/.test(t) ? parseFloat(t.replace(',', '.')) : null);
+      // Deux menus par ligne (mobile caché + bureau) : ils doivent concorder.
+      const btns = Array.from(row.querySelectorAll('.dropdown button'));
+      if (btns.length) {
+        const v = new Set(btns.map((b) => num((b.textContent || '').trim())));
+        return v.size === 1 ? [...v][0] : null;
+      }
+      const vals = Array.from(row.querySelectorAll('*'))
+        .filter((e) => e.children.length === 0 && !e.closest('[data-testid="fixture-outcome"]'))
+        .map((e) => (e.textContent || '').trim()).filter((t) => /^\d+[.,]5$/.test(t)).map(num);
+      return new Set(vals).size === 1 ? vals[0] : null;
+    }
+
+    // Met la ligne sur le seuil demandé et le CONFIRME. false = ne pas parier.
+    // Le bouton n'affiche que "Plus de 1,82" : sans ce contrôle, on pariait sur
+    // le seuil affiché par défaut, quel que soit celui du ticket (2026-12-23).
+    async function _ensureLine(row, value) {
+      if (!Number.isFinite(value)) return false;
+      const ok = () => { const l = _rowLine(row); return l !== null && Math.abs(l - value) < 0.01; };
+      if (ok()) return true;
+      const toggle = Array.from(row.querySelectorAll('.dropdown button')).find((b) => b.offsetParent !== null);
+      if (!toggle) return false;
+      dispatchClick(toggle);
+      let opt = null;
+      for (let i = 0; i < 10 && !opt; i++) {
+        await sleep(200);
+        opt = Array.from(document.querySelectorAll('.dropdown-scroll-content button')).find((b) => {
+          const t = (b.textContent || '').trim().replace(',', '.');
+          return /^\d+(\.\d+)?$/.test(t) && Math.abs(parseFloat(t) - value) < 0.01;
+        }) || null;
+      }
+      if (!opt) { dispatchClick(toggle); return false; }
+      dispatchClick(opt);
+      for (let i = 0; i < 15; i++) {
+        await sleep(200);
+        if (ok()) { await sleep(400); return ok(); }
+      }
+      return false;
+    }
+
+    async function _findPlayerStatContainer(playerSubstrings, statTokens, playerFirst) {
       await _waitForPreloaderGone();
       // Scope la recherche du nom de joueur aux conteneurs [data-testid="players"]
       // (un par équipe) -- SANS ça, une recherche sur tout `document` peut tomber
@@ -523,7 +628,7 @@
           const all = Array.from(root.querySelectorAll('*'));
           for (const el of all) {
             if (el.children.length === 0 && !el.closest('[class*="sr-lmt"]')
-                && playerSubstrings.every((s) => (el.textContent || '').toLowerCase().includes(s.toLowerCase()))) {
+                && _isPlayer(el.textContent, playerSubstrings, playerFirst)) {
               candidates.push(el);
             }
           }
@@ -595,11 +700,7 @@
       }
       console.log(`[_findPlayerStatContainer] joueur trouvé après ${Date.now() - t0}ms: "${headerEl.textContent.trim().slice(0, 60)}"`);
 
-      let container = headerEl;
-      for (let i = 0; i < 8 && container; i++) {
-        if (container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) break;
-        container = container.parentElement;
-      }
+      let container = _playerSection(headerEl);
       if (container && container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) {
         console.log(`[_findPlayerStatContainer] conteneur déjà ouvert, ${container.querySelectorAll('[data-testid="fixture-outcome"]').length} boutons`);
         return container;
@@ -627,11 +728,7 @@
       const expandDeadline = Date.now() + 18000;
       const t1 = Date.now();
       while (Date.now() < expandDeadline) {
-        container = headerEl;
-        for (let i = 0; i < 8 && container; i++) {
-          if (container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) break;
-          container = container.parentElement;
-        }
+        container = _playerSection(headerEl);
         if (container && container.querySelectorAll('[data-testid="fixture-outcome"]').length >= 2) break;
         await sleep(300);
       }
@@ -695,7 +792,7 @@
           if (el.children.length !== 0 || _EXCLUDE_TAGS.has(el.tagName) || el.closest('button')) continue;
           const t = (el.textContent || '').trim();
           if (!t) continue;
-          const score = _diceScore(statTokens || [], _normWords(t));
+          const score = _statScore(statTokens, t);
           if (score > bestScore) { bestScore = score; best = el; }
         }
         if (!best || bestScore < 0.34) return null;
@@ -718,7 +815,7 @@
     }
 
     async function _findTableMarketButton(args) {
-      const { marketLabel, marketSubstrings, targetName, handicapValue, playerSubstrings, statTokens } = args || {};
+      const { marketLabel, marketSubstrings, targetName, handicapValue, playerSubstrings, playerFirst, statTokens } = args || {};
 
       // Props joueur (combinés "Points + Assists + Rebonds" ou simples "Points",
       // "Passes décisives", etc.) -- scope la recherche au conteneur du joueur
@@ -751,7 +848,7 @@
         if (categoryContainer) {
           const all = Array.from(categoryContainer.querySelectorAll('*'));
           const playerLeaf = all.find((el) => el.children.length === 0
-            && playerSubstrings.every((s) => (el.textContent || '').toLowerCase().includes(s.toLowerCase())));
+            && _isPlayer(el.textContent, playerSubstrings, playerFirst));
           if (playerLeaf) {
             let c = playerLeaf;
             for (let i = 0; i < 8 && c; i++) {
@@ -775,8 +872,9 @@
         // une section séparée mais une sous-ligne DANS la ligne du joueur,
         // cf. 2026-11-02 -- toujours valide pour ce cas).
         if (!container) {
-          const playerRoot = await _findPlayerStatContainer(playerSubstrings, statTokens);
+          const playerRoot = await _findPlayerStatContainer(playerSubstrings, statTokens, playerFirst);
           if (!playerRoot) {
+            _tableFail = 'joueur_introuvable';
             console.warn('[_findTableMarketButton] playerRoot introuvable -- abandon');
             return null;
           }
@@ -788,12 +886,13 @@
             if (el.children.length !== 0 || el.closest('button')) continue;
             const t = (el.textContent || '').trim();
             if (!t || /^les\s+\d|^plus\s+de$|^moins\s+de$|^-?\d/i.test(t)) continue;
-            const score = _diceScore(statTokens || [], _normWords(t));
+            const score = _statScore(statTokens, t);
             if (score > 0) candidates.push(`"${t}"=${score.toFixed(2)}`);
             if (score > bestScore) { bestScore = score; best = el; }
           }
           console.log(`[_findTableMarketButton] meilleur en-tête (repli): "${best ? best.textContent.trim() : null}" score=${bestScore.toFixed(2)} (candidats>0: ${candidates.slice(0, 8).join(', ') || 'aucun'})`);
           if (!best || bestScore < 0.34) {
+            _tableFail = 'statistique_introuvable';
             console.warn(`[_findTableMarketButton] score trop bas (${bestScore.toFixed(2)} < 0.34) -- abandon`);
             return null;
           }
@@ -809,8 +908,23 @@
           container = c;
         }
 
-        const outcomeBtns = Array.from(container.querySelectorAll('[data-testid="fixture-outcome"]'));
         const nameLower = (targetName || '').toLowerCase();
+        const _outcomes = () => Array.from(container.querySelectorAll('[data-testid="fixture-outcome"]'));
+        // Lignes "Plus de"/"Moins de" : une seule ligne de stat, au bon seuil,
+        // sinon on refuse (jamais de pari sur un seuil non confirmé).
+        if (_outcomes().some((b) => /^(plus|moins) de/i.test((b.textContent || '').trim()))) {
+          if (_outcomes().length > 2) {
+            _tableFail = 'plusieurs_lignes';
+            console.warn('[_findTableMarketButton] plusieurs lignes dans le conteneur -- abandon');
+            return null;
+          }
+          if (!(await _ensureLine(container, handicapValue))) {
+            _tableFail = `seuil_non_confirme (affiche ${_rowLine(container)})`;
+            console.warn(`[_findTableMarketButton] seuil ${handicapValue} non confirmé (affiché: ${_rowLine(container)}) -- abandon`);
+            return null;
+          }
+        }
+        const outcomeBtns = _outcomes();
         let found = outcomeBtns.find((b) => (b.textContent || '').trim().toLowerCase().startsWith(nameLower)) || null;
         // Repli "N+" -- certains marchés joueur (ex: "Tirs cadrés du joueur",
         // buts marqués) n'ont AUCUN bouton "Plus de"/"Moins de" : seulement des
@@ -853,9 +967,14 @@
       return null;
     }
 
+    // Dernier motif d'abandon, remonté à Python pour que l'échec soit lisible
+    // dans le journal du bot.
+    let _tableFail = null;
+
     async function getHandicapSetGameOdds(args) {
+      _tableFail = null;
       const btn = await _findTableMarketButton(args);
-      if (!btn) return { found: false, odds: null };
+      if (!btn) return { found: false, odds: null, reason: _tableFail || 'marche_introuvable' };
       const parts = (btn.textContent || '').trim().split(/\s+/);
       const odds = parseFloat((parts[parts.length - 1] || '').replace(',', '.'));
       return Number.isNaN(odds) ? { found: false, odds: null } : { found: true, odds };
@@ -1120,13 +1239,14 @@
       // (propre à l'onglet SGM) introuvable -- ressemblait à tort à un refus Stake
       // pour cause de marchés corrélés.
       function _sgmTabSelected() {
-        const el = document.querySelector('[data-testid="tab-customBet"]');
+        // "tab-customPlayerProps" depuis la refonte Stake de décembre 2026
+        const el = document.querySelector('[data-testid="tab-customPlayerProps"], [data-testid="tab-customBet"]');
         return !!el && el.getAttribute('aria-pressed') === 'true';
       }
       let sgmClicked = _sgmTabSelected();
       for (let i = 0; i < 6 && !sgmClicked; i++) {
         let clickedOne = false;
-        for (const sel of ['[data-testid="tab-customBet"]', 'button[data-testid*="customBet"]']) {
+        for (const sel of ['[data-testid="tab-customPlayerProps"]', '[data-testid="tab-customBet"]', 'button[data-testid*="customBet"]']) {
           const btns = Array.from(document.querySelectorAll(sel));
           if (btns.length) { btns[0].click(); clickedOne = true; break; }
         }

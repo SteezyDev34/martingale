@@ -63,6 +63,26 @@ chrome.tabs.onRemoved.addListener((tabId) => {
   }
 });
 
+function _isStakeUrl(url) {
+  try { return /(^|\.)stake\.bet$/.test(new URL(url).hostname); } catch { return false; }
+}
+
+// Onglet Stake déjà ouvert et non utilisé par un AUTRE script connecté (deux
+// scripts dans le même onglet se couperaient la page en plein pari). Préfère un
+// onglet en arrière-plan à celui que l'utilisateur regarde. null si aucun.
+async function _claimOpenStakeTab(port) {
+  const tabs = await chrome.tabs.query({ url: ['*://stake.bet/*', '*://*.stake.bet/*'] });
+  // Aucun await entre ici et la réservation : deux scripts simultanés ne
+  // peuvent pas prendre le même onglet.
+  const busy = new Set([...connections.entries()]
+    .filter(([p, c]) => p !== port && c.connected && c.tabId).map(([, c]) => c.tabId));
+  const free = tabs.filter((t) => !busy.has(t.id)).sort((a, b) => Number(a.active) - Number(b.active));
+  if (!free.length) return null;
+  for (const c of connections.values()) if (c.tabId === free[0].id) c.tabId = null;
+  connections.get(port).tabId = free[0].id;
+  return free[0].id;
+}
+
 // ─── WebSocket ────────────────────────────────────────────────────────────────
 
 function connectWS(port) {
@@ -157,6 +177,12 @@ async function handlePythonMessage(msg, port) {
           // Onglet fermé entre-temps (ex: fermé manuellement) → en recréer un.
           targetTabId = null;
         }
+      }
+      // Stake : réutilise un onglet Stake déjà ouvert plutôt que d'en empiler un
+      // nouveau à chaque relance du bot (demande de Steeven, 2026-12-23).
+      if (!targetTabId && _isStakeUrl(msg.url)) {
+        targetTabId = await _claimOpenStakeTab(port);
+        if (targetTabId) await chrome.tabs.update(targetTabId, { url: msg.url });
       }
       if (!targetTabId) {
         const tab = await chrome.tabs.create({ url: msg.url, active: false });

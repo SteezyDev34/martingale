@@ -1397,7 +1397,10 @@ class StakeScraper:
         table_market = _match_table_market(selection, sport_id, equipe_1, equipe_2, intitule)
         if table_market:
             resp = stake_bridge.get_table_market_odds(table_market)
-            return resp.get("odds") if resp.get("found") else None
+            if not resp.get("found"):
+                print(f" [Stake/bridge] Cote non lue : {resp.get('reason') or resp.get('error') or 'inconnu'} ({selection})")
+                return None
+            return resp.get("odds")
 
         variants = self._build_search_variants(selection, sport_id, equipe_1=equipe_1, equipe_2=equipe_2,
                                                  equipe_1_resolved=equipe_1_resolved, equipe_2_resolved=equipe_2_resolved)
@@ -1877,6 +1880,9 @@ def _match_table_market(selection: str, sport_id: str, equipe_1: str = "", equip
         value = float(m.group(3).replace(',', '.'))
         stat_tokens = _extract_stat_tokens(intitule)
         player_words = player_name.split()
+        # "Jr."/"III" ne sont pas le nom de famille
+        while len(player_words) > 1 and player_words[-1].lower().strip('.') in ('jr', 'sr', 'ii', 'iii', 'iv'):
+            player_words.pop()
         # Dernier mot (nom de famille) : suffisant pour matcher l'en-tête
         # joueur affiché par Stake (ex: "Shai Gilgeous-Alexander (PG)"), plus
         # robuste qu'exiger le nom complet si une variante d'accent/tiret diffère.
@@ -1885,6 +1891,7 @@ def _match_table_market(selection: str, sport_id: str, equipe_1: str = "", equip
             return {
                 'statTokens': stat_tokens,
                 'playerSubstrings': [player_last],
+                'playerFirst': player_words[0] if len(player_words) > 1 else '',
                 'targetName': target_name,
                 'handicapValue': value,
             }
