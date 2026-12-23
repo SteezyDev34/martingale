@@ -67,20 +67,31 @@ function _isStakeUrl(url) {
   try { return /(^|\.)stake\.bet$/.test(new URL(url).hostname); } catch { return false; }
 }
 
-// Onglet Stake déjà ouvert et non utilisé par un AUTRE script connecté (deux
-// scripts dans le même onglet se couperaient la page en plein pari). Préfère un
-// onglet en arrière-plan à celui que l'utilisateur regarde. null si aucun.
-async function _claimOpenStakeTab(port) {
+// Un seul onglet Stake partagé entre les scripts (surveillance = 10103, boucle de
+// paris = 10101) : il n'est réservé que pendant un pari. Avant, chacun gardait le
+// sien et un 2e onglet s'ouvrait (demande de Steeven, 2026-12-23).
+const STAKE_IDLE_MS = 45000;
+const STAKE_PLACEMENTS = new Set(['stake_place_bet', 'stake_place_sgm', 'stake_confirm_combo']);
+
+function _tabInUse(conn) {
+  return !!(conn.connected && conn.tabId
+    && (conn.inFlight > 0 || Date.now() - (conn.lastUsed || 0) < STAKE_IDLE_MS));
+}
+
+// Onglet Stake à utiliser : celui du script s'il est libre, sinon un autre déjà
+// ouvert et libre (en arrière-plan de préférence). null si tous sont en plein pari.
+async function _claimStakeTab(port, preferredId) {
   const tabs = await chrome.tabs.query({ url: ['*://stake.bet/*', '*://*.stake.bet/*'] });
   // Aucun await entre ici et la réservation : deux scripts simultanés ne
   // peuvent pas prendre le même onglet.
   const busy = new Set([...connections.entries()]
-    .filter(([p, c]) => p !== port && c.connected && c.tabId).map(([, c]) => c.tabId));
-  const free = tabs.filter((t) => !busy.has(t.id)).sort((a, b) => Number(a.active) - Number(b.active));
-  if (!free.length) return null;
-  for (const c of connections.values()) if (c.tabId === free[0].id) c.tabId = null;
-  connections.get(port).tabId = free[0].id;
-  return free[0].id;
+    .filter(([p, c]) => p !== port && _tabInUse(c)).map(([, c]) => c.tabId));
+  const free = tabs.filter((t) => !busy.has(t.id)).sort((a, b) =>
+    (Number(b.id === preferredId) - Number(a.id === preferredId)) || (Number(a.active) - Number(b.active)));
+  const id = free.length ? free[0].id : null;
+  for (const [p, c] of connections) if (p !== port && id && c.tabId === id) c.tabId = null;
+  connections.get(port).tabId = id;
+  return id;
 }
 
 // ─── WebSocket ────────────────────────────────────────────────────────────────
@@ -108,7 +119,14 @@ function connectWS(port) {
   ws.onmessage = (event) => {
     let msg;
     try { msg = JSON.parse(event.data); } catch { return; }
-    handlePythonMessage(msg, port).catch(e => console.error(`[WS:${port}] handlePythonMessage erreur:`, e));
+    conn.inFlight = (conn.inFlight || 0) + 1;
+    handlePythonMessage(msg, port)
+      .catch(e => console.error(`[WS:${port}] handlePythonMessage erreur:`, e))
+      .finally(() => {
+        conn.inFlight--;
+        // Pari terminé : l'onglet est tout de suite disponible pour l'autre script.
+        conn.lastUsed = STAKE_PLACEMENTS.has(msg.action) ? 0 : Date.now();
+      });
   };
 
   ws.onclose = () => {
@@ -150,6 +168,7 @@ async function handlePythonMessage(msg, port) {
     case 'navigate': {
       let targetTabId = msg.tab_id || conn.tabId;
       let alreadyThere = false;
+      if (_isStakeUrl(msg.url)) targetTabId = await _claimStakeTab(port, targetTabId);
       if (targetTabId) {
         try {
           // Deja sur cette page (meme URL hors query string) -- evite un
@@ -177,12 +196,6 @@ async function handlePythonMessage(msg, port) {
           // Onglet fermé entre-temps (ex: fermé manuellement) → en recréer un.
           targetTabId = null;
         }
-      }
-      // Stake : réutilise un onglet Stake déjà ouvert plutôt que d'en empiler un
-      // nouveau à chaque relance du bot (demande de Steeven, 2026-12-23).
-      if (!targetTabId && _isStakeUrl(msg.url)) {
-        targetTabId = await _claimOpenStakeTab(port);
-        if (targetTabId) await chrome.tabs.update(targetTabId, { url: msg.url });
       }
       if (!targetTabId) {
         const tab = await chrome.tabs.create({ url: msg.url, active: false });
@@ -681,7 +694,16 @@ async function handlePythonMessage(msg, port) {
 // n'a jamais été appelé pour cette connexion : erreur franche (no_tab) plutôt
 // que deviner.
 async function resolveTabId(msg, conn) {
-  if (msg.tab_id) return msg.tab_id;
+  // Onglet repris entre-temps par un autre script : ne surtout pas agir dedans
+  // (mieux vaut un pari raté qu'un clic au milieu du pari de l'autre).
+  if (msg.tab_id && [...connections.values()].some((c) => c !== conn && c.tabId === msg.tab_id)) {
+    console.warn('[resolveTabId] onglet utilisé par un autre script');
+    return null;
+  }
+  if (msg.tab_id) {
+    if (conn && !conn.tabId) conn.tabId = msg.tab_id; // mémoire perdue (redémarrage du service worker)
+    return msg.tab_id;
+  }
   if (conn?.tabId) return conn.tabId;
   console.warn('[resolveTabId] aucun tab_id pour cette connexion — navigate() a-t-il été appelé ?');
   return null;

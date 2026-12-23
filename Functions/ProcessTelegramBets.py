@@ -32,13 +32,16 @@ def _report_bet_to_auxotracker(bet_id, result, mise, tipster, events_source):
     reellement place sur le bookmaker, ca prime sur le suivi.
     """
     try:
+        # Seuil suspendu remplacé par le voisin (cf. StakeScraper._selection_jouee) :
+        # le suivi doit porter le pari réellement joué, pas celui du ticket.
+        jouees = result.get("selections_jouees") or {}
         event_list = [{
             "equipe_1": m.get("equipe_1", ""),
             "equipe_2": m.get("equipe_2", ""),
-            "selection": m.get("selection", ""),
-            "odds": m.get("odds"),
+            "selection": jouees.get(i) or m.get("selection", ""),
+            "odds": result.get("odds") if i in jouees and len(events_source) == 1 else m.get("odds"),
             "sport_id": m.get("sport", "1"),
-        } for m in events_source]
+        } for i, m in enumerate(events_source)]
         bet_dict = {
             "bet_date": time.strftime('%Y-%m-%d %H:%M:%S'),
             "global_odds": result.get("odds"),
@@ -215,7 +218,8 @@ def _execute_bet(bet_id: int, bet_data: Dict, mise: float) -> Dict:
         BetTrace.step(trace_dir, "resultat", {"success": True, "simulated": True, "bookmaker": result.get('bookmaker'), "odds": result.get('odds')})
     elif result.get("success"):
         log(f"✅ Pari placé sur {result.get('bookmaker')} @ {result.get('odds','?')} (mise={mise}€)", "info", clear=False)
-        BetTrace.step(trace_dir, "resultat", {"success": True, "bookmaker": result.get('bookmaker'), "odds": result.get('odds')})
+        BetTrace.step(trace_dir, "resultat", {"success": True, "bookmaker": result.get('bookmaker'), "odds": result.get('odds'),
+                                              "selections_jouees": result.get("selections_jouees")})
         _report_bet_to_auxotracker(bet_id, result, mise, tipster, events_for_report)
         telegram_bets_api.mark_bet_as_processed(bet_id)
     else:

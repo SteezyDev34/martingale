@@ -599,6 +599,35 @@
       return false;
     }
 
+    // Vrai si le joueur a sa propre fiche dépliable ([data-testid="players"]).
+    function _playerCardVisible(playerSubstrings, playerFirst) {
+      return Array.from(document.querySelectorAll('[data-testid="players"] *'))
+        .some((e) => e.children.length === 0 && _isPlayer(e.textContent, playerSubstrings, playerFirst));
+    }
+
+    // Ouvre l'onglet "Props du Joueur" et attend la fiche du joueur. Évite les
+    // 18s perdues à chercher une rubrique de statistique qui n'existe pas sur
+    // les pages NBA (3 fois par pari, ~54s, constaté le 2026-12-23). false =
+    // pas de fiche (ex: football) : l'appelant garde l'ancienne recherche.
+    async function _openPlayerCards(playerSubstrings, playerFirst) {
+      await _waitForPreloaderGone();
+      const start = Date.now();
+      let tabSeenAt = 0;
+      while (Date.now() - start < 12000) {
+        if (_playerCardVisible(playerSubstrings, playerFirst)) return true;
+        const tab = document.querySelector('[data-testid="tab-playerProps"]');
+        if (tab) {
+          if (!tabSeenAt) tabSeenAt = Date.now();
+          if (tab.getAttribute('data-state') !== 'on') tab.click();
+          if (Date.now() - tabSeenAt > 7000) return false;
+        } else if (Date.now() - start > 4000 && document.querySelector('[data-testid="fixture-outcome"]')) {
+          return false;
+        }
+        await sleep(300);
+      }
+      return false;
+    }
+
     async function _findPlayerStatContainer(playerSubstrings, statTokens, playerFirst) {
       await _waitForPreloaderGone();
       // Scope la recherche du nom de joueur aux conteneurs [data-testid="players"]
@@ -671,7 +700,7 @@
       // avant même d'atteindre le clic de repli (constaté le 2026-11-12, bet
       // #995 : "Olise" trouvé en 13ms dans le marché Buteur, abandon avant
       // que "Joueurs" soit jamais cliqué). No-op silencieux si absent.
-      await _clickCategoryChip('Joueurs');
+      if (!_playerCardVisible(playerSubstrings, playerFirst)) await _clickCategoryChip('Joueurs');
 
       let headerEl = null;
       let clickCount = 0;
@@ -814,7 +843,40 @@
       return result;
     }
 
+    // Bouton cliquable d'une ligne de stat. Issue suspendue par Stake au seuil du
+    // ticket : on essaie le seuil +1, puis -1, sinon "pari_indisponible" (règle de
+    // Steeven, 2026-12-23). Le seuil retenu est remonté à Python (_tableLine) pour
+    // que le suivi enregistre le pari réellement joué.
+    async function _pickLineOutcome(container, nameLower, value) {
+      const btns = () => Array.from(container.querySelectorAll('[data-testid="fixture-outcome"]'));
+      const pick = () => btns().find((b) => !b.disabled
+        && (b.textContent || '').trim().toLowerCase().startsWith(nameLower)) || null;
+      if (!(await _ensureLine(container, value))) {
+        _tableFail = `seuil_non_confirme (affiche ${_rowLine(container)})`;
+        return null;
+      }
+      let btn = pick();
+      if (btn) { _tableLine = value; return btn; }
+      if (!btns().some((b) => b.disabled || /suspend/i.test(b.textContent || ''))) {
+        _tableFail = 'marche_introuvable';
+        return null;
+      }
+      for (const v of [value + 1, value - 1]) {
+        if (v <= 0 || !(await _ensureLine(container, v))) continue;
+        btn = pick();
+        if (btn) {
+          console.warn(`[_pickLineOutcome] seuil ${value} suspendu -> ${v}`);
+          _tableLine = v;
+          return btn;
+        }
+      }
+      _tableFail = 'pari_indisponible';
+      return null;
+    }
+
     async function _findTableMarketButton(args) {
+      _tableFail = null;
+      _tableLine = null;
       const { marketLabel, marketSubstrings, targetName, handicapValue, playerSubstrings, playerFirst, statTokens } = args || {};
 
       // Props joueur (combinés "Points + Assists + Rebonds" ou simples "Points",
@@ -844,7 +906,8 @@
         // le 2026-11-12, bet #995 : conteneur "déjà ouvert" sans aucun texte
         // lié à statTokens à proximité).
         let container = null;
-        const categoryContainer = await _findStatCategoryContainer(statTokens);
+        const hasCards = await _openPlayerCards(playerSubstrings, playerFirst);
+        const categoryContainer = hasCards ? null : await _findStatCategoryContainer(statTokens);
         if (categoryContainer) {
           const all = Array.from(categoryContainer.querySelectorAll('*'));
           const playerLeaf = all.find((el) => el.children.length === 0
@@ -912,17 +975,16 @@
         const _outcomes = () => Array.from(container.querySelectorAll('[data-testid="fixture-outcome"]'));
         // Lignes "Plus de"/"Moins de" : une seule ligne de stat, au bon seuil,
         // sinon on refuse (jamais de pari sur un seuil non confirmé).
-        if (_outcomes().some((b) => /^(plus|moins) de/i.test((b.textContent || '').trim()))) {
+        const _isLineRow = () => _outcomes().some((b) => /^(plus|moins) de/i.test((b.textContent || '').trim()))
+          || (/^(plus|moins) de/.test(nameLower) && _rowLine(container) !== null
+            && _outcomes().every((b) => /suspend/i.test(b.textContent || '')));
+        if (_isLineRow()) {
           if (_outcomes().length > 2) {
             _tableFail = 'plusieurs_lignes';
             console.warn('[_findTableMarketButton] plusieurs lignes dans le conteneur -- abandon');
             return null;
           }
-          if (!(await _ensureLine(container, handicapValue))) {
-            _tableFail = `seuil_non_confirme (affiche ${_rowLine(container)})`;
-            console.warn(`[_findTableMarketButton] seuil ${handicapValue} non confirmé (affiché: ${_rowLine(container)}) -- abandon`);
-            return null;
-          }
+          return await _pickLineOutcome(container, nameLower, handicapValue);
         }
         const outcomeBtns = _outcomes();
         let found = outcomeBtns.find((b) => (b.textContent || '').trim().toLowerCase().startsWith(nameLower)) || null;
@@ -970,22 +1032,28 @@
     // Dernier motif d'abandon, remonté à Python pour que l'échec soit lisible
     // dans le journal du bot.
     let _tableFail = null;
+    let _tableLine = null; // seuil réellement retenu (peut différer du ticket)
 
-    async function getHandicapSetGameOdds(args) {
-      _tableFail = null;
-      const btn = await _findTableMarketButton(args);
-      if (!btn) return { found: false, odds: null, reason: _tableFail || 'marche_introuvable' };
+    function _btnOdds(btn) {
       const parts = (btn.textContent || '').trim().split(/\s+/);
       const odds = parseFloat((parts[parts.length - 1] || '').replace(',', '.'));
-      return Number.isNaN(odds) ? { found: false, odds: null } : { found: true, odds };
+      return Number.isNaN(odds) ? null : odds;
+    }
+
+    async function getHandicapSetGameOdds(args) {
+      const btn = await _findTableMarketButton(args);
+      if (!btn) return { found: false, odds: null, reason: _tableFail || 'marche_introuvable' };
+      const odds = _btnOdds(btn);
+      return odds === null ? { found: false, odds: null } : { found: true, odds, line: _tableLine };
     }
 
     async function clickHandicapSetGameOutcome(args) {
       const btn = await _findTableMarketButton(args);
-      if (!btn) return { clicked: false };
+      if (!btn) return { clicked: false, reason: _tableFail };
+      const odds = _btnOdds(btn);
       btn.scrollIntoView({ behavior: 'instant', block: 'center' });
       dispatchClick(btn);
-      return { clicked: true };
+      return { clicked: true, line: _tableLine, odds };
     }
 
     // ─── Cotes / sélection — marché standard (recherche par label) ──────────
@@ -1159,10 +1227,13 @@
       const { searchLabels, mise, dnbTeamIdx, handicapMarket, dryRun } = args || {};
       let clicked = false;
       let candidates;
+      let table = {}; // seuil/cote réellement cliqués (marché à seuil)
       if (dnbTeamIdx) {
         clicked = clickDnbOutcome(dnbTeamIdx).clicked;
       } else if (handicapMarket) {
-        clicked = (await clickHandicapSetGameOutcome(handicapMarket)).clicked;
+        const t = await clickHandicapSetGameOutcome(handicapMarket);
+        clicked = t.clicked;
+        table = { line: t.line, line_odds: t.odds, reason: t.reason };
       } else {
         const r = clickOutcomeByLabel(searchLabels || []);
         clicked = r.clicked;
@@ -1172,7 +1243,7 @@
       // côté Python (_ai_resolve_outcome) -- utile seulement sur le chemin par
       // label (DNB/handicapMarket ont leur propre structure, pas de candidats
       // comparables ici).
-      if (!clicked) return { success: false, error: 'outcome_not_found', candidates };
+      if (!clicked) return { success: false, error: 'outcome_not_found', candidates, ...table };
 
       await sleep(900);
       // Pour DNB : vider betslip puis re-cliquer (Stake peut reset le 1er clic)
@@ -1194,14 +1265,14 @@
 
       if (dryRun) {
         console.log('[Stake] 🧪 dry-run — pari NON confirmé (simulation)');
-        return { success: true, simulated: true };
+        return { success: true, simulated: true, ...table };
       }
 
       const btn = document.querySelector('[data-testid="betSlip-place-bets-button"]');
       if (btn && !btn.disabled) {
         btn.click();
         await sleep(2000);
-        return { success: true };
+        return { success: true, ...table };
       }
       return { success: false, error: 'confirm_button_unavailable' };
     }
@@ -1284,11 +1355,11 @@
             await sleep(350);
             dispatchClick(btn);
             selectionsClicked++;
-            legResults.push({ type: 'table', clicked: true });
+            legResults.push({ type: 'table', clicked: true, line: _tableLine });
             await sleep(700);
           } else {
             console.warn('[Stake SGM] sélection table non trouvée:', legHandicapMarket);
-            legResults.push({ type: 'table', clicked: false });
+            legResults.push({ type: 'table', clicked: false, reason: _tableFail });
           }
           continue;
         }
@@ -1365,6 +1436,13 @@
         // incompatibles/corrélées) qui bloque CE combo précis.
         return { success: false, error: 'add_bet_button_disabled', selectionsClicked, legResults };
       }
+      // Cote totale affichée à côté du bouton (null si illisible) : celle du ticket
+      // est fausse dès qu'une jambe est jouée à un autre seuil.
+      let totalOdds = null;
+      for (let e = ajouterBtn.parentElement, i = 0; e && i < 4 && totalOdds === null; i++, e = e.parentElement) {
+        const m = (e.textContent || '').match(/cotes?\s*totales?\s*:?\s*(\d+[.,]\d+)/i);
+        if (m) totalOdds = parseFloat(m[1].replace(',', '.'));
+      }
       ajouterBtn.click(); // vrai clic nécessaire (état Svelte)
       await sleep(2200);
 
@@ -1391,7 +1469,7 @@
 
       if (dryRun) {
         console.log(`[Stake SGM] 🧪 dry-run — pari NON confirmé (simulation, ${selectionsClicked} sélections)`);
-        return { success: true, simulated: true, selectionsClicked };
+        return { success: true, simulated: true, selectionsClicked, legResults, totalOdds };
       }
 
       // 5. "Parier"
@@ -1412,7 +1490,7 @@
 
       if (parierClicked) {
         await sleep(2500);
-        return { success: true, selectionsClicked };
+        return { success: true, selectionsClicked, legResults, totalOdds };
       }
       return { success: false, error: 'confirm_button_unavailable', selectionsClicked };
     }

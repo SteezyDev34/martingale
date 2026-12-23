@@ -1266,6 +1266,24 @@ class StakeScraper:
         e1_words = _words(equipe_1)
         e2_words = _words(equipe_2)
 
+        _surnoms_cache = {}
+
+        def _surnoms_surs(equipe: str, mots: set) -> list:
+            """Autres noms AuxoTracker assez précis pour valider un match dès le 1er
+            essai ("Los Angeles Clippers" -> "LA Clippers"). Écarte les noms d'un seul
+            mot ("New" validerait New York pour New Orleans, "Nets" Brooklyn pour
+            Charlotte) et ceux moins précis que le nom du ticket : ils ne servent
+            que dans le repli plus bas."""
+            if equipe not in _surnoms_cache:
+                try:
+                    from Functions.getTextFromImageGPT import _names_from_api
+                    noms = _names_from_api(equipe, str(sport)) if equipe else set()
+                except Exception:
+                    noms = set()
+                variantes = [_words(n) for n in noms or set()]
+                _surnoms_cache[equipe] = [v for v in variantes if len(v) >= 2 and not v <= mots]
+            return _surnoms_cache[equipe]
+
         def _try_exact_match(equipe: str = equipe_1):
             resp = stake_bridge.search_match(equipe)
             candidates = resp.get("candidates") or []
@@ -1274,6 +1292,18 @@ class StakeScraper:
                 href_words = _words(c["url"])
                 if (e1_words <= t_words and e2_words <= t_words) or (e1_words <= href_words and e2_words <= href_words):
                     log(f"[Stake/bridge] ✅ Match exact: {c['text'][:60]}", "info")
+                    n1, n2 = _split_candidate_names(c["text"])
+                    return c["url"], n1, n2, candidates
+            if candidates and e1_words and e2_words:
+                v1 = [e1_words] + _surnoms_surs(equipe_1, e1_words)
+                v2 = [e2_words] + _surnoms_surs(equipe_2, e2_words)
+                trouves = [c for c in candidates
+                           if any(v <= _words(c["text"]) or v <= _words(c["url"]) for v in v1)
+                           and any(v <= _words(c["text"]) or v <= _words(c["url"]) for v in v2)]
+                # Plusieurs matchs possibles = doute : on laisse la suite trancher.
+                if len({c["url"] for c in trouves}) == 1:
+                    c = trouves[0]
+                    log(f"[Stake/bridge] ✅ Match via surnoms (1er essai): {c['text'][:60]}", "info")
                     n1, n2 = _split_candidate_names(c["text"])
                     return c["url"], n1, n2, candidates
             return None, "", "", candidates
@@ -1344,8 +1374,10 @@ class StakeScraper:
             # exigés simultanément dans le candidat Stake, l'un OU l'autre suffit.
             e1_variants = [e1_words] + [_words(n) for n in _auxotracker_names(equipe_1)]
             e2_variants = [e2_words] + [_words(n) for n in _auxotracker_names(equipe_2)]
-            e1_variants = [v for v in e1_variants if v]
-            e2_variants = [v for v in e2_variants if v]
+            # Surnom d'un seul mot très court ("New") = trop vague : il validait
+            # New York pour New Orleans (constaté le 2026-12-23).
+            e1_variants = [v for v in e1_variants if v and (v == e1_words or len(v) > 1 or len(next(iter(v))) > 3)]
+            e2_variants = [v for v in e2_variants if v and (v == e2_words or len(v) > 1 or len(next(iter(v))) > 3)]
             for c in candidates:
                 t_words = _words(c["text"])
                 href_words = _words(c["url"])
@@ -1398,8 +1430,13 @@ class StakeScraper:
         if table_market:
             resp = stake_bridge.get_table_market_odds(table_market)
             if not resp.get("found"):
+                if resp.get("reason") == "pari_indisponible":
+                    self._last_bridge_error = _pari_indisponible(selection, table_market)
                 print(f" [Stake/bridge] Cote non lue : {resp.get('reason') or resp.get('error') or 'inconnu'} ({selection})")
                 return None
+            joue = _selection_jouee(selection, table_market, resp.get("line"))
+            if joue:
+                log(f"[Stake/bridge] ⚠️ Seuil suspendu ({selection}) -> {joue} @ {resp.get('odds')}", "warning")
             return resp.get("odds")
 
         variants = self._build_search_variants(selection, sport_id, equipe_1=equipe_1, equipe_2=equipe_2,
@@ -1448,6 +1485,10 @@ class StakeScraper:
             resp = stake_bridge.place_bet(search_labels=variants, mise=mise, dry_run=dry_run)
 
         if resp.get("success"):
+            joue = _selection_jouee(selection, table_market, resp.get("line"))
+            if joue:
+                self._selections_jouees = {0: joue}
+                self._cote_jouee = resp.get("line_odds")
             log("[Stake/bridge] 🧪 Pari simulé (non confirmé)" if resp.get("simulated") else "[Stake/bridge] ✅ Pari placé", "info")
             return True
 
@@ -1470,8 +1511,10 @@ class StakeScraper:
                     return True
                 resp = resp2
 
-        self._last_bridge_error = resp.get("error") or "placement_failed"
-        log(f"[Stake/bridge] ❌ Échec place_bet: {resp.get('error')}", "error")
+        self._last_bridge_error = (_pari_indisponible(selection, table_market)
+                                   if table_market and resp.get("reason") == "pari_indisponible"
+                                   else resp.get("error") or "placement_failed")
+        log(f"[Stake/bridge] ❌ Échec place_bet: {self._last_bridge_error}", "error")
         return False
 
     def _bridge_place_same_game_multi(self, match_url: str, combined_events: List[Dict], mise: float,
@@ -1495,11 +1538,23 @@ class StakeScraper:
 
         log(f"[Stake/bridge] SGM jambes envoyées: {legs}", "info")
         resp = stake_bridge.place_same_game_multi(legs, mise, dry_run=dry_run)
+        leg_results = resp.get("legResults") or []
+        joues = [_selection_jouee(e.get("selection", ""), leg.get("handicap_market"), r.get("line"))
+                 for e, leg, r in zip(combined_events, legs, leg_results)]
         if resp.get("success"):
+            if any(joues):
+                self._selections_jouees = {0: " + ".join(j or e.get("selection", "") for j, e in zip(joues, combined_events))}
+                self._cote_jouee = resp.get("totalOdds")
+                log(f"[Stake/bridge] ⚠️ Seuil suspendu, combiné joué : {self._selections_jouees[0]} "
+                    f"(cote Stake : {self._cote_jouee or 'non lue, celle du ticket est gardée'})", "warning")
             log(f"[Stake/bridge] 🧪 Pari SGM simulé ({resp.get('selectionsClicked')} sélections @ {mise}€, non confirmé)" if resp.get("simulated")
                 else f"[Stake/bridge] ✅ Pari SGM confirmé ({resp.get('selectionsClicked')} sélections @ {mise}€)", "info")
             return True
         self._last_bridge_error = resp.get("error") or "placement_failed"
+        indispo = [_pari_indisponible(e.get("selection", ""), leg["handicap_market"])
+                   for e, leg, r in zip(combined_events, legs, leg_results) if r.get("reason") == "pari_indisponible"]
+        if indispo:
+            self._last_bridge_error = " ; ".join(indispo)
         log(f"[Stake/bridge] ❌ Échec SGM: {resp.get('error')} ({resp.get('selectionsClicked', 0)} sélection(s)) -- détail jambes: {resp.get('legResults')}", "error")
         return False
 
@@ -1548,8 +1603,14 @@ class StakeScraper:
                 resp = stake_bridge.add_combo_leg(search_labels=variants)
 
             if not resp.get("clicked"):
-                result["error"] = f"leg_not_found:{equipe_1} vs {equipe_2} ({selection})"
+                result["error"] = (_pari_indisponible(selection, table_market)
+                                   if table_market and resp.get("reason") == "pari_indisponible"
+                                   else f"leg_not_found:{equipe_1} vs {equipe_2} ({selection})")
                 return result
+            joue = _selection_jouee(selection, table_market, resp.get("line"))
+            if joue:
+                result.setdefault("selections_jouees", {})[i] = joue
+                selection = joue
             log(f"[Stake/bridge] ✅ Jambe combiné {i+1}/{len(matches_list)} ajoutée: {equipe_1} vs {equipe_2} | {selection}", "info")
 
         resp = stake_bridge.confirm_combo(mise, dry_run=dry_run)
@@ -1610,6 +1671,8 @@ class StakeScraper:
                 mise = float(bet.get("mise", 10))
 
                 self._last_bridge_error = None
+                self._selections_jouees = {}
+                self._cote_jouee = None
                 if combined_events:
                     log(f"[Stake/bridge] Mode MyMatch ({len(combined_events)} événements): {bet.get('combined_label', '')}", "info")
                     result["odds"] = bet.get("odds")
@@ -1634,6 +1697,9 @@ class StakeScraper:
                         equipe_1_resolved=equipe_1_resolved, equipe_2_resolved=equipe_2_resolved,
                         intitule=bet.get("intitule", ""))
                 result["simulated"] = dry_run and result["success"]
+                if self._selections_jouees:
+                    result["selections_jouees"] = self._selections_jouees
+                    result["odds"] = self._cote_jouee or result["odds"]
                 if not result["success"]:
                     result["error"] = self._last_bridge_error or "placement_failed"
                     BetTrace.capture_failure(trace_dir, result["error"], bridge=stake_bridge, tag="place_bet")
@@ -1664,9 +1730,12 @@ class StakeScraper:
                     result["error"] = "match_not_found"
                     return result
                 result["match_url"] = match_url
+                self._last_bridge_error = None
                 result["odds"] = self._bridge_get_odds(match_url, bet.get("selection", ""), sport, equipe_1, equipe_2,
                                                          equipe_1_resolved=equipe_1_resolved, equipe_2_resolved=equipe_2_resolved,
                                                          intitule=bet.get("intitule", ""))
+                if result["odds"] is None:
+                    result["error"] = self._last_bridge_error
             except Exception as e:
                 result["error"] = str(e)
                 log(f"[Stake/bridge] Erreur fetch_odds: {e}", "error")
@@ -1830,6 +1899,28 @@ _TOTAL_HEADINGS = {
     # football, substring "total" suffit) -- constaté sur Boston Celtics @
     # Milwaukee Bucks (avant-match, onglet "Marchés" > "Populaire").
 }
+
+
+def _fmt_line(value) -> str:
+    return f"{float(value):g}"
+
+
+def _selection_jouee(selection: str, market: Optional[Dict], line) -> Optional[str]:
+    """Sélection réécrite au seuil réellement joué, ou None si c'est celui du ticket
+    (cf. stake.js _pickLineOutcome : seuil suspendu -> +1, sinon -1)."""
+    if not market or line is None or abs(float(line) - float(market["handicapValue"])) < 0.01:
+        return None
+    wanted = float(market["handicapValue"])
+    for m in reversed(list(_re_module.finditer(r"\d+(?:[.,]\d+)?", selection))):
+        if abs(float(m.group(0).replace(",", ".")) - wanted) < 0.01:
+            return selection[:m.start()] + _fmt_line(line) + selection[m.end():]
+    return f"{selection} (seuil joué : {_fmt_line(line)})"
+
+
+def _pari_indisponible(selection: str, market: Dict) -> str:
+    v = float(market["handicapValue"])
+    essais = ", ".join(_fmt_line(x) for x in (v, v + 1, v - 1) if x > 0)
+    return f"pari plus disponible sur Stake : {selection} (seuils essayés : {essais})"
 
 
 def _match_table_market(selection: str, sport_id: str, equipe_1: str = "", equipe_2: str = "", intitule: str = ""):

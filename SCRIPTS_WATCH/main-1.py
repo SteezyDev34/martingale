@@ -558,6 +558,8 @@ def handle_echecs_callback(action: str, parts: list, cq: dict):
                     txt_res = f"🧪 [SIMULATION] Pari #{bet_id} serait placé sur {result.get('bookmaker')} @ {result.get('odds', '?')} (mise={mise:.2f}€) — non confirmé réellement."
                 elif result.get('success'):
                     txt_res = f"✅ Pari #{bet_id} placé sur {result.get('bookmaker')} @ {result.get('odds', '?')} (mise={mise:.2f}€)"
+                    if result.get('selections_jouees'):
+                        txt_res += "\n⚠️ Seuil du ticket suspendu, joué : " + " ; ".join(result['selections_jouees'].values())
                 else:
                     txt_res = f"❌ Échec placement #{bet_id}: {result.get('error', 'erreur inconnue')}"
             except Exception as e:
